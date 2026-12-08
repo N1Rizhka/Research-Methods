@@ -1,12 +1,16 @@
 # Research Proposal Outline
 
 **Paper we build on:** Rocha & Brymer (2025) — hiring people you already know, and how that affects young companies  
-**Our idea:** Same topic in **China**, with **guanxi** (personal ties / relationships)  
+**Our idea:** Same topic in **China**, with **guanxi** (see definition below)  
 **Story of the talk:** What we know → What is missing → What we add  
 **Time:** about 10 minutes talk + 10 minutes questions  
 **Important:** This is a **plan only**. We do **not** collect real data for this course.
 
 **Group:** Jade, Illies, Agathe, Lina, Antoine, Ines, Chet, Nini
+
+### What is guanxi?
+**Guanxi** = personal relationship networks in Chinese business life. People exchange help, trust, and favors because they know each other (family, school, work), not only because of contracts.  
+**In our study:** high-quality guanxi may make hiring people you know **more helpful**; guanxi used as favoritism may make it **harmful**.
 
 ---
 
@@ -17,7 +21,7 @@
 - Say **why** we choose that way  
 - For each prediction, say what result would support it  
 - All 8 people use the **same 4–5 papers**  
-- China idea: guanxi may make hiring friends/colleagues **better** (trust) **or worse** (favoritism)
+- China idea: use the guanxi definition above (helpful ties vs favoritism)
 
 ---
 
