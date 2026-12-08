@@ -6,6 +6,8 @@
 **Time:** about 10 minutes talk + 10 minutes questions  
 **Important:** This is a **plan only**. We do **not** collect real data for this course.
 
+**Group:** Jade, Illies, Agathe, Lina, Antoine, Ines, Chet, Nini
+
 ---
 
 ## Rules from the TA (simple)
@@ -21,7 +23,7 @@
 
 ## Who does what
 
-### Intro lead *(name still TBD — not Nini)*
+### Ines
 **You do this:** You open the talk. You tell the class our question and why it matters.  
 **Your slides:** 1–3  
 **Talk about:** Title and names; our research question; why China and Rocha & Brymer matter
@@ -31,7 +33,7 @@
 **Your slides:** 4–5  
 **Talk about:** What we already know about hiring people you know; the 4–5 papers (year + one short line each)
 
-### 8th member *(name still TBD)*
+### Lina
 **You do this:** You explain the gap — what past work does not answer. You can also help with questions at the end.  
 **Your slides:** 6–7  
 **Talk about:** Why Denmark results may not fit China; guanxi can help **or** hurt
@@ -41,12 +43,12 @@
 **Your slides:** 8–11  
 **Talk about:** Why ties can help or hurt; predictions H1–H4; one sentence on what we add
 
-### Nini *(Stepane Gurgenidze)*
+### Nini
 **You do this:** You summarize the Rocha & Brymer paper. You also say **who** we would study in China and **how** we would collect data (sample = who we ask).  
 **Your slides:** 12–15  
 **Talk about:** Their study design and main findings; our China sample (who, how many, how we reach them)
 
-### Illiès
+### Illies
 **You do this:** You list the measures — the exact survey questions for each idea (variables = what we measure).  
 **Your slides:** 16–19  
 **Talk about:** What we measure; example questions for hiring ties, guanxi, favoritism, and company results
@@ -95,13 +97,13 @@ In Chinese young companies, when founders hire people they know, does company pe
 
 | # | Slide | Who speaks | Seconds | Content |
 |---|-------|------------|---------|---------|
-| 1 | Title | Intro lead | 15 | Title, all names |
-| 2 | Question | Intro lead | 45 | Our research question |
-| 3 | Why it matters | Intro lead | 45 | Why China + this paper |
+| 1 | Title | Ines | 15 | Title, all names |
+| 2 | Question | Ines | 45 | Our research question |
+| 3 | Why it matters | Ines | 45 | Why China + this paper |
 | 4 | What we know | Chet | 40 | Past findings in simple words |
 | 5 | Shared papers | Chet | 35 | 4–5 papers + one line each |
-| 6 | What is missing | 8th | 45 | Gap: China / guanxi not tested this way |
-| 7 | Guanxi idea | 8th | 45 | Help (trust) vs hurt (favoritism) |
+| 6 | What is missing | Lina | 45 | Gap: China / guanxi not tested this way |
+| 7 | Guanxi idea | Lina | 45 | Help (trust) vs hurt (favoritism) |
 | 8 | Our theory | Jade | 40 | Why we expect these effects |
 | 9 | Predictions H1–H3 | Jade | 40 | Main predictions |
 | 10 | Predictions H4 | Jade | 30 | Guanxi stronger vs favoritism weaker |
@@ -110,10 +112,10 @@ In Chinese young companies, when founders hire people they know, does company pe
 | 13 | Core paper findings | Nini | 30 | What they found |
 | 14 | Who we would study | Nini | 35 | Sample: who, where, about how many |
 | 15 | How we collect data | Nini | 35 | Survey plan (not real data now) |
-| 16 | What we measure | Illiès | 25 | List of variables |
-| 17 | Hiring-tie questions | Illiès | 25 | Example items |
-| 18 | Guanxi / favoritism questions | Illiès | 25 | Example items |
-| 19 | Performance + checks | Illiès | 25 | Outcome questions; quality checks |
+| 16 | What we measure | Illies | 25 | List of variables |
+| 17 | Hiring-tie questions | Illies | 25 | Example items |
+| 18 | Guanxi / favoritism questions | Illies | 25 | Example items |
+| 19 | Performance + checks | Illies | 25 | Outcome questions; quality checks |
 | 20 | Analysis steps | Agathe | 30 | Step-by-step plan |
 | 21 | Expected results H1–H3 | Agathe | 30 | What supports each prediction |
 | 22 | Expected results H4 | Agathe | 20 | What supports H4a / H4b |
@@ -122,4 +124,4 @@ In Chinese young companies, when founders hire people they know, does company pe
 | 25 | Limits & next steps | Antoine | 20 | Weak points; future work |
 | 26 | References | Antoine | 15 | Paper list + thank you |
 
-**Still need:** Intro lead name · 8th member name · Chet confirms papers · Jade locks question and predictions
+**Still need:** Chet confirms papers · Jade locks question and predictions
