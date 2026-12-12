@@ -96,9 +96,97 @@ Match **sign + significance** to the hypothesis wording:
 
 > Table [X] reports models for [DV]. In Model [k], the coefficient on [key X] is [b] (SE = [ ], [stars]). This [supports / does not support] H[#], which predicted a [positive/negative] effect. The interaction [X × Mod] is [b_int] ([stars]), indicating that [Mod] [strengthens / weakens] the relationship, so H[#] is [supported / not supported]. N = [ ]; R² = [ ]. The specification includes [FE] and [clustered] standard errors.
 
-## S.6 Essay cue (25-point style)
+## S.6 Synthetic practice tables (made-up — for practice only)
 
-Explain *how* you read a table (coef, SE, stars, R², N, FE), then apply it to one hypothesis with a clear supported/not-supported verdict. Do not invent numbers not shown.
+**Label for all tables below: SYNTHETIC / for practice only.** Numbers are invented so you can practice reading. They are **not** from a real paper or from the sample exam.
+
+Star note used here: \* *p* < .05; \*\* *p* < .01; \*\*\* *p* < .001. Standard errors in parentheses.
+
+### Synthetic Table A — Main effect only
+
+**Hypotheses to test against this table**
+
+- H1: Training intensity positively relates to team performance.  
+- H2: Firm size positively relates to team performance.
+
+**Dependent variable:** Team performance
+
+| Predictor | Model 1 | Model 2 |
+|---|---:|---:|
+| Training intensity | | 0.42*** (0.11) |
+| Firm size | 0.08 (0.06) | 0.05 (0.06) |
+| R&D intensity (control) | 0.15* (0.07) | 0.12† (0.07) |
+| Constant | 1.20*** (0.25) | 0.95*** (0.24) |
+| Firm FE | Yes | Yes |
+| Year FE | Yes | Yes |
+| N | 820 | 820 |
+| Within R² | 0.11 | 0.18 |
+
+† *p* < .10 (shown only in this practice table’s control row).
+
+**How to read Synthetic Table A**
+
+- **H1 — supported.** In Model 2, Training intensity = 0.42 with SE 0.11 and \*\*\* → positive and significant. Matches “positively relates.”  
+- **H2 — not supported.** Firm size stays positive but insignificant (0.05, SE 0.06, no stars).  
+- Also note: N = 820; Within R² rises from 0.11 to 0.18 when training is added; firm and year FE are included.
+
+### Synthetic Table B — Main effect + interaction (moderation)
+
+**Hypotheses**
+
+- H1: Media-reported interstate tension positively relates to subsidiary ESG.  
+- H2: A history of home–host conflict **strengthens** that positive link (enhancing moderation).
+
+**Dependent variable:** Subsidiary ESG score
+
+| Predictor | Model 1 | Model 2 | Model 3 |
+|---|---:|---:|---:|
+| Tension | 0.21** (0.07) | 0.19** (0.07) | 0.14* (0.07) |
+| Conflict history | | 0.06 (0.05) | 0.04 (0.05) |
+| Tension × Conflict history | | | 0.17** (0.06) |
+| ROA (control) | 0.09 (0.08) | 0.08 (0.08) | 0.08 (0.08) |
+| Host-country FE | Yes | Yes | Yes |
+| Year FE | Yes | Yes | Yes |
+| Clustered SE | Firm | Firm | Firm |
+| N | 1,450 | 1,450 | 1,450 |
+| Within R² | 0.09 | 0.10 | 0.13 |
+
+**How to read Synthetic Table B**
+
+- **H1 — supported.** Tension is positive and significant in Model 1 (0.21\*\*) and remains positive/significant when the interaction is added (0.14\*).  
+- **H2 — supported.** Tension × Conflict history = 0.17\*\* → same sign as the main tension effect → enhancing moderation (“stronger when history of conflict”).  
+- Read the interaction row for moderation, not only the main “Conflict history” row (that main term is insignificant here and is not H2 by itself).  
+- N = 1,450; FE and firm-clustered SEs are in the notes.
+
+### Synthetic Table C — Mixed verdicts (wrong sign / null)
+
+**Hypotheses**
+
+- H1: Remote-work share positively relates to innovation output.  
+- H2: High time-zone spread **weakens** that link (buffering moderation).
+
+**Dependent variable:** Innovation output
+
+| Predictor | Model 1 | Model 2 |
+|---|---:|---:|
+| Remote-work share | −0.11 (0.09) | −0.08 (0.09) |
+| Time-zone spread | 0.04 (0.05) | 0.03 (0.05) |
+| Remote × Time-zone spread | | −0.16* (0.07) |
+| Log employees (control) | 0.22*** (0.05) | 0.21*** (0.05) |
+| Industry FE | Yes | Yes |
+| Year FE | Yes | Yes |
+| N | 640 | 640 |
+| Adj. R² | 0.24 | 0.26 |
+
+**How to read Synthetic Table C**
+
+- **H1 — not supported.** Remote-work share is negative and insignificant (−0.11 / −0.08, no stars). H1 needed a significant **positive** effect.  
+- **H2 — partially careful verdict:** the interaction is negative and significant (−0.16\*). That *direction* matches “weakens a positive link,” but because the main remote effect is not a significant positive relationship, you should **not** claim full support for a clean buffering story of H1+H2. Honest exam wording: “H1 not supported; the interaction is significant and negative, but without a supported positive main effect the moderation claim for H2 is not cleanly supported.”  
+- This table trains you to avoid forcing “supported” when signs/significance do not match.
+
+## S.7 Essay cue (25-point style)
+
+Explain *how* you read a table (coef, SE, stars, R², N, FE), then apply it to one hypothesis with a clear supported/not-supported verdict. On a real exam, use only numbers shown on the paper. Use the synthetic tables above only for practice.
 
 <div class="rev">
 
@@ -108,6 +196,7 @@ Explain *how* you read a table (coef, SE, stars, R², N, FE), then apply it to o
 - Interaction row = moderation.
 - Always note N, R², FE/SE.
 - Wrong sign or insignificant ⇒ not supported.
+- Practice on Synthetic Tables A–C; never treat them as real results.
 
 </div>
 
@@ -1076,7 +1165,7 @@ Any week can be examined at this depth. Study every chapter.
 
 | Ch | Topic | Essay core |
 |---|---|---|
-| **S** | Results tables | Coef sign + SE/t + stars (\*/\*\*/\*\*\*) + R² + N + FE/SE notes; interaction=moderation; supported/not |
+| **S** | Results tables | Coef + SE/stars + R² + N + FE; interaction=moderation; supported/not; practice on Synthetic Tables A–C only |
 | **1** | Empirical intro | Construct≠variable; IV/DV/Med/Mod; TT vs TB; common design failures |
 | **2** | Theory & design | Whetten What/How/Why/boundaries; theory≠data/list/diagram/H/review; Davis interesting vs Tihanyi important |
 | **3** | Survey / Med / Mod | Frame>n; α/validity; Baron&Kenny a,b,c′; Sobel vs bootstrap CI; product-term moderation |
