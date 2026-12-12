@@ -41,7 +41,7 @@ branch: "Final-Research-Paper"
 | 13 | LLM-based methods | `PPT 13.pdf` |
 | 14 | Assignments & proposal logic | Assignments pptx + syllabus |
 | App | Assigned papers map | RAR archive |
-| **Last page** | Cheatsheet + TOC | All chapters |
+| **Last PDF pages** | NMTA-style dense cheat sheet (2 A4 sides) + TOC | All chapters + Skill S |
 
 Syllabus assessment reminder: attendance 10%, group work 20%, individual assignment 30%, final exam 40%.
 
@@ -1157,32 +1157,38 @@ Any week can be examined at this depth. Study every chapter.
 
 ---
 
+
 <div class="page-break"></div>
 
-# Cheatsheet + table of contents (last A4 page)
+# Cheatsheet + TOC (NMTA-style A4 pages)
 
-*Titles match book chapters. Equal weight: any week can be a 25-point essay.*
+The **printable last pages** of the PDF are a dense 4-column cheat sheet matching the NMTA final sheet style (blue banners, tiny type, boxes, practice tables). They are also exported alone as `Research-Methods-cheat-sheet-A4.pdf` (2 A4 sides).
 
-| Ch | Topic | Essay core |
-|---|---|---|
-| **S** | Results tables | Coef + SE/stars + R² + N + FE; interaction=moderation; supported/not; practice on Synthetic Tables A–C only |
-| **1** | Empirical intro | Construct≠variable; IV/DV/Med/Mod; TT vs TB; common design failures |
-| **2** | Theory & design | Whetten What/How/Why/boundaries; theory≠data/list/diagram/H/review; Davis interesting vs Tihanyi important |
-| **3** | Survey / Med / Mod | Frame>n; α/validity; Baron&Kenny a,b,c′; Sobel vs bootstrap CI; product-term moderation |
-| **4** | SEM / EFA–CFA | Measurement vs structure; EFA explores / CFA confirms; CFI/RMSEA; SEM≠causation; large N |
-| **5** | Experiments | Random assignment; quasi/natural/naturalistic; internal validity threats; Hawthorne |
-| **6** | Panels | Within variation; FE vs RE; cluster SE; FE≠all endogeneity |
-| **7** | Endogeneity / IV | Omitted/simultaneity/ME; Z relevance+exclusion; 2SLS |
-| **8** | DiD | ΔΔ; parallel trends; Treat×After β₃; pre-trend leads; TWFE |
-| **9** | RDD | Cutoff jump; sharp/fuzzy; density & covariate tests; local effect |
-| **10** | Event study | AR/CAR; estimation vs event window; market model; confounders |
-| **11** | Qualitative / GT | Thick description; theoretical sampling; coding stages; saturation |
-| **12** | Case study | How/why; triangulation; protocol; chain of evidence; analytic generalization |
-| **13** | LLMs | Prompts; coding/lit assist; human validation; report version/prompts/agreement; not causal ID |
-| **14** | Assignments | Five reading Qs; proposal plan without real data |
+- **Side 1:** Skill S (table reading + SYNTHETIC Tables A–C) + Sessions 1–7  
+- **Side 2:** Sessions 8–14 + book TOC + essay moves + causal/measurement/theory toolkits  
+
+Below is a light text TOC for markdown readers (the PDF last pages carry the full dense sheet).
+
+| Ch | Topic |
+|---|---|
+| S | Results tables + synthetic practice A–C |
+| 1 | Empirical intro |
+| 2 | Theory & design |
+| 3 | Survey / Med / Mod |
+| 4 | SEM / EFA–CFA |
+| 5 | Experiments |
+| 6 | Panels |
+| 7 | Endogeneity / IV |
+| 8 | DiD |
+| 9 | RDD |
+| 10 | Event study |
+| 11 | Qual / GT |
+| 12 | Case study |
+| 13 | LLMs |
+| 14 | Assignments |
 
 **Causal toolkit:** Experiment → RDD → IV → DiD → FE panel → OLS association.  
-**Measurement toolkit:** Construct → indicators → reliability (α) → validity → watch common method bias.  
-**Theory toolkit:** Mechanism (why) + boundaries + falsifiability + importance.
+**Stars:** \* .05 \*\* .01 \*\*\* .001 · always check the table note.  
+**SYNTHETIC A–C** = practice only, not real findings.
 
-*End of course summary book.*
+*End of course summary book body — dense cheat sheet pages follow in the PDF.*
