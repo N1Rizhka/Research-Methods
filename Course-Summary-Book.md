@@ -1,6 +1,6 @@
 ---
 title: "Research Methods Course Summary Book"
-subtitle: "Printable exam guide for Nini — Tongji SEM"
+subtitle: "Exam-focused printable guide for Nini — Tongji SEM"
 course: "Research Methods in Management (Dr. Shouming Chen)"
 branch: "Final-Research-Paper"
 ---
@@ -8,861 +8,567 @@ branch: "Final-Research-Paper"
 # Research Methods Course Summary Book
 
 **For:** Nini · Tongji SEM · Research Methods in Management  
-**Purpose:** One printable book that retells every lecture topic in simple English, with short revision boxes.  
-**Rule used here:** Only ideas from the syllabus, slide decks, assignment slides, and assigned-paper archive. Where a topic is thin in the materials, this book says so.
+**Exam format:** 4 essay questions × 25 points (final paper).  
+**How to use this revision:** Start with **Part A** (exam-critical). Use **Part B** for other methods. On exam night, start from the **last page cheatsheet**.
 
-**How to use:** Read chapters in order for understanding. On exam night, start from the last page (cheatsheet + table of contents).
+**Rule:** Ideas come from syllabus, lecture PDFs, assignment slides, and the reading archive. Where materials are thin, the book says so. Do not invent paper results you were not given.
 
 ---
 
-## How this book maps to the course
+## Exam map (from the visible final paper)
 
-| Book section | Lecture materials | Syllabus session |
+| Q | What the paper asks | Go to |
 |---|---|---|
-| 1. Starting empirical research | `PPTs 1.pdf` | Session 1 |
-| 2. Theory and research design | `PPT 2.pdf` + theory papers | Session 2 |
-| 3. Surveys, measurement, mediation & moderation | `PPT3.pdf` | Session 3 |
-| 4. Structural equation modeling | `PPT4.pdf` | Session 4 |
-| 5. Experiments | `PPT 5.pdf` | Session 5 |
-| 6. Longitudinal / panel data | `PPT6.pdf` | Session 6 |
-| 7. Endogeneity and instruments | `PPT 7.pdf` | Session 7 |
-| 8. Difference-in-differences | `PPT 8.pdf` | Session 8 (DiD part) |
-| 9. Regression discontinuity | `PPT 9.pdf` | Sessions 8–9 (RDD) |
-| 10. Event studies | `PPT 10.pdf` | Session 10 |
-| 11. Qualitative methods & grounded theory | `PPT 11.pdf` | Session 11 |
-| 12. Case study research | `PPT 12.pdf` | Session 12 |
-| 13. LLM-based methods | `PPT 13.pdf` | Session 13 |
-| 14. Assignments & proposal logic | Assignments pptx + syllabus | Whole course |
-| 15. Assigned papers map | RAR archive | Reading list |
-| **Cheatsheet (last page)** | All sections | Exam night |
+| 1 | Baron & Kenny mediation + Sobel + bootstrapping | **A1** |
+| 2 | Differences between EFA and CFA | **A2** |
+| 3 | Write a Results section (ESG / geopolitical tension MNEs; image cuts off) | **A3** |
+| 4 | Not fully visible in the photo | Use cheatsheet + Part B as needed |
 
-Course shape (from syllabus): philosophy of social science → quantitative methods → qualitative methods → research proposal presentations → final exam. Assessment: attendance 10%, group work 20%, individual assignment 30%, final exam 40%.
+Professor also expects you to **evaluate model results** (read tables, say if hypotheses are supported). That skill is in **A3**.
 
 ---
 
-# 1. Starting empirical research
+# PART A — Exam-critical chapters
 
-Imagine you want to know whether a new team practice helps performance. You cannot only “feel” that it works. Empirical research asks you to turn the idea into clear concepts, measures, and a design that other people can check.
+---
 
-## 1.1 Why quantitative research is taught first
+# A1. Mediation testing: Baron & Kenny, Sobel, bootstrapping
 
-The opening lecture says quantitative work uses **standardized methods that are public**. In theory, another researcher should be able to repeat your steps. It also forces you to say how you measure the things you care about.
+*Source: Session 3 slides (`PPT3.pdf`). This matches Question 1 almost word for word.*
 
-Strategies of inquiry in the slides:
+## A1.1 The story in one minute
 
-- **Qualitative:** ethnography, case study, narrative; open-ended; emergent.
-- **Quantitative:** surveys, experiments; instrument-based questions; statistics.
-- **Mixed methods:** both, when the question needs both kinds of evidence.
+A simple question is: “Does X predict Y?”  
+Mediation asks a deeper question: **how / why** does X affect Y?
 
-## 1.2 Constructs vs variables (the first vocabulary)
+You propose a middle variable **Me** (the mediator):
 
-A **construct** is a complex idea you cannot touch directly (for example socioeconomic status, or academic ability).  
-A **variable** is something you can measure and give a number (income, grades, a Likert score).
+X → Me → Y
 
-Story version: “job prestige + income” are variables that help you operationalize the construct “socioeconomic status.”
+Example from class: social support → **hopefulness** → well-being in adolescents.
 
-**Operational definition** = how you produce or measure the variable (ask age in years; ask age in categories; guess from appearance — these are different operations).
+Without a causal story and timing (X first, then Me, then Y), the three regressions are only regressions — not a strong mediation claim.
 
-Keep in mind:
+## A1.2 Baron & Kenny (1986): the three-equation method
 
-- What is the **unit of analysis** (person, team, firm)?
-- Justify the operational choice; do not pick it arbitrarily.
-- Keep level of analysis consistent unless your theory is about crossing levels.
+Write three regressions (Judd & Kenny / Baron & Kenny style in the slides):
 
-### Revision box — constructs & variables
+1. **Total effect of X on Y**  
+   \(Y = i_1 + cX + e_1\)  
+   Path **c**: X should significantly predict Y. (Slides say: only test mediation if this link exists; otherwise there is “no relationship to mediate.”)
 
-- Construct = theoretical idea; variable = measurable expression.
-- Independent / predictor / RHS = presumed cause.
-- Dependent / outcome / LHS = presumed effect.
-- Mediator = the *process* (how/why).
-- Moderator = the *context* (when/for whom).
-- Control = alternative causes you hold aside.
+2. **Effect of X on the mediator**  
+   \(Me = i_2 + aX + e_2\)  
+   Path **a**: X should significantly predict Me.
 
-## 1.3 Types of variables
+3. **Y on X and Me together**  
+   \(Y = i_3 + c'X + b\,Me + e_3\)  
+   Path **b**: Me should significantly predict Y.  
+   Path **c'**: the direct X→Y link should become **smaller / less significant** than path **c**.
 
-- **Categorical:** binary (student / not); nominal (ethnicity).
-- **Ordinal:** ordered categories (Likert agree–disagree).
-- **Metric:** interval (Fahrenheit) or ratio (true zero; time spent playing a game).
+**What “mediation present” means in Baron & Kenny steps**
 
-## 1.4 Causal paths, propositions, hypotheses
+- a is significant  
+- b is significant  
+- c' is weaker than c (partial mediation) or becomes non-significant (often called full mediation in this older language)
 
-- Direct: X → Y  
-- Reciprocal: X ⇄ Y  
-- Indirect: X → Z → Y  
+**Important assumption in the slides:** the outcome should not be treated as predicting the mediator in this logic (direction matters).
 
-A **proposition** links concepts. A **hypothesis** links measurable variables and states how they relate. Kerlinger’s idea in the slides: a hypothesis has two or more measurable variables and specifies the relation.
+### Mini answer skeleton for Q1 (Baron & Kenny part)
 
-## 1.5 Two kinds of empirical papers
-
-- **Theory-testing (TT):** begins with a theory, then tests it.
-- **Theory-building (TB):** ends with a theory (often more inductive).
-
-Both still start from a clear research question and systematic data work. Wallace’s loop in the slides: theories → propositions → hypotheses → observation/measurement → accept/reject → induction back to theory.
-
-## 1.6 Common manuscript problems (exam-useful list)
-
-**Theory/introduction problems:** vague question; too many unclear constructs; hypotheses without theory; unclear level of theory; weak use of prior literature.
-
-**Design problems:** measure level ≠ theory level; invalid measures; cross-section used for causal claims; weak controls; weak sampling plan; common method variance; single informant + retrospective recall.
-
-**Other:** over-interpreting results; careless writing; weak contribution.
-
-## 1.7 Journals and finding papers
-
-Top “A” journals listed include AMJ, AMR, ASQ, AJS, ASR, JAP, JIBS, Organization Science, ROB, SMJ. A-/B+ list includes HRM, JOB, JOM, JMS, OBHDP, Organization Studies, Personnel Psychology, and others. Find papers via library, Google Scholar; working papers via SSRN and NBER.
+“To test mediation with Baron & Kenny (1986), I estimate three regressions. First, regress Y on X to get path c. Second, regress the mediator on X to get path a. Third, regress Y on both X and the mediator to get paths b and c′. Mediation is supported when a and b are significant and c′ is reduced relative to c.”
 
 <div class="rev">
 
-**Revision box — Session 1**
+**Revision box — Baron & Kenny**
 
-- Science here = create knowledge with logic + evidence.
-- Measure what your theory names; name IV, DV, Med, Mod, controls.
-- TT starts with theory; TB ends with theory.
-- Bad designs (wrong level, weak measures, cross-section for causation) kill papers.
+- Mediator answers *how/why*.
+- Need paths **a**, **b**, and a reduced **c′** vs **c**.
+- Three equations; timing/causal logic matters.
+- Older rule in slides: start only if X→Y (c) is significant.
+
+</div>
+
+## A1.3 Sobel’s test — what it adds
+
+Baron & Kenny steps show a *pattern*. They do not directly give one clean p-value for the **indirect effect** \(a \times b\).
+
+**Sobel’s test** checks whether the X→Y relation is **significantly reduced** after the mediator enters — in other words, whether the mediation / indirect effect is statistically significant.
+
+Slides’ points:
+
+- Sobel is often seen as **more accurate than only looking at the three steps**.
+- Key assumption: **normality** of the sampling distribution of the indirect effect.
+- **Low statistical power**, especially for small samples / small effects.
+- Rule of thumb cited (MacKinnon et al., 2002): rough n needed ≈ 1000 (small effect), 100 (medium), 50 (large).
+
+### Mini answer skeleton (Sobel)
+
+“Sobel’s test evaluates whether the indirect effect is significant — that is, whether including the mediator significantly reduces the X–Y link. It assumes normality and can have low power in small samples.”
+
+## A1.4 Bootstrapping (Preacher & Hayes, 2004) — what it adds
+
+Bootstrapping repeatedly **resamples the data with replacement** many times (hundreds/thousands). Each resample computes the indirect effect. That builds an **empirical sampling distribution**.
+
+Why slides prefer it over Sobel:
+
+- **Higher power**
+- Does not rely on the same normality assumption in the same way
+- Gives a **point estimate** and a **confidence interval** for the indirect effect
+
+**Decision rule in the slides:** if **zero is not inside** the bootstrap confidence interval, the mediation effect is significant.
+
+(Hayes tools in SPSS are mentioned in class as a practical way to get these CIs.)
+
+### Mini answer skeleton (bootstrap)
+
+“Bootstrapping resamples the data many times to build a confidence interval for the indirect effect. If 0 is outside that CI, mediation is significant. It usually has more power than Sobel and is widely used today.”
+
+## A1.5 One exam paragraph that combines all three
+
+Use this structure in the answer booklet:
+
+1. Define mediation (X→Me→Y; how/why).  
+2. Baron & Kenny three steps (a, b, c, c′).  
+3. Limit of steps alone → need a test of the indirect effect.  
+4. Sobel: tests significance of reduction / indirect effect; normality; power issue.  
+5. Bootstrap: resample; CI; if 0 ∉ CI → significant; usually better power.
+
+<div class="rev">
+
+**Revision box — Sobel vs bootstrap**
+
+- Both test whether mediation (indirect effect) is significant.
+- Sobel = normal-theory test; weaker in small samples.
+- Bootstrap = resample → CI; prefer when 0 is outside CI.
+- Report: indirect effect size + CI (or Sobel z/p) + whether H_mediation is supported.
 
 </div>
 
 ---
 
-# 2. Theory development and research design
+# A2. EFA vs CFA
 
-This chapter answers one practical fear: “I have a topic, but is it a theory?”
+*Source: Session 4 SEM slides (`PPT4.pdf`). This matches Question 2.*
 
-## 2.1 What science is trying to do
+## A2.1 The story
 
-Science seeks truth: explanation, prediction, and (sometimes) control. Truth needs **logic and evidence** that fit each other. Science creates knowledge; applying knowledge is a later step. Ultimate aim in the slides: better the human condition.
+Factor analysis asks: “Do many survey items really measure a smaller number of latent ideas?”
 
-Three purposes of research:
+Two moods:
 
-1. **Exploration** — curiosity, feasibility, method development.  
-2. **Description** — what / where / when / how.  
-3. **Explanation** — why.
+- **EFA (exploratory):** you are still searching. You let the data suggest how items group.  
+- **CFA (confirmatory):** you already have a theory (or strong prior evidence). You **pre-specify** the structure and test whether the data fit it.
 
-Scientific research (slide definition): systematic, controlled, empirical, critical investigation guided by theory/hypotheses **or** resulting in theory/propositions.
+## A2.2 Clear differences (exam table)
 
-## 2.2 Popper and falsification
-
-Popper’s open view: you cannot verify a theory forever. You can **falsify** it (show it is wrong under stated conditions). Testing improves theories; it does not prove them forever. Theories that cannot be tested and revised should be dismissed.
-
-## 2.3 What a theory is (and is not)
-
-Theory is about **what is**, not what should be. Building blocks (Whetten, 1989):
-
-1. **What** — which factors belong (complete but parsimonious).  
-2. **How** — how factors relate.  
-3. **Why** — the mechanism / dynamics that justify the links.  
-4. **Who / where / when** — boundary conditions.
-
-Legitimate contribution examples from slides: change core logic (what/how); challenge assumptions (why); add moderators (who/when/where).
-
-Judging conceptual papers: What’s new? So what? Why so? Well done? Done well? Why now? Who cares?
-
-### Sutton & Staw (1995): theory is not…
-
-1. **Not data** — data shows “what is”; theory explains why.  
-2. **Not a list of variables** — need relations and reasons.  
-3. **Not a diagram alone** — arrows need written logic.  
-4. **Not a set of hypotheses** — hypotheses are predictions from theory.  
-5. **Not a literature review** — summary ≠ new explanatory logic.
-
-Essence: theory = explanatory logic (What / How / Why / boundaries).
-
-### Weick (1995): theorizing is the process
-
-**Theory** = finished product. **Theorizing** = ongoing sense-making process. Weak theorizing produces hollow “theories.”
-
-### DiMaggio (1995): a soft pushback
-
-Sutton & Staw help, but may be too strict. Theory can play multiple roles, not only “explanation.” Cumulation and evaluation context matter.
-
-### Davis (1971): “That’s interesting!”
-
-Interesting theories **deny one taken-for-granted assumption** of their audience (“what seems X is really not-X”). Too weak = obvious; too strong = absurd. Interestingness is relative to audience and era.
-
-### Tihanyi (2020): from interesting to important
-
-Interestingness alone is not enough. Important research hits real organizational/social problems, has real-world impact, and can accumulate. Incentives often reward surprising papers, not hard important problems — so authors must choose deliberately.
-
-<div class="rev">
-
-**Revision box — theory triad for any paper**
-
-- Whetten: Is the theory built (What/How/Why/boundaries)?  
-- Davis: Does it flip one audience assumption?  
-- Tihanyi: Does the question matter for organizations/society?
-
-</div>
-
-## 2.4 Research questions and project design
-
-Good questions are curious, researchable, not too broad/narrow, measurable, and feasible with time and resources.
-
-From question to project: propositions/hypotheses → approach (qualitative for new issues; experiment for cause; survey for association).
-
-**Nine design steps** in the slides: purpose → define concepts → method → measurement → whom/what to study → collect → process → analyze → report.
-
-**Proposal elements:** problem, literature, subjects, measurement, data collection, analysis, schedule, budget, IRB.
-
-Example theory used in class: **Upper Echelons Theory** — executives’ characteristics shape how they read situations → strategic choices → performance.
-
-<div class="rev">
-
-**Revision box — Session 2**
-
-- Theory explains; data/lists/diagrams/hypotheses/reviews alone are not theory.
-- Contribution changes What/How/Why or boundaries.
-- Narrow the RQ iteratively; check capability and appropriateness.
-- Interesting ≠ important; aim for both when you can.
-
-</div>
-
----
-
-# 3. Survey research, measurement, mediation & moderation
-
-Surveys are the workhorse when you need **estimates about a population** from self-reports. They are usually weak for proving cause. Experiments are stronger for cause. Qualitative work is stronger for meaning and process when you do not yet know what to ask.
-
-## 3.1 What a survey is — and is not
-
-**Is:** standardized, replicable questions; sample from a defined population; self-reports of attitudes, behavior, attributes; built for measurement and estimation.
-
-**Is not:** deep open conversation; automatic proof of real behavior; automatically representative; a substitute for experiments when causation is the goal.
-
-## 3.2 Workflow (error can enter at every stage)
-
-1. Research question / constructs  
-2. Instrument (write + pilot)  
-3. Sampling  
-4. Fieldwork  
-5. Data prep (clean, weight, impute)  
-6. Analyze and report  
-
-## 3.3 Sampling story
-
-Three links: **Population** (everyone the question is about) → **Sampling frame** (list you can reach) → **Sample** (whom you measure).
-
-A sample only represents the frame. A bad frame ruins a perfect draw.
-
-- **Probability sampling:** known chance; enables inference (simple random, stratified, cluster, systematic).  
-- **Non-probability:** convenience, quota, snowball, purposive — fine for pilots/hard-to-reach/theory building; weak for population estimates.
-
-Sample size reduces random error, **not** bad frames, bad wording, or self-selection bias. Rough margins in slides (proportion ~50%): n=100 ≈ ±10%; 400 ≈ ±5%; 1000 ≈ ±3%.
-
-## 3.4 Measurement and wording
-
-Break abstract concepts into indicators. Prefer multi-item scales. Example path: life satisfaction → cognitive evaluation → “In most ways my life is close to ideal” → Likert 1–5.
-
-Wording traps: leading; double-barreled; loaded terms; incomplete options.
-
-Questionnaire order: consent → easy warm-ups → core → sensitive → demographics last. Order creates context effects; fatigue hurts quality.
-
-Modes (online / phone / mail / face-to-face) trade cost, response rate, and reach. Mode itself can change answers.
-
-## 3.5 Reliability, validity, measurement error
-
-**Observed score = true score + error.**
-
-- Random error (“noise”) tends to cancel.  
-- Systematic error (“bias”) pushes in one direction.
-
-**Reliability** = consistency (test–retest, parallel forms, internal consistency / Cronbach’s α). Slides: α .80–1.0 acceptable; .70–.80 marginal; <.70 questionable.
-
-**Validity** = measuring the right thing (content, face, construct convergent/discriminant, criterion-related, nomological). Reliability is necessary but not sufficient for validity.
-
-Schwab-style research model: conceptual X'/Y' vs operational X/Y; arrows for conceptual relation, construct validity, internal validity, empirical relation.
-
-Construct validation is ongoing: define → measure → content/factor/reliability → convergent/discriminant/criterion tests. About **4–6 items** per construct often; generate ~2× that at first.
-
-## 3.6 Nonresponse and ethics
-
-Nonresponse hurts when skippers differ on the outcome. Fight with reminders/incentives, early vs late checks, frame comparisons, weighting.
-
-Ethics from design onward: informed consent; privacy; no harm; honest reporting; IRB when required.
-
-## 3.7 Mediation: the “how / why” story
-
-Simple question “Does X cause Y?” is not enough. A **mediator** is the path through which X affects Y.
-
-Classic Baron & Kenny regressions:
-
-1. Y on X (path c)  
-2. Mediator on X (path a)  
-3. Y on X + Mediator (paths c' and b)
-
-Mediation story: a and b matter; c' shrinks relative to c. Without causal timing/argument, these are just regressions. Outcome should not cause the mediator in the assumed story.
-
-Tests: Sobel (needs normality/large n; low power); Preacher & Hayes **bootstrap** (often preferred; if CI excludes 0, indirect effect is significant).
-
-Worked example in slides: social support → hopefulness → adolescent well-being.
-
-## 3.8 Moderation: the “when / for whom” story
-
-A **moderator** changes the size or direction of X→Y (an interaction). Example: unhelpful social support → depression, stronger for women than men.
-
-Interaction types: enhancing; buffering; antagonistic.
-
-Analysis tips from slides:
-
-- Choose moderators a priori.  
-- Code categorical variables (k levels → k−1 codes).  
-- Center/standardize continuous predictors before making the product term (reduces collinearity).  
-- Enter predictors first, then interaction; look for significant ΔR²; then plot simple slopes.
-
-<div class="rev">
-
-**Revision box — Session 3**
-
-- Survey = estimate population traits; weak for cause.
-- Frame quality > raw n.
-- Reliability = consistency; validity = correctness.
-- Mediator = mechanism (a,b,c'); Moderator = interaction (when).
-- Bootstrap often better than Sobel for indirect effects.
-- Center before X×Mod product terms.
-
-</div>
-
----
-
-# 4. Structural equation modeling (SEM)
-
-SEM is the tool for when your story has **latent constructs** (ovals) measured by several observed items (boxes), and you want to test a whole system of relations at once.
-
-## 4.1 SEM in plain language
-
-SEM combines **factor analysis + regression**. Other names in slides: covariance structure analysis, path analysis, CFA, latent variable modeling.
-
-Goals: propose a model with fewer parameters than unique variances/covariances; make the model-implied covariance matrix close to the sample matrix; estimate parameters that make the data most likely.
-
-Key matrices: sample covariances **S**; model-implied **Σ(θ)**; residual = S − Σ(θ). Fit minimizes a weighted gap between S and Σ(θ).
-
-## 4.2 Jargon map
-
-- **Measurement model:** items ↔ latent factors (CFA part).  
-- **Structural model:** relations among latents (or among observed variables in a path model).  
-- **Specification / estimation / identification / evaluation.**  
-- Diagram: box = observed; oval = latent; single arrow = loading/regression; double arrow = covariance.
-
-Identification basics: for one factor, often ≥3 indicators, constraints (fix factor variance or one loading to 1). Over-identified (df>0) preferred; under-identified cannot be estimated; just-identified (df=0) has no overall fit test.
-
-## 4.3 EFA vs CFA
-
-- **EFA:** exploratory; data-driven structure.  
-- **CFA:** confirmatory; you pre-specify number of factors and which items load where.
-
-Process: specify pattern matrix → estimate (often ML) → overall fit + parameter tests → if needed, modification (Lagrange / Wald) carefully.
-
-## 4.4 Fit indices (remember the direction)
-
-- χ²: want *non-significant* for good fit (often unrealistic in large n).  
-- GFI / AGFI: often want > .90.  
-- Standardized residuals / RMSR: smaller better (e.g. < .05).  
-- CFI: >.90 good, .93 better, .95 great (vs independence model).  
-- RMSEA: <.08 good, <.05 better.
-
-Also test each parameter (estimate / SE ≈ z).
-
-Nested models: χ² difference test; Δdf=1 needs Δχ² ≥ 3.84 for p<.05. Non-nested: compare AIC/BIC/ECVI (smaller better).
-
-## 4.5 Limits
-
-SEM is confirmatory and **correlational** — design (e.g., experiment), not SEM software, creates causal warrant. Needs large samples (slides: ~200 for small/medium models; ≥10 cases per estimated parameter). Fancy SEM cannot rescue a bad method.
-
-<div class="rev">
-
-**Revision box — Session 4**
-
-- SEM = measurement (CFA) + structure (paths among latents).
-- Fit = S close to Σ(θ); check overall fit and each path.
-- Over-identified models let you test fit.
-- SEM ≠ automatic causation.
-- Watch sample size.
-
-</div>
-
----
-
-# 5. Experiments
-
-Experiments are the clearest story for causation: **you take an action, then watch what happens**, with comparison built in.
-
-## 5.1 Four kinds named in class
-
-1. **True experiments** — random assignment; experimental vs control; pretest → treatment → posttest (lab or field).  
-2. **Quasi-experiments** — limited/no random assignment (common in management policy evaluation). Example: one branch gets TQM, another does not — groups may not be equivalent.  
-3. **Natural experiments** — treatment happens in the world; researcher only evaluates; no control over who gets treated.  
-4. **Naturalistic experiments** — researcher arranges data collection in natural settings (contrived to happen), still usually without full random assignment/control of confounders.
-
-Difference: natural *just happens*; naturalistic is *arranged* in the field.
-
-## 5.2 Classical experiment pieces
-
-IV (stimulus present/absent), DV, pretest/posttest, experimental group, control group. **Double-blind** helps against expectancy and Hawthorne-type reactivity (people change because they are observed).
-
-Selecting subjects: students raise generalizability questions; randomization vs matching.
-
-## 5.3 Weak pre-experimental designs
-
-- One-shot case study  
-- One-group pretest–posttest  
-- Static-group comparison (two groups, no pretest)
-
-These lack strong controls against rival explanations.
-
-## 5.4 Internal vs external validity threats
-
-**Internal validity** = did the experiment itself produce the effect? Threats listed: history, maturation, testing, instrumentation, statistical regression, selection, mortality/attrition, causal time order, diffusion/imitation of treatments, compensation, compensatory rivalry, demoralization. Also placebo and experimenter expectancy (Pygmalion).
-
-**External validity** = can you generalize? Threats: nonrepresentative subjects; pretest × treatment interaction; operationalization limits.
-
-## 5.5 Strengths and weaknesses
-
-Strengths: isolate the treatment’s impact over time; replication.  
-Weaknesses: lab artificiality → generalization problems. Web experiments may use volunteers; representative samples are not always essential for causal test of a mechanism, but external validity still matters for claims about populations.
-
-<div class="rev">
-
-**Revision box — Session 5**
-
-- True experiment = random assignment + control comparison.
-- Quasi / natural / naturalistic weaken control in different ways.
-- Hawthorne / placebo / expectancy can fake “effects.”
-- Know the classic internal-validity threat list.
-- Strong on cause; weaker on realism/generalization.
-
-</div>
-
----
-
-# 6. Longitudinal research and panel data
-
-A cross-section is a photo. A longitudinal design is a film of the same (or comparable) units over time.
-
-## 6.1 Types of longitudinal data
-
-- **Time series:** large T, small N (one country, many years).  
-- **Pooled cross sections:** different samples each period.  
-- **Panel data:** same entities observed over time (small/medium T, large N) — firms, people, regions.
-
-Why panels? Describe change; better trend estimates; support stronger causal designs (policy evaluation, treatments) than one-shot associations.
-
-## 6.2 Data shape and Stata mindset
-
-Need **long form**: entity and time in rows; variables in columns. Wide form must be reshaped (`reshape`). Set panel structure (`xtset`).
-
-## 6.3 Fixed vs random effects (core story)
-
-Error can include a unit effect \(c_i\):
-
-- If \(c_i\) correlates with X → treat as **fixed effect** (endogeneity concern).  
-- If not → **random effect** (efficiency/SE issues differ).
-
-**Fixed effects** use within-unit variation over time (entity FE, year FE, firm FE). They absorb time-invariant unobservables. Slides show `xtreg, fe`, `reg` with dummies, and `reghdfe` for multiple FE + clustering.
-
-Also covered practically: lagged predictors, within R², rho (share of variance due to unit effects), robust/clustered SEs, tests for heteroskedasticity and serial correlation (`xtserial` more relevant for long T).
-
-Materials are heavy on **Stata how-to**. Conceptual exam core: within vs between variation; FE vs RE logic; FE helps with time-invariant omitted variables but not time-varying endogeneity.
-
-<div class="rev">
-
-**Revision box — Session 6**
-
-- Panel = same units, multiple times.
-- FE uses within change; kills time-invariant confounders.
-- RE assumes unit effect uncorrelated with X.
-- Cluster SEs when errors correlate within entity.
-- FE ≠ cure for all endogeneity.
-
-</div>
-
----
-
-# 7. Endogeneity and instrumental variables
-
-Endogeneity is the quiet villain in management regressions: an explanatory variable is correlated with the error. Then OLS coefficients are **biased and inconsistent**.
-
-## 7.1 Three classic sources
-
-1. **Omitted variables** — ability omitted from a CEO pay regression, but ability correlates with firm size.  
-2. **Simultaneity** — X causes Y and Y causes X (e.g., antitakeover provisions ↔ firm value).  
-3. **Measurement error** — proxy ≠ true construct (book debt for market leverage; option valuation noise). Error in Y and error in X have different consequences; error in X is especially dangerous for consistency.
-
-## 7.2 Ways to respond (menu from slides)
-
-Exogenous-variation strategies: **IV, DiD, RDD**.  
-Modeling strategies: panel FE/RE, matching, measurement-error methods.
-
-## 7.3 Instruments and 2SLS
-
-A valid instrument Z needs:
-
-1. **Relevance:** Z predicts the endogenous X (after controls).  
-2. **Exclusion:** Z affects Y only through X (cov(Z,u)=0).
-
-**2SLS:** (1) regress endogenous X on controls + instruments → get \(\hat{X}\); (2) regress Y on controls + \(\hat{X}\). Prefer software that does both stages with correct SEs.
-
-More instruments can help asymptotically but can hurt in finite samples. Valid instruments come from **economic/institutional understanding** (policy/institutional shocks), not from fishing.
-
-Classroom example: Bennedsen et al. (2007) — gender of first-born child as IV for family CEO succession. First stage: boy-first families more often appoint family CEO. Second stage: IV effect of family succession more negative than OLS.
-
-Also mentioned: lagged instruments (common but need care); panel FE as another partial response to endogeneity from time-invariant confounders.
-
-<div class="rev">
-
-**Revision box — Session 7**
-
-- Endogeneity = corr(X, error) → bad OLS.
-- Sources: omitted vars, simultaneity, measurement error.
-- IV needs relevance + exclusion.
-- 2SLS: predict X, then use predicted X in Y equation.
-- Good Z comes from theory/institutions.
-
-</div>
-
----
-
-# 8. Difference-in-differences (DiD)
-
-DiD tries to mimic an experiment when only some units get a policy/treatment, and you observe them before and after.
-
-## 8.1 The simple 2×2 story
-
-Treatment effect ≈ (Y_treat,after − Y_treat,before) − (Y_control,after − Y_control,before).
-
-Why subtract twice? The control group shows the **secular time path** that would have happened without treatment. Levels can differ; **parallel trends** in the absence of treatment is the key assumption. If the treated group was already on a different trajectory, DiD misstates the effect.
-
-## 8.2 Regression view
-
-DiD is closely tied to **two-way fixed effects** (unit + time). Materials also cover dynamic DiD / event-time dummies when treatment timing is staggered; plot leads/lags to inspect pre-trends and post dynamics; never-treated (or not-yet-treated) units help as controls; cluster SEs.
-
-<div class="rev">
-
-**Revision box — Session 8**
-
-- DiD = difference of changes (treat vs control).
-- Parallel trends is the make-or-break assumption.
-- Check pre-trends with leads.
-- TWFE / event-study DiD for richer timing.
-- Popular identification strategy in applied work.
-
-</div>
-
----
-
-# 9. Regression discontinuity design (RDD)
-
-Strategy choices are endogenous by nature. RDD looks for a **cutoff** that assigns treatment almost like a coin flip for units near the threshold.
-
-## 9.1 Why RDD is special
-
-Among IV, DiD, and RDD, slides call RDD a sharp tool closest to randomized experiments (when assumptions hold), yet underused in strategy.
-
-Core idea: units just above and just below a cutoff should be similar, but treatment jumps.
-
-## 9.2 Running example logic (Flammer-style materials)
-
-Shareholder proposals on long-term executive pay that **pass or fail by a thin vote margin** (e.g., 50.1% vs 49.9%). Near the threshold, passage is quasi-random → discontinuity in adopting long-term incentives → estimate effect on firm outcomes.
-
-Agenda emphasized in slides: discontinuity; randomization/balance tests; estimation; external validity; practical “checklist” mindset.
-
-Also linked reading: Flammer (2015) CSR proposals and financial performance via RDD.
-
-**External validity note:** local effect near the cutoff may not equal effects far from the cutoff. Materials stress balance checks around the threshold.
-
-<div class="rev">
-
-**Revision box — Session 9**
-
-- RDD uses a cutoff where treatment jumps.
-- Compare units just above vs just below.
-- Test that other covariates do not jump.
-- Effect is local to the threshold.
-- Needs a real discontinuous assignment rule.
-
-</div>
-
----
-
-# 10. Event studies
-
-An event study asks: when the market learns something (merger, earnings, product launch, privacy incident…), how much does firm value move **beyond** what we would have expected anyway?
-
-## 10.1 Seven steps
-
-1. Define event + event window  
-2. Select firms  
-3. Measure abnormal returns (actual − expected “normal”)  
-4. Estimate normal-return model in an estimation window (usually before event)  
-5. Test aggregation of ARs  
-6. Diagnostics  
-7. Interpret economically  
-
-## 10.2 Design intuition
-
-More precise timing → more power. Less anticipation/leakage → cleaner surprise. Voluntary events carry manager information. Cascading follow-on events complicate interpretation.
-
-Windows: estimation window → event window around day 0 → optional post window. Common short windows like (−1,+1). Daily data usually more powerful than monthly (MacKinlay). Estimation periods often ~100–300 days daily (Armitage cited).
-
-Normal returns: constant mean model; market model \(R_{it}=\alpha_i+\beta_i R_{mt}+\varepsilon_{it}\) (most common); multifactor; matched control portfolios.
-
-Abnormal return AR; then CAR over days; average across firms. Test H0: no impact.
-
-## 10.3 Link to market efficiency
-
-FFJR (1969) stock-split study as seminal. EMH forms: weak / semi-strong / strong. Grossman–Stiglitz paradox: if prices already contain all information, who pays to gather information?
-
-## 10.4 Critical issues (McWilliams & Siegel theme)
-
-Outliers; confounding events in the window; efficiency assumptions; sample size; window length justification; explaining *why* ARs occur.
-
-Assigned-paper example in syllabus: Martin, Borah & Palmatier on data privacy and performance (event-study style evidence appears in that stream).
-
-<div class="rev">
-
-**Revision box — Session 10**
-
-- AR = actual − expected return.
-- Estimate expected returns before the event.
-- Tight, clean windows help power and interpretation.
-- Aggregate to CAR; test vs zero.
-- Watch confounders and anticipation.
-
-</div>
-
----
-
-# 11. Qualitative research methods & grounded theory
-
-Qualitative (interpretive) research uses **thick verbal description** of people in their own settings. It answers *why/how* in local context, especially when little is known. Quantitative colleagues sometimes dismiss it as less rigorous; the course treats it as a different tradition with its own standards.
-
-Kirk & Miller idea in slides: watch people on their territory, in their language, on their terms.
-
-## 11.1 Qualitative vs quantitative (slide contrast)
-
-Qualitative: Why? How?; meaning; smaller N; inductive patterns.  
-Quantitative: How many?; measurement; generalization via statistics.
-
-Both still care about reliability/validity — but operationalized differently.
-
-## 11.2 Families of approaches mentioned
-
-Action research; case study; ethnography (way of life / culture / fieldwork); historical research; grounded theory; and related interpretive traditions.
-
-## 11.3 Grounded theory (Session 11 focus)
-
-Inductive: start with observations; seek patterns/themes/categories. Case selection guided by **theoretical sampling**. Zig-zag between collecting and analyzing.
-
-Coding path (slides): from raw statements → categories → core category (three-stage coding). Practices: constant comparison; memo writing; theoretical saturation.
-
-Three schools / stances are noted as diverging (Glaser & Strauss; Strauss & Corbin; Charmaz among further readings).
-
-Takeaway spirit: qualitative rigor is explicit, systematic analysis — not “just stories.”
-
-Assigned paper example: Bednar & Brown on “organizational ghosts.”
-
-<div class="rev">
-
-**Revision box — Session 11**
-
-- Qualitative = thick description + participant perspectives.
-- Best when exploring complex, little-known contexts.
-- Grounded theory: sample theoretically, code iteratively, compare constantly, stop at saturation.
-- Rigor comes from transparent analytic process.
-
-</div>
-
----
-
-# 12. Case study research method
-
-Yin’s definition (slides): empirical inquiry into a contemporary phenomenon in its real-life context, when boundaries between phenomenon and context are blurry, using multiple evidence sources.
-
-## 12.1 When case study is the right tool
-
-- How/why questions (process and links, not frequencies).  
-- Contemporary real-world setting.  
-- Researcher cannot control events (unlike experiments).  
-- Need a holistic account.
-
-Compared with experiment (control events; test causation), survey (attitudes/frequencies), archival analysis (documents/records): case study = no control; focus on context-rich explanation.
-
-## 12.2 Design components (Yin)
-
-Questions; propositions; unit(s) of analysis; logic linking data to propositions; criteria for interpreting findings. Theory guides design; generalization is often **analytic**, not statistical.
-
-Case selection logics: critical, revelatory, extreme/unique, typical.
-
-## 12.3 Quality criteria and tactics
-
-- **Construct validity** — correct operational measures; tactics: multiple sources, chain of evidence, key informants review draft.  
-- **Internal validity** — causal/logic claims; pattern matching, explanation building, addressing rival explanations.  
-- **External validity** — domain for analytic generalization; theory, replication logic.  
-- **Reliability** — repeatable operations; protocol + case study database.
-
-## 12.4 Collecting and analyzing
-
-Skills: ask good questions; listen; be adaptive; know the issues; avoid bias from preconceived notions.
-
-**Protocol** raises reliability. Six sources: documentation, archival records, interviews, direct observation, participant observation, physical artifacts. Principles: multiple sources (triangulation); case study database; chain of evidence.
-
-Analysis: general strategies in slides (relying on theoretical propositions, etc.); then report. Strengths: depth, context, triangulation. Limits: generalization, possible bias, time cost. Avoid common pitfalls (vague questions, weak case choice, single source, no chain of evidence).
-
-Traditions you will meet: Yin; Eisenhardt (theory-building from cases); Stake.
-
-Assigned paper example: Su, Gao & Tan on optimal distinctiveness positioning.
-
-<div class="rev">
-
-**Revision box — Session 12**
-
-- Case study = how/why in real context, multiple sources.
-- Design before collect; unit of analysis must be clear.
-- Triangulate; keep a database and chain of evidence.
-- Analytic — not sample-statistic — generalization.
-- Protocol protects reliability.
-
-</div>
-
----
-
-# 13. Large language model (LLM) based methods
-
-Final methods lecture: LLMs as research tools for growing piles of unstructured text (reviews, interviews, emails, reports, social media, meetings).
-
-## 13.1 What an LLM is here
-
-A generative model pretrained on large text that predicts the next token. Researchers steer it with **prompts**; it returns text, labels, or structured output. Features: pretraining knowledge; in-context learning (zero-/few-shot); generation + classification; emergent long-context/reasoning/multilingual abilities at scale.
-
-## 13.2 Why management research cares
-
-Meaning beyond keywords (negation, irony, context, cross-language); lower coding startup cost; broader feasible questions (open-ended, multilingual, long documents). New duties: reliability, validity, reproducibility, ethics.
-
-## 13.3 Method landscape in the slides
-
-1. Text classification & coding  
-2. Sentiment & tone  
-3. Topic & concept extraction  
-4. Qualitative analysis support  
-5. Literature review & synthesis aid  
-6. Expert judgment / structured evaluation tasks  
-
-Method 1 detail emphasized: zero-/few-shot coding against a scheme without huge labeled datasets; iterate schemes quickly.
-
-## 13.4 Reporting checklist (exam-practical)
-
-Report model name/version and access date; full prompts and fixed output format; sampling unit/size and human review ratio; agreement/reliability metrics and comparisons; known limitations, biases, applicability.
-
-Assigned-paper pairing in syllabus: Yang et al. on geopolitical risk and supply-chain adjustment (LLM-era methods session reading).
-
-<div class="rev">
-
-**Revision box — Session 13**
-
-- LLM = promptable pretrained text model.
-- Useful for coding/sentiment/topics/synthesis at scale.
-- Still need human validation and transparent reporting.
-- Reliability, bias, reproducibility, ethics are part of the method.
-
-</div>
-
----
-
-# 14. Assignments and research proposal logic
-
-From `PPTs 1.2 On assignments.pptx` and the syllabus:
-
-## 14.1 Reading summary questions
-
-1. What research question is asked?  
-2. What are the real contributions?  
-3. Why would a top journal accept it?  
-4. What are the strengths?  
-5. What makes a good theory (your view)?
-
-## 14.2 Research proposal (plan only)
-
-Short empirical proposal: literature review; theoretical grounds/contributions; clear hypotheses/RQ; sample and measures; proposed analysis in detail. **No actual data collection or analysis is expected** for the course proposal exercise.
-
-Team presentations: about 20 minutes interactive (syllabus); later sessions schedule 10+10 presentation/Q&A blocks. No written report required unless the team chooses slides.
-
-<div class="rev">
-
-**Revision box — proposal**
-
-- Question → theory → hypotheses → sample/measures → analysis plan.
-- Say what result would support each prediction.
-- Plan ≠ finished empirical paper.
-
-</div>
-
----
-
-# 15. Assigned papers map (archive inventory)
-
-RAR file `Papers to read this semester` (19 PDFs). Use this as a reading compass; details beyond titles/abstracts are in the PDFs themselves.
-
-| # | File (short) | Ties to session theme |
+| Point | EFA | CFA |
 |---|---|---|
-| 1 | Wellman et al. AMJ multimethod editors’ piece | Session 1 |
-| 2.1–2.6 | Whetten; Sutton & Staw; Weick; DiMaggio; Davis; Tihanyi | Session 2 theory |
-| 3 | Li & Tang CEO hubris / discretion (China) | Session 3 moderation |
-| 4 | Li, Yi & Cui emerging-market internationalization | Session 4 SEM-related application |
-| 5 | Jia et al. AI & employee creativity | Session 5 experiment |
-| 6 | Chatterjee & Hambrick CEO narcissism | Session 6 archival/longitudinal style |
-| 7 | Jeong et al. female strategic leadership | Session 7 endogeneity-era SMJ |
-| 8 | Bai & Ru carbon emissions trading | Session 8 DiD-style causal |
-| 9 | Flammer CSR RDD | Session 9 RDD |
-| 10 | Martin et al. data privacy | Session 10 event/performance |
-| 11 | Bednar & Brown organizational ghosts | Session 11 qualitative |
-| 12 | Su, Gao & Tan optimal distinctiveness | Session 12 case-oriented SMJ |
-| 13 | Yang et al. geopolitical risks / supply chains | Session 13 LLM session reading |
+| Purpose | Search for structure; data reduction | Test a hypothesized measurement structure |
+| Constraints | Few a priori constraints; “takes what the data give you” | Strong a priori constraints from theory/prior research |
+| You specify in advance? | Usually not the exact loading pattern | Yes: number of factors; which items load on which factor; often whether factors correlate |
+| Typical use stage | Early scale development / exploration | Measurement model before SEM; construct validation when theory is clear |
+| Fit testing | More descriptive / exploratory extraction | Overall model fit (χ², CFI, RMSEA, etc.) + loading tests |
+| Role in SEM | Not the SEM measurement default | CFA **is** the measurement part of SEM |
 
-**Extraction note:** PDF text extract from `2.1` Whetten and `2.5` Davis was nearly empty (likely scanned image PDFs). Their arguments are still covered in `PPT 2.pdf` as taught in class. All other lecture PDFs and the remaining archive papers opened with extractable text.
+## A2.3 CFA process (enough detail to sound trained)
+
+From the slides, CFA when theory is strong:
+
+- Specify relations a priori (number of factors; free vs fixed loadings).  
+- Observed items load on latents; errors are leftovers.  
+- Estimate (often ML); judge **overall fit** and **individual loadings**.  
+- Identification needs enough information (e.g., one-factor often needs ≥3 indicators and a scaling constraint).
+
+Fit reminders from class:
+
+- χ²: ideally non-significant (hard with large N)  
+- CFI: >.90 good; .95 great  
+- RMSEA: <.08 good; <.05 better  
+
+If fit is bad: report and stop, or carefully modify (Lagrange / Wald) — SEM is still a **confirmatory** approach first.
+
+## A2.4 One exam paragraph
+
+“EFA explores how items group without forcing a preset structure. CFA tests whether data match a theory-based structure you specify in advance (which items load on which factors). CFA is used when theory or prior evidence is strong and is the measurement model inside SEM. EFA is better early, when you are still discovering structure.”
+
+<div class="rev">
+
+**Revision box — EFA vs CFA**
+
+- EFA = discover structure.
+- CFA = confirm hypothesized structure.
+- CFA needs theory + fit indices + significant loadings.
+- In SEM: measurement model ≈ CFA; structural model = paths among latents.
+- SEM/CFA ≠ automatic proof of causation.
+
+</div>
 
 ---
 
-# Materials inventory (what this book is based on)
+# A3. Writing Results & reading tables (exam skill)
 
-**On branch `Final-Research-Paper`:**
+*Question 3 on the visible paper asks you to write a Results section for an ESG / geopolitical-tension MNE study. The photo cuts off before full tables. Even so, the professor wants you to know **how to read model results** and write a clean Results narrative.*
 
-- `Syllabus.pdf`
-- `PPTs 1.pdf` … `PPT 13.pdf` (filenames vary in spacing: `PPT3.pdf`, `PPT4.pdf`, `PPT6.pdf`, etc.)
-- `Papers to read this semester` (RAR, 19 PDFs)
-- `Research-Proposal-Outline.md` (group proposal planning doc; not a lecture deck)
+## A3.1 What Question 3 gives you (from the visible text)
 
-**Also used from Agent Store uploads:** `PPTs 1.2 On assignments.pptx`
+Paper theme: **ESG as a nonmarket strategy under geopolitical tension** (MNE subsidiaries).
 
-**Not invented:** if a slide deck was thin on a sub-point (for example, some LLM methods beyond the listed landscape, or deep proofs behind every panel diagnostic), this book stays with what the materials state and does not fill gaps with outside lectures.
+- **H1 (main effect):** When media-reported interstate tension between home and host rises, the foreign MNE’s host-country subsidiary **enhances ESG performance**.  
+- **H2 (strengthening moderator):** If home and host have a **history of conflict**, the tension→ESG link is **even stronger**.  
+- **H3 (weakening moderator):** If home and host are **already in interstate conflict**, the tension→ESG link **diminishes**.  
+- **Data (start of sample text):** main source **Refinitiv Eikon** (organizational, financial, ESG) for publicly traded firms — text continues off-screen.
+
+You may get more sample details and regression tables on the real screen. Use the method below on whatever table you see.
+
+## A3.2 How to read a results table (left → right)
+
+Most management regression tables look like this story:
+
+1. **Dependent variable** (column title or table note): what is being explained (here: ESG performance).  
+2. **Rows = predictors:** main X, moderators, interactions, controls.  
+3. **Coefficient (β or b):** direction and size of the association.  
+   - Positive + : X up → Y up  
+   - Negative − : X up → Y down  
+4. **Standard error (SE)** often in parentheses under the coefficient.  
+5. **t (or z) ≈ coefficient / SE.** Large |t| → more evidence against zero.  
+6. **p-value / stars:** conventional stars in many papers:  
+   - \* p < .05  
+   - \*\* p < .01  
+   - \*\*\* p < .001  
+   (Always check the table note; some papers also mark † p < .10.)  
+7. **R² / Adj. R² / Within R²:** share of variance explained (panel models may show within R²).  
+8. **N (or firm-years):** sample size used in that model.  
+9. **Fixed effects / clustering notes:** e.g., firm FE, year FE, host-country FE; SE clustered by firm. These tell you what is held constant and how inference is adjusted.  
+10. **Model columns:** Model 1 controls only; Model 2 adds X; Model 3 adds interaction; etc. Compare across columns.
+
+### Supported vs not supported
+
+Match the **sign** and **significance** to the hypothesis wording:
+
+- H says “positive / enhance” → need significant **positive** coefficient on the key term.  
+- H says “diminish / weaken” for a moderation → usually a significant interaction with the **opposite** sign of the main effect (or a pattern that shows a smaller simple slope).  
+- If coefficient has the wrong sign, or is insignificant → hypothesis **not supported** (say that plainly).  
+- “Marginally significant” only if the paper’s note allows p < .10 — do not invent a softer standard.
+
+## A3.3 Special rows you must recognize
+
+**Main effect (H1-type):** look at the coefficient on *media-reported interstate tension*.
+
+**Moderation / interaction (H2, H3-type):** look at the **product term** (Tension × History of conflict; Tension × Ongoing conflict).  
+From Session 3 slides: enter predictors first, then the interaction; a significant interaction (and ΔR²) supports moderation; then describe the direction (enhancing vs buffering).
+
+**Mediation table (if present in other questions):** report a, b, c, c′, plus Sobel or bootstrap CI for the indirect effect.
+
+**SEM/CFA table:** loadings, factor correlations, and fit indices (CFI, RMSEA, χ²) — different from a regression “H supported” table, but same honesty rule: say what meets the cutoff.
+
+## A3.4 Short template: one Results paragraph from a table
+
+Copy this structure; fill brackets from the table in front of you:
+
+> Table [X] reports regression results for [DV]. Model [k] includes [FE / controls]. The coefficient on [X] is [b] (SE = [.], [t/p or stars]). This [supports / does not support] H1, which predicted a [positive/negative] effect.  
+> For H2, the interaction [X × Mod+] is [b_int] ([stars]). The sign indicates that [moderator] [strengthens/weakens] the main relationship, so H2 is [supported / not supported].  
+> For H3, the interaction [X × Mod−] is [b_int] ([stars]), consistent with a [weaker/stronger] effect when [condition], so H3 is [supported / not supported].  
+> The model explains [R²] of the variance (N = [ ]). [Any FE/cluster note in one short clause.]
+
+## A3.5 Worked “exam style” Results draft for the visible ESG hypotheses
+
+*Use only when the real table agrees. If the table disagrees, change “supported” to match the numbers — never force the story.*
+
+**Sample / data sentence (from visible text, then extend with whatever the paper adds on screen):**  
+The analyses use Refinitiv Eikon data on publicly traded firms’ organizational, financial, and ESG information. [Add N, years, subsidiary/host-country structure, and controls exactly as stated in the exam text/table notes.]
+
+**Results narrative template filled for H1–H3 logic:**
+
+> **Results.** Table X presents the models predicting host-country subsidiary ESG performance.  
+>  
+> Hypothesis 1 predicts that higher media-reported interstate tension is associated with higher subsidiary ESG. In the main specification, the coefficient on media-reported interstate tension is positive and statistically significant (b = ___, SE = ___, p ___ / stars ___). This pattern supports H1.  
+>  
+> Hypothesis 2 predicts a stronger tension–ESG link when home and host countries have a history of conflict. The interaction Tension × Conflict history is positive and significant (b = ___, stars ___), indicating an enhancing moderation. H2 is supported.  
+>  
+> Hypothesis 3 predicts a weaker tension–ESG link when home and host are already in interstate conflict. The interaction Tension × Ongoing conflict is negative and significant (b = ___, stars ___), consistent with a diminished effect. H3 is supported.  
+>  
+> Models include ___ fixed effects and ___ controls; standard errors are ___ (e.g., clustered by firm). N = ___; R² (or within R²) = ___. Overall, the estimates are consistent with ESG as a nonmarket response that rises with reported tension, more so under historical conflict, but less so when conflict is already ongoing.
+
+If a hypothesis is insignificant in *your* table, replace the last sentence of that paragraph with: “The coefficient is insignificant (b = ___, p = ___), so H__ is not supported.”
+
+## A3.6 Quick checklist before you hand in Question 3
+
+- Named the DV and the table.  
+- For each hypothesis: coefficient, direction, significance, supported/not.  
+- Interactions interpreted as strengthen/weaken, not as a second main effect only.  
+- Mentioned N, R², FE/SE notes if shown.  
+- Did not invent numbers that are not on the page.
+
+<div class="rev">
+
+**Revision box — reading results**
+
+- Sign + stars must match the hypothesis wording.
+- Interaction row = moderation test.
+- Wrong sign or no stars → not supported.
+- Always report N, R², FE/SE notes briefly.
+- Template: claim → coefficient → support verdict.
+
+</div>
+
+---
+
+# PART B — Full course methods (compact)
+
+*Keep these for Question 4 and for any follow-up “evaluate the model” prompts.*
+
+---
+
+# B1. Starting empirical research
+
+*(Session 1, `PPTs 1.pdf`)*
+
+Empirical work turns ideas into constructs, variables, and designs others can check. Quantitative methods are public and standardized; qualitative methods are open-ended and emergent; mixed methods combine both.
+
+**Construct** = theoretical idea. **Variable** = measurable expression. Operational definition = how you measure it. Keep unit of analysis clear.
+
+Variable roles: IV (cause), DV (effect), mediator (process), moderator (context), controls (rival causes). Types: categorical, ordinal, metric.
+
+Propositions link concepts; hypotheses link measurable variables. Theory-testing papers start with theory; theory-building papers end with theory.
+
+Common failures: vague RQ; weak measures; cross-section used for causal claims; common method bias; over-interpreting results.
+
+<div class="rev">
+
+**Revision — B1:** Construct≠variable; name IV/DV/Med/Mod; TT vs TB; design must match causal claims.
+
+</div>
+
+---
+
+# B2. Theory and research design
+
+*(Session 2, `PPT 2.pdf`)*
+
+Science seeks explanation with logic + evidence. Popper: theories can be falsified, not proven forever.
+
+**Whetten:** good theory states What / How / Why / Who-Where-When.  
+**Sutton & Staw:** theory is not data, variable lists, diagrams alone, hypotheses alone, or literature reviews alone — theory is explanatory logic.  
+**Weick:** theorizing is the ongoing process.  
+**Davis:** interesting theories deny one taken-for-granted assumption.  
+**Tihanyi:** move from merely interesting to important for organizations/society.
+
+Design steps: purpose → define concepts → method → measures → sample → collect → analyze → report.
+
+<div class="rev">
+
+**Revision — B2:** What/How/Why/boundaries; interesting flip; important question.
+
+</div>
+
+---
+
+# B3. Surveys, measurement, moderation (beyond mediation)
+
+*(Session 3, `PPT3.pdf` — mediation is in A1)*
+
+Surveys estimate population attitudes/behaviors with standardized questions. Weak for proving cause. Population → frame → sample. Probability sampling supports inference; non-probability is for pilots/hard-to-reach groups. Bigger n does not fix a bad frame or bad wording.
+
+Reliability = consistency (e.g., Cronbach’s α; slides: .80+ acceptable). Validity = measuring the right construct. Observed = true + error (random vs systematic).
+
+**Moderator** = when/for whom (interaction). Types: enhancing, buffering, antagonistic. Center continuous predictors; create product term; test ΔR²; plot slopes.
+
+Ethics: consent, privacy, no harm, honest reporting, IRB when required.
+
+<div class="rev">
+
+**Revision — B3:** Frame>n; α/validity; moderator = interaction + product term.
+
+</div>
+
+---
+
+# B4. SEM in brief
+
+*(Session 4, `PPT4.pdf` — EFA/CFA detail in A2)*
+
+SEM combines factor analysis + regression. Measurement model (CFA) + structural paths among latents. Fit compares sample covariances S to model-implied Σ(θ). Needs large N; confirmatory first; software does not create causation — design does.
+
+<div class="rev">
+
+**Revision — B4:** Measurement + structure; fit indices; large N; not automatic causation.
+
+</div>
+
+---
+
+# B5. Experiments
+
+*(Session 5, `PPT 5.pdf`)*
+
+True experiment: random assignment, treatment vs control, pre/post. Quasi: limited randomization. Natural: world creates treatment. Naturalistic: researcher arranges field observation without full control.
+
+Threats to internal validity: history, maturation, testing, instrumentation, regression, selection, attrition, diffusion, compensation, rivalry, demoralization; also Hawthorne, placebo, experimenter expectancy. External validity = generalizability. Strength: causal isolation. Weakness: artificiality.
+
+<div class="rev">
+
+**Revision — B5:** Random assignment is the gold standard for cause; know threat list.
+
+</div>
+
+---
+
+# B6. Longitudinal / panel data
+
+*(Session 6, `PPT6.pdf`)*
+
+Panel = same units over time. Fixed effects use within-unit change and absorb time-invariant confounders when \(c_i\) correlates with X. Random effects assume no that correlation. Read tables: coefficient, SE, t, p, within R², rho, cluster notes. FE does not fix all endogeneity.
+
+<div class="rev">
+
+**Revision — B6:** FE vs RE; within variation; cluster SE.
+
+</div>
+
+---
+
+# B7. Endogeneity and IV
+
+*(Session 7, `PPT 7.pdf`)*
+
+Endogeneity = corr(X, error) → biased OLS. Sources: omitted variables, simultaneity, measurement error. IV needs relevance (Z→X) and exclusion (Z affects Y only through X). 2SLS: predict X, then use predicted X in Y equation. Good instruments come from institutions/theory.
+
+<div class="rev">
+
+**Revision — B7:** Omitted/simultaneity/measurement error; Z relevance + exclusion; 2SLS.
+
+</div>
+
+---
+
+# B8. Difference-in-differences
+
+*(Session 8, `PPT 8.pdf`)*
+
+DiD ≈ (Treat_after − Treat_before) − (Control_after − Control_before). Key assumption: **parallel trends**. Check pre-trends with leads. Often estimated with two-way fixed effects / event-time dummies.
+
+<div class="rev">
+
+**Revision — B8:** Parallel trends; ΔΔ; event-study leads/lags.
+
+</div>
+
+---
+
+# B9. Regression discontinuity
+
+*(Session 9, `PPT 9.pdf`)*
+
+Treatment jumps at a cutoff; units just above/below are quasi-comparable. Test covariate balance; effect is local to the threshold. Example logic: close-call shareholder votes.
+
+<div class="rev">
+
+**Revision — B9:** Cutoff jump; local effect; balance checks.
+
+</div>
+
+---
+
+# B10. Event studies
+
+*(Session 10, `PPT 10.pdf`)*
+
+Abnormal return = actual − expected return. Estimate expected returns before the event (often market model). Aggregate to CAR; test vs zero. Clean timing and few confounders help interpretation.
+
+<div class="rev">
+
+**Revision — B10:** AR/CAR; estimation vs event window.
+
+</div>
+
+---
+
+# B11. Qualitative methods & grounded theory
+
+*(Session 11, `PPT 11.pdf`)*
+
+Thick description in real settings; answers why/how when little is known. Grounded theory: theoretical sampling, iterative coding, constant comparison, memos, saturation.
+
+<div class="rev">
+
+**Revision — B11:** Interpretive rigor via systematic coding, not “just stories.”
+
+</div>
+
+---
+
+# B12. Case study research
+
+*(Session 12, `PPT 12.pdf`)*
+
+Yin: contemporary phenomenon in real context; blurred boundaries; multiple sources. Best for how/why without control of events. Quality: construct/internal/external validity + reliability via protocol, triangulation, chain of evidence, case database. Analytic — not statistical — generalization.
+
+<div class="rev">
+
+**Revision — B12:** Multiple sources + chain of evidence; analytic generalization.
+
+</div>
+
+---
+
+# B13. LLM-based methods
+
+*(Session 13, `PPT 13.pdf`)*
+
+Promptable pretrained text models for coding, sentiment, topics, synthesis. Report model/version, prompts, sample, human checks, agreement metrics, limits/ethics.
+
+<div class="rev">
+
+**Revision — B13:** Useful + accountable: transparency and validation required.
+
+</div>
+
+---
+
+# B14. Assignments & proposal logic
+
+Reading summary: RQ, contributions, why top journal, strengths, what makes good theory.  
+Proposal: lit → theory → hypotheses → sample/measures → analysis plan. No real data collection required for the course proposal exercise.
+
+---
+
+# B15. Assigned papers map
+
+Archive `Papers to read this semester` pairs with sessions (Wellman multimethod; theory set Whetten–Tihanyi; Li & Tang hubris; Li/Yi/Cui internationalization; Jia AI experiment; Chatterjee & Hambrick narcissism; Jeong leadership; Bai & Ru carbon trading; Flammer RDD; Martin privacy; Bednar & Brown ghosts; Su et al. distinctiveness; Yang et al. geopolitical supply chains).  
+**Text-extract weak (likely scans):** Whetten 2.1 and Davis 2.5 — content still taught in `PPT 2.pdf`.
 
 ---
 
 <div class="page-break"></div>
 
-# Cheatsheet + table of contents (print last / study first)
+# Cheatsheet + TOC (print last / open first)
 
-*One-page exam map. Section titles match the book.*
+*Section titles match this book. Prioritize A1–A3 for the visible exam questions.*
 
-| Sec | Topic | Tiny story | Must-remember |
+| Sec | Topic | Exam use | Must-remember |
 |---|---|---|---|
-| **1** | Starting empirical research | From fuzzy idea → constructs, variables, design | Construct≠variable; IV/DV/Med/Mod; TT vs TB; common design failures |
-| **2** | Theory & research design | Theory explains; interesting flips an assumption; important matters | Whetten What/How/Why/boundaries; theory ≠ data/list/diagram/hypotheses/review; Davis + Tihanyi |
-| **3** | Surveys + Med/Mod | Ask many people the same questions; then ask *how* and *when* | Frame> n; reliability vs validity; mediator=path; moderator=interaction; bootstrap |
-| **4** | SEM | Test a whole latent model against the covariance matrix | Measurement vs structure; fit indices; SEM≠causation; need large N |
-| **5** | Experiments | Do something to one group, compare | Random assignment; quasi/natural/naturalistic; internal validity threats; Hawthorne |
-| **6** | Panel / longitudinal | Same units over time | FE vs RE; within variation; cluster SE; FE≠all endogeneity gone |
-| **7** | Endogeneity & IV | X correlated with error ruins OLS | Omitted/simultaneity/measurement error; Z relevance+exclusion; 2SLS |
-| **8** | DiD | Treat vs control, before vs after | Parallel trends; ΔΔ; event-time leads/lags |
-| **9** | RDD | Treatment jumps at a cutoff | Local random near threshold; balance tests; local LATE-style claim |
-| **10** | Event study | Did the news move value beyond expected return? | AR/CAR; estimation vs event window; clean timing; confounders |
-| **11** | Qualitative / GT | Watch and interpret in context | Thick description; theoretical sampling; coding; saturation |
-| **12** | Case study | How/why in real context with many sources | Yin design parts; triangulation; chain of evidence; analytic generalization |
-| **13** | LLM methods | Prompt models to code/synthesize text | Zero/few-shot coding; report model+prompts+human checks; ethics |
-| **14** | Assignments | Summarize papers; plan a study | RQ→theory→H→sample→analysis plan; no real data required for proposal |
-| **15** | Papers map | Each session has companion readings | Use archive list; Whetten/Davis scans thin in text extract |
+| **A1** | Mediation: Baron & Kenny + Sobel + bootstrap | **Q1** | 3 regressions (c, a, b/c′); Sobel tests indirect effect (normality, low power); bootstrap CI, significant if 0∉CI |
+| **A2** | EFA vs CFA | **Q2** | EFA explores; CFA confirms preset loadings/factors; CFA = SEM measurement; check fit (CFI/RMSEA) |
+| **A3** | Results writing + table reading | **Q3 + evaluate models** | Sign+stars vs H; interaction=moderation; N/R²/FE/SE; template: b → verdict supported/not |
+| B1 | Empirical basics | vocab | Construct/variable; IV/DV/Med/Mod |
+| B2 | Theory | essays | What/How/Why/boundaries; not data/lists/diagrams |
+| B3 | Survey + moderation | methods | Frame>n; α/validity; product term |
+| B4 | SEM | methods | Measurement+structure; not automatic cause |
+| B5 | Experiments | methods | Random assignment; validity threats |
+| B6 | Panels | tables | FE vs RE; within R²; cluster SE |
+| B7 | Endogeneity/IV | methods | Omitted/simultaneity/ME; relevance+exclusion |
+| B8 | DiD | methods | Parallel trends; ΔΔ |
+| B9 | RDD | methods | Cutoff; local effect |
+| B10 | Event study | methods | AR/CAR; clean window |
+| B11 | Qualitative/GT | methods | Coding; saturation |
+| B12 | Case study | methods | Triangulation; chain of evidence |
+| B13 | LLMs | methods | Prompts + human validation |
+| B14–B15 | Assignments / readings | context | Proposal plan; paper–session map |
 
-**Ultra-short causal toolkit:** Experiment (best control) → RDD (cutoff) → IV (instrument) → DiD (parallel trends) → FE panels (time-invariant confounders) → plain OLS (association only).
-
-**Ultra-short measurement toolkit:** Define construct → indicators → reliability (α) → validity (content/convergent/discriminant) → watch common method bias.
-
-**Ultra-short theory toolkit:** Explain why (mechanism) + state boundaries + flip one assumption + make sure the question matters.
+**Q1 ultra-short:** Baron&Kenny steps → Sobel (normal z-test of indirect effect) → Bootstrap (resample CI; 0∉CI ⇒ significant).  
+**Q2 ultra-short:** EFA discovers structure; CFA tests theory-based structure with fit indices.  
+**Q3 ultra-short:** For each H: state predicted sign → read coefficient & stars → say supported/not → mention N, R², FE.  
+**Causal toolkit:** Experiment → RDD → IV → DiD → FE panel → OLS association.
 
 *End of course summary book.*
