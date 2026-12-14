@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Research Methods study book: one full A4 page per chapter + cheat sheet."""
+"""Build the Research Methods study book: full-page chapters, cheat sheet, practice exam Q&A."""
 
 import io
 from pathlib import Path
@@ -17,6 +17,7 @@ from reportlab.platypus import (
     BaseDocTemplate,
     Frame,
     KeepInFrame,
+    KeepTogether,
     NextPageTemplate,
     PageBreak,
     PageTemplate,
@@ -28,6 +29,7 @@ from reportlab.platypus import (
 from reportlab.platypus.flowables import _listWrapOn
 
 from content import CHAPTERS, CHEAT, COURSE_MAP, RESULTS_PAGES
+from qa_content import QA, QA_INTRO
 
 OUT = Path(__file__).resolve().parent / "Research-Methods-Study-Book.pdf"
 PAGE_W, PAGE_H = A4
@@ -252,8 +254,8 @@ def cover_page(S):
         P(
             "Chapter R comes first because it is a skill you need in almost every week: reading a table of "
             "model results. It uses a made-up (synthetic) table to explain coefficients, standard errors, "
-            "p-values, stars, R² and fixed effects. The last page is a dense cheat sheet for fast review "
-            "before the exam.",
+            "p-values, stars, R² and fixed effects. After the chapters come a one-page cheat sheet and "
+            "practice exam questions with model answers.",
             S["body"],
         ),
         P("Course map: sessions, chapters and assigned papers", S["h2"]),
@@ -296,11 +298,49 @@ def contents_table(S):
         entries.append((name, f"p. {page}" if n == 1 else f"pp. {page}–{page + n - 1}"))
         page += n
     entries.append(("Cheat sheet (all chapters)", f"p. {page}"))
+    entries.append(("Practice exam questions with model answers", f"pp. {page + 1}–{QA_LAST_PAGE}"))
     half = (len(entries) + 1) // 2
     left, right = entries[:half], entries[half:] + [("", "")] * (2 * half - len(entries))
     rows = [[a, b, c, d] for (a, b), (c, d) in zip(left, right)]
     w = AVAIL_W / 2
     return grid_table(rows, [w - 17 * mm, 17 * mm, w - 17 * mm, 17 * mm], S, header=False)
+
+
+QA_LAST_PAGE = "end"
+
+
+def qa_flowables(S):
+    question = ParagraphStyle(
+        "qa_q", parent=S["body"], fontName="Serif-Bold", textColor=NAVY, alignment=TA_LEFT,
+        spaceBefore=6, spaceAfter=3, keepWithNext=1,
+    )
+    section = ParagraphStyle(
+        "qa_section", parent=S["h2"], fontSize=12.4, leading=15.5, textColor=colors.white,
+        backColor=BLUE, borderPadding=(2.5, 4, 3, 4), spaceBefore=12, spaceAfter=6, keepWithNext=1,
+    )
+    out = [
+        P("Practice exam questions with model answers", S["h1"]),
+        P("Essay questions in the style of past final exams, at least three per chapter", S["topics"]),
+        P(QA_INTRO, S["body"]),
+    ]
+    for c, (title, items) in enumerate(QA):
+        label = "R" if c == 0 else str(c)
+        out.append(P(title, section))
+        for q, (text, blocks, past) in enumerate(items, 1):
+            tag = " <font color='#b03a2e'>[past exam]</font>" if past else ""
+            out.append(P(f"Q{label}.{q}. {text}{tag}", question))
+            group = []
+            for block, flow in zip(blocks, render_blocks(blocks, S)):
+                if block[0] in ("caption", "table", "note"):
+                    group.append(flow)
+                    continue
+                if group:
+                    out.append(KeepTogether(group))
+                    group = []
+                out.append(flow)
+            if group:
+                out.append(KeepTogether(group))
+    return out
 
 
 def header_footer(canvas, doc):
@@ -419,15 +459,20 @@ def build():
         PageTemplate(id="cheat", frames=frames, onPage=cheat_banner),
     ])
 
-    story = cover_page(S)
-    for page in RESULTS_PAGES:
-        story += chapter_page(S, page["title"], page["topics"], page["blocks"])
-    for ch in CHAPTERS:
-        story += chapter_page(S, ch["title"], ch["topics"], ch["blocks"])
-    story[-1:] = [NextPageTemplate("cheat"), PageBreak()]
+    global QA_LAST_PAGE
     size = best_cheat_size()
-    story += cheat_flowables(size)
-    doc.build(story)
+    for _ in range(2):
+        FILL_REPORT.clear()
+        story = cover_page(S)
+        for page in RESULTS_PAGES:
+            story += chapter_page(S, page["title"], page["topics"], page["blocks"])
+        for ch in CHAPTERS:
+            story += chapter_page(S, ch["title"], ch["topics"], ch["blocks"])
+        story[-1:] = [NextPageTemplate("cheat"), PageBreak()]
+        story += cheat_flowables(size)
+        story += [NextPageTemplate("main"), PageBreak()] + qa_flowables(S)
+        doc.build(story)
+        QA_LAST_PAGE = pymupdf.open(OUT).page_count
 
     print(f"{'page':40s} natural-fill  extra-gap(pt)")
     for name, ratio, gap in FILL_REPORT:
@@ -438,8 +483,6 @@ def build():
     pdf = pymupdf.open(OUT)
     n = pdf.page_count
     print(f"Wrote {OUT} with {n} pages")
-    if n > 24:
-        print(f"WARNING: {n} pages; chapters should stay at one or two pages each")
 
 
 if __name__ == "__main__":
