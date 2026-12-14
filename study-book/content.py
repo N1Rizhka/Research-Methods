@@ -260,111 +260,224 @@ CHAPTERS = [
     {
         "title": "Chapter 3 · Survey research, measurement, mediation and moderation",
         "topics": "Session 3 · what a survey is, sampling, sample size, question wording and order, survey modes, "
-                  "nonresponse, reliability and validity, mediation (Baron–Kenny, Sobel, bootstrap), moderation (interactions)",
+                  "nonresponse, measurement error, reliability and validity, mediation (Baron–Kenny, Sobel, bootstrap), "
+                  "moderation (interactions)",
         "blocks": [
             ("p", "A company wants to know how satisfied its 20,000 employees are, but it cannot talk to all of them. "
-                  "A <b>survey</b> is the standard answer: a fixed set of questions asked in the same way to a sample, "
-                  "in order to estimate attitudes, behavior and attributes of a larger population. A survey is good "
-                  "for estimating and comparing. It is not a deep conversation, not a record of real behavior, not "
-                  "representative by default, and not a substitute for an experiment when the question is causal."),
-            ("p", "Quality is built at six stages: question, instrument, sampling, fieldwork, data cleaning and "
-                  "analysis. Three links decide whether you can generalize: the <b>population</b> (everyone the question "
-                  "is about), the <b>sampling frame</b> (the list you can actually draw from) and the <b>sample</b>. "
-                  "Probability sampling (simple random, stratified, cluster) allows statistical inference; convenience, "
-                  "quota or snowball samples are fine for pilots only. With a random sample the margin of error is about "
-                  "±10% for n = 100, ±5% for 400, ±3% for 1,000. A bigger sample does not fix a bad frame, leading "
-                  "questions or self-selection."),
+                  "A <b>survey</b> is the standard answer: a standardized procedure that asks a fixed set of questions "
+                  "to a sample, in order to estimate attitudes, beliefs, behavior and attributes of a larger population. "
+                  "A survey is good for estimating and comparing. It is not a deep, open conversation, not a record "
+                  "of real behavior, not representative by default, and not a substitute for an experiment when the "
+                  "question is causal. The method follows the research question, not the other way around:"),
+            ("table", ([
+                ["", "Survey", "Experiment", "Qualitative study"],
+                ["Main goal", "Estimate attitudes and behavior in a population", "Test cause and effect", "Understand meaning and process"],
+                ["Main strength", "Generalizable, comparable, scalable", "Strong causal control through randomization", "Rich, detailed, sensitive to context"],
+                ["Main limit", "Weak on causation and depth", "Artificial setting, hard to generalize", "Small samples, not representative"],
+                ["Choose it when", "You need to describe a population", "A policy or treatment is tested", "You do not yet know what to ask"],
+            ], [27, 50, 49, 50], None)),
+            ("h2", "From question to sample"),
+            ("p", "Quality is built at six stages, and each one can add error: research question, instrument, "
+                  "sampling, fieldwork, data cleaning and analysis. Problems should be fixed where they start, not at "
+                  "the analysis stage. Three links decide whether you can generalize: the <b>population</b> (everyone "
+                  "the question is about), the <b>sampling frame</b> (the list you can actually draw from) and the "
+                  "<b>sample</b> (the people you measure). A sample only represents its frame, so a weak frame ruins "
+                  "even a perfect draw. In <b>probability sampling</b> (simple random, stratified, cluster, systematic) "
+                  "every unit has a known chance of selection, which allows margins of error. Convenience, quota, "
+                  "snowball and purposive samples are cheap and fast, good for pilots and hard-to-reach groups, but "
+                  "their bias is unknown. With a random sample the margin of error is about ±10% for n = 100, ±5% for "
+                  "400, ±3% for 1,000 and ±2% for 2,000; the gains flatten quickly. A bigger sample reduces random "
+                  "error only. It does not fix a bad frame, leading questions or self-selection."),
             ("h2", "Asking good questions"),
-            ("p", "An abstract concept is broken into dimensions and indicators: “life satisfaction” becomes items like "
-                  "“In most ways my life is close to ideal,” rated 1–5. Use 4–6 items per construct and write twice as "
-                  "many at first. Avoid leading, double-barreled and loaded questions and answer options that do not "
-                  "cover all cases. Put easy questions first, sensitive ones late and demographics last. Online surveys "
-                  "are cheap but get lower response; face-to-face is costly but best for sensitive topics. Nonresponse "
-                  "is a problem only if non-responders differ from responders; reminders, comparing early and late "
-                  "responders, and weighting help. Ethics means consent, privacy, no harm and honest reporting."),
-            ("p", "Every observed score is <b>true score + error</b>. <b>Reliability</b> is consistency (test–retest, "
-                  "parallel forms, internal consistency). Cronbach’s alpha of .80 or more is acceptable, .70–.80 "
-                  "marginal, below .70 questionable. <b>Validity</b> means measuring the right thing: content, face, "
-                  "convergent, discriminant and criterion validity. An unreliable measure cannot be valid, but a "
-                  "reliable one can still measure the wrong thing."),
-            ("h2", "Mediation: how and why"),
-            ("p", "A <b>mediator</b> explains how X affects Y. Baron and Kenny use three regressions: Me = aX, Y = cX, "
-                  "and Y = c′X + bMe. Mediation needs a significant a and b, and c′ smaller than c. The <b>Sobel test</b> "
-                  "checks whether the indirect effect a × b differs from zero, but it needs large samples. The "
-                  "<b>bootstrap</b> (Preacher and Hayes) resamples the data thousands of times; if the 95% interval "
-                  "of a × b does not include zero, the indirect effect is significant. Lecture example: hopefulness "
-                  "mediates the link between social support and well-being in 99 adolescents."),
+            ("p", "An abstract concept is broken into dimensions and indicators. “Life satisfaction” becomes a "
+                  "cognitive judgment of one’s life, measured with items like “In most ways my life is close to ideal,” "
+                  "rated 1–5. Constructs can be measured with indicators (ROI for firm performance), with established "
+                  "scales (the Minnesota Satisfaction Questionnaire for job satisfaction) or with proxies. Use several "
+                  "items, usually 4–6 per construct, and write twice as many at first. Avoid <i>leading</i> questions "
+                  "(“Don’t you agree…?”), <i>double-barreled</i> ones (“useful and well taught?”), <i>loaded</i> words "
+                  "(“the outdated policy”) and answer options that do not cover all cases. Order matters too: consent, "
+                  "easy warm-ups, core questions, sensitive questions, and demographics last. Online surveys are "
+                  "cheapest but get lower response; face-to-face costs most but works best for sensitive topics, and "
+                  "mixing modes across groups can bias comparisons. A low response rate is a problem only if "
+                  "non-responders differ from responders; reminders, small incentives, comparing early and late "
+                  "responders, and weighting help. Ethics means consent, privacy, no harm, honest reporting and "
+                  "ethics review."),
+            ("h2", "Measurement quality: reliability and validity"),
+            ("p", "Every observed score is <b>true score + measurement error</b>. Random error (mood, fatigue) is "
+                  "noise that tends to cancel out; systematic error (confusing terms, low literacy) pushes answers in "
+                  "one direction. <b>Reliability</b> is freedom from random error, checked by test–retest, parallel "
+                  "forms or internal consistency. Cronbach’s alpha of .80 or more is acceptable, .70–.80 marginal, "
+                  "below .70 questionable; test–retest values can be as low as .50–.60. <b>Validity</b> means measuring "
+                  "the right thing. <i>Content</i> validity asks whether the items cover the concept (OCB needs "
+                  "altruism, conscientiousness, sportsmanship, civic virtue and courtesy). <i>Face</i> validity asks "
+                  "whether it looks right to respondents. <i>Convergent</i> validity: it correlates with other measures "
+                  "of the same concept; <i>discriminant</i>: it does not correlate with unrelated ones; "
+                  "<i>criterion</i>: it predicts an outcome, as reported income should predict a credit score. If a "
+                  "measure is not reliable it cannot be valid, but a reliable measure can still measure the wrong "
+                  "thing."),
+            ("newpage", None),
+            ("h2", "Mediation: how and why X affects Y"),
+            ("p", "Most research starts with “Does X predict Y?” Good research then asks two further questions. "
+                  "A <b>mediator</b> answers <i>how</i> or <i>why</i>: X changes the mediator, and the mediator changes "
+                  "Y. A <b>moderator</b> answers <i>when</i> or <i>for whom</i>: the X–Y relation is stronger, weaker or "
+                  "reversed depending on a third variable. Do not mix them up."),
+            ("p", "Baron and Kenny (1986) test mediation with three regressions: (1) Y = cX, the total effect; "
+                  "(2) Me = aX, the effect of X on the mediator; (3) Y = c′X + bMe, both together. Mediation needs a "
+                  "significant a, a significant b in the third equation, and a direct effect c′ that is smaller (or less "
+                  "significant) than c. If c′ drops to zero we speak of full mediation; if it only shrinks, partial "
+                  "mediation. Two warnings from the slides: test mediation only when there is a relation to mediate, "
+                  "and remember that the outcome must not cause the mediator. Without a causal argument (ideally X "
+                  "randomized and the mediator measured after X and before Y) these are just regression equations."),
+            ("p", "The lecture example (Yarcheski et al., 1994) asks whether hopefulness explains why social "
+                  "support improves well-being in 99 adolescents aged 15–17. All three variables were correlated "
+                  "(r = .55, .57 and .60). In the first equation social support explained 32% of the variance in "
+                  "hopefulness; in the second it explained 30% of well-being; in the third, with both predictors, "
+                  "hopefulness carried part of the effect and the direct effect of support became weaker."),
+            ("p", "The <b>Sobel test</b> checks directly whether the indirect effect a × b differs from zero. It is "
+                  "more accurate than the step logic but assumes a normal distribution, so it has low power: you need "
+                  "about 1,000 cases to detect a small effect, 100 for a medium and 50 for a large one. The "
+                  "<b>bootstrap</b> method of Preacher and Hayes (2004) draws thousands of resamples with replacement, "
+                  "computes a × b in each, and builds a confidence interval. If the 95% interval does not include "
+                  "zero, the indirect effect is significant. This is now the standard way to report mediation."),
             ("h2", "Moderation: when and for whom"),
-            ("p", "A <b>moderator</b> changes the strength or direction of the X–Y relation; statistically it is an "
-                  "interaction. The effect can be enhancing, buffering or antagonistic. Steps: code categories as "
-                  "dummies, center or standardize continuous variables, create the product X × Z, enter main effects "
-                  "first and the product second, check whether R² rises significantly, and plot simple slopes at low, "
-                  "medium and high Z. Do not cut a continuous variable into groups. The assigned paper by Li and Tang "
-                  "(2010) tests whether managerial discretion moderates the effect of CEO hubris on risk taking."),
+            ("p", "A moderator changes the strength or direction of the X–Y relation; statistically it is simply an "
+                  "<b>interaction</b>. The slide example: unhelpful social support increases depression, and the "
+                  "relation may be stronger for women than for men, because relationships tend to matter more to "
+                  "them. Moderators and the type of interaction should be chosen before the analysis. An "
+                  "<i>enhancing</i> moderator makes the effect larger, a <i>buffering</i> one makes it smaller, and an "
+                  "<i>antagonistic</i> one reverses it."),
+            ("p", "The steps are always the same. Code categorical variables as dummies (levels minus one: female = 1, "
+                  "male = 0). Center or standardize continuous variables, because the product term is otherwise highly "
+                  "correlated with its parts. Create the product X × Z. Enter X and Z first, then add the product, and "
+                  "check whether R² rises significantly. Read the main effects only in the full model: with centered "
+                  "variables, each one is the effect at the <i>average</i> level of the other. Finally, plot simple "
+                  "slopes at low, medium and high Z. Use regression, not ANOVA on artificially split groups, so "
+                  "continuous variables stay continuous. Li and Tang (2010) test whether managerial discretion "
+                  "moderates the effect of CEO hubris on risk taking."),
+            ("table", ([
+                ["", "Mediation", "Moderation"],
+                ["Question it answers", "How or why does X affect Y?", "When, or for whom, does X affect Y?"],
+                ["Role of the third variable", "Lies on the path: X → Me → Y", "Changes the strength of X → Y"],
+                ["Typical test", "a × b with bootstrap confidence interval", "X × Z product term and ΔR²"],
+                ["Slide example", "Hopefulness links support and well-being", "Gender changes support → depression"],
+            ], [40, 68, 68], None)),
             ("terms", [
                 ("Sampling frame", "The list or reachable set of units from which the sample is actually drawn."),
                 ("Cronbach’s alpha", "Internal consistency of a multi-item scale; .80+ is acceptable."),
                 ("Indirect effect", "The part of X’s effect on Y that passes through the mediator (a × b)."),
+                ("Simple slope", "The effect of X on Y at one chosen level of the moderator (e.g., ±1 SD)."),
+                ("Centering", "Subtracting the mean so zero means “average”; reduces collinearity with the product term."),
             ]),
-            ("remember", "Mediation answers how or why; moderation answers when or for whom. Surveys estimate well "
-                         "but carry causal claims only weakly."),
+            ("remember", "Mediation answers how or why; moderation answers when or for whom. Report mediation with a "
+                         "bootstrap interval and moderation with a product term, ΔR² and a simple-slopes plot."),
         ],
     },
     # ------------------------------------------------------------------ 4
     {
         "title": "Chapter 4 · Structural equation modeling (SEM), EFA and CFA",
-        "topics": "Session 4 · latent variables, measurement and structural models, covariance logic, specification, "
-                  "identification, estimation, fit indices, EFA versus CFA, nested model comparison, limitations",
+        "topics": "Session 4 · latent variables, measurement and structural models, covariance logic, tracing rules, "
+                  "specification, identification, estimation, fit indices, EFA versus CFA, nested model comparison, limitations",
         "blocks": [
             ("p", "Many ideas in management, such as self-esteem, commitment or trust, cannot be measured with one "
                   "question. We use several items and assume they all reflect one hidden concept. <b>Structural "
                   "equation modeling</b> lets you model these hidden (latent) concepts and the relations between them "
-                  "in one step. SEM has many names: covariance structure analysis, causal modeling, path analysis, "
-                  "confirmatory factor analysis, latent variable modeling. In short, it combines factor analysis and "
-                  "regression, works with continuous and discrete variables, and gives both significance tests and "
-                  "measures of overall model fit."),
-            ("p", "The logic is simple to say. Your data give a <b>sample covariance matrix S</b>. Your model implies "
-                  "a covariance matrix <b>Σ(θ)</b>. Estimation, usually maximum likelihood, chooses the parameters "
-                  "that make Σ(θ) as close as possible to S; the differences form the residual matrix. A good model "
-                  "uses fewer parameters than the p(p + 1)/2 unique variances and covariances, and its implied matrix "
-                  "is not significantly different from S. In diagrams, boxes are measured variables, ovals are latent "
-                  "variables, single-headed arrows are loadings or regression paths, and double-headed arrows are "
-                  "covariances. The <b>measurement model</b> links items to latent factors; the <b>structural "
-                  "model</b> links factors to each other."),
+                  "in one step. SEM has many names: covariance structure analysis, causal modeling, simultaneous "
+                  "equations, path analysis, confirmatory factor analysis, latent variable modeling. In short, it "
+                  "combines factor analysis and regression, works with continuous and discrete variables, explains the "
+                  "data with few parameters, and gives both significance tests and measures of overall model fit."),
+            ("h2", "The core idea: compare two covariance matrices"),
+            ("p", "Your data give a <b>sample covariance matrix S</b>: the variances of all items on the diagonal and "
+                  "their covariances off the diagonal. Your model implies its own matrix, <b>Σ(θ)</b>. Estimation, "
+                  "usually maximum likelihood, chooses the parameters θ that make Σ(θ) as close as possible to S, by "
+                  "minimizing a weighted sum of squared differences. The differences that remain form the "
+                  "<b>residual matrix</b>. The goals of SEM follow from this: use fewer parameters than the "
+                  "p(p + 1)/2 unique variances and covariances, produce an implied matrix that is not significantly "
+                  "different from S, and find the population values that make the sample data most likely."),
+            ("p", "How does a model “imply” covariances? The slides use <b>tracing rules</b>. In a one-factor model "
+                  "with three items X1–X3, the covariance between two items is found by tracing the path from one item "
+                  "to the factor and back to the other, multiplying the loadings: .9457 × 1 × 1.1445 = 1.0824 for X1 "
+                  "and X2. The variance of an item is the traced path back to itself plus its unique (error) variance: "
+                  ".9457² + .9838 = 1.8782. In the slide example the implied matrix matched the sample matrix almost "
+                  "exactly, so the residuals were about .0001. With 492 cases, χ² = fit function × (N − 1) was close to "
+                  "zero."),
+            ("p", "Diagrams have a fixed grammar. Boxes are measured variables, ovals are latent variables, "
+                  "single-headed arrows are loadings or regression paths, and double-headed arrows are covariances. "
+                  "The <b>measurement model</b> is the factor-analysis part that links items to latent factors. The "
+                  "<b>structural model</b> links factors to each other (prediction). If a model has no latent factors, "
+                  "only a path model between measured variables remains. Each latent dependent variable also has a "
+                  "disturbance (d), the part of it the model does not explain, just like the error term in regression."),
             ("h2", "Four steps: specify, identify, estimate, evaluate"),
-            ("p", "<b>Specification</b> means drawing the model and writing one equation for every variable that "
-                  "receives an arrow, for example S1 = λ1 × Academic self-esteem + e1. <b>Identification</b> asks whether "
-                  "the model can be solved: degrees of freedom = unique elements − estimated parameters. With four "
-                  "items there are 4 × 5 / 2 = 10 elements; four loadings and four error variances give df = 2. "
-                  "Over-identified models (df > 0) are ideal because fit can be tested; just-identified models (df = 0) "
-                  "cannot test fit; under-identified models cannot be estimated. A single factor needs at least three "
-                  "indicators and a fixed scale (factor variance or one loading set to 1)."),
-            ("p", "<b>Evaluation</b> happens at two levels. First, overall fit: χ² = fit function × (N − 1) should be "
-                  "non-significant, but it grows with sample size, so we also use indices. GFI and AGFI above .90 are "
-                  "good; standardized RMR below .05 is good; <b>CFI</b> above .90 is good, .93 better, .95 great; "
-                  "<b>RMSEA</b> below .08 is good and below .05 better. If the model is rejected, do not interpret the "
-                  "parameters. Second, each parameter: estimate ÷ SE gives a critical ratio read like a z-value."),
-            ("h2", "EFA, CFA and comparing models"),
-            ("p", "<b>Exploratory factor analysis</b> “takes what the data give you”: it searches for structure "
-                  "without fixing the number of factors. <b>Confirmatory factor analysis</b> tests a structure stated in "
-                  "advance, for example items S1–S4 for academic self-esteem and S5–S8 for relationship self-esteem, "
-                  "with the two factors allowed to correlate. Once the CFA fits, the structural model is path analysis "
-                  "with latent variables, such as illness perceptions → coping → depression. Nested models (one is a "
-                  "restricted version of the other) are compared with the <b>χ² difference test</b>: with Δdf = 1, a "
-                  "Δχ² of 3.84 or more means the fuller model fits better; otherwise keep the simpler one. Non-nested "
-                  "models are compared with AIC, BIC or ECVI, where smaller is better."),
-            ("p", "SEM is confirmatory and needs theory first. It is correlational, not causal by itself, and it needs "
-                  "large samples: about 200 cases, or at least 10 per estimated parameter. A fancy technique does not "
-                  "repair a weak design. The assigned paper by Li, Yi and Cui (2017) uses this kind of modeling."),
+            ("p", "<b>Specification.</b> Draw the model and write one equation for every dependent variable (every "
+                  "variable that receives a one-headed arrow). For a two-factor model: S1 = λ1 × Academic self-esteem + "
+                  "e1, …, S5 = λ5 × Relationship self-esteem + e5, and so on. A pattern matrix marks each loading as "
+                  "free (*, estimated) or fixed (0). Variables with no arrow pointing at them are independent; their "
+                  "variances and covariances, such as the correlation between the two factors, are also estimated."),
+            ("p", "<b>Identification.</b> Can the equations be solved? Degrees of freedom = unique elements in S − "
+                  "estimated parameters. With four items there are 4 × 5 / 2 = 10 elements; four loadings and four "
+                  "error variances use 8, so df = 2. <i>Over-identified</i> models (df > 0) are ideal because fit can be "
+                  "tested. <i>Just-identified</i> models (df = 0) give estimates but no fit test. <i>Under-identified</i> "
+                  "models cannot be estimated. A single factor needs at least three indicators with non-zero loadings, "
+                  "no correlated errors, and a fixed scale: set the factor variance or one loading to 1. The scale "
+                  "must be fixed because a latent variable has no natural unit; without it, a larger factor variance "
+                  "and smaller loadings would fit the data equally well."),
+            ("p", "<b>Estimation and evaluation.</b> The software estimates all parameters and their standard errors. "
+                  "Evaluation then happens at two levels, and the order matters. First comes overall fit, which tells "
+                  "you whether to accept the model at all. If the model is rejected, do not interpret its parameters; "
+                  "report that and stop, or move to a careful modification phase (Lagrange multiplier and Wald tests "
+                  "suggest paths to add or drop, but changes must make theoretical sense). Second, if the model fits, "
+                  "test each parameter: the estimate divided by its standard error is a critical ratio, read like a "
+                  "z-value (above 1.96 means p &lt; .05)."),
+            ("newpage", None),
+            ("caption", "Fit indices used in the course and how to read them"),
+            ("table", ([
+                ["Index", "Type", "What it measures", "Good value"],
+                ["χ² test", "Statistical test", "Difference between S and Σ(θ); grows with N", "Non-significant (p > .05)"],
+                ["GFI / AGFI", "Absolute", "Share of variances and covariances explained", "> .90"],
+                ["Standardized RMR", "Absolute", "Average size of the residuals", "&lt; .05"],
+                ["CFI", "Comparative", "Improvement over a null model with no factors", "> .90 good, .93 better, .95 great"],
+                ["RMSEA", "Parsimony-adjusted", "Misfit per degree of freedom", "&lt; .08 good, &lt; .05 better"],
+                ["AIC / BIC / ECVI", "Comparison", "Fit penalized for complexity (non-nested models)", "Smaller is better"],
+            ], [32, 32, 66, 46], None)),
+            ("p", "Because χ² almost always becomes significant in large samples, researchers rarely rely on it alone. "
+                  "Report several indices together, for example χ²(df), CFI, RMSEA and SRMR, and let them tell a "
+                  "consistent story. An illustrative reading: “χ²(19) = 42.1, p = .002; CFI = .96; RMSEA = .05; "
+                  "SRMR = .04.” The χ² test rejects the model, but with several hundred cases this is expected; the "
+                  "three indices are all in the good range, so the model is accepted and its loadings and paths can now "
+                  "be interpreted. If CFI were .85 and RMSEA .11, you would stop and not interpret any path."),
+            ("h2", "EFA and CFA"),
+            ("p", "<b>Exploratory factor analysis</b> “takes what the data give you.” It searches for structure, "
+                  "or reduces many items to a few components, without fixing the number of factors in advance. "
+                  "<b>Confirmatory factor analysis</b> is used when strong theory or earlier research tells you the "
+                  "structure. You state in advance how many factors there are, which items load on which factor, and "
+                  "whether the factors correlate. In the slide example, S1–S4 measure academic self-esteem and S5–S8 "
+                  "relationship self-esteem; each item loads only on its own factor, and the two factors may correlate. "
+                  "We usually look at the standardized loadings and the factor correlation. A typical paper runs EFA "
+                  "in a pilot sample and CFA in the main sample, and reports the CFA fit before testing any hypothesis."),
+            ("h2", "The structural model and nested comparisons"),
+            ("p", "Once the measurement model fits, the structural model is “path analysis with latent variables.” "
+                  "The slide example has two equations: Coping = γ21 × Illness perceptions + d2, and Depression = "
+                  "γ31 × Illness perceptions + γ32 × Coping + d3. Model 1 leaves out the direct path from illness "
+                  "perceptions to depression (only the indirect path through coping); Model 2 includes it. Model 1 is "
+                  "<b>nested</b> in Model 2: it is the same model with one parameter fixed to zero. The nested model "
+                  "always has a higher χ² and more df. Compare them with the <b>χ² difference test</b>: Δχ² = χ²nested − "
+                  "χ²target, Δdf = dfnested − dftarget. With Δdf = 1, a Δχ² of 3.84 or more (p &lt; .05) means the "
+                  "fuller model fits better; otherwise keep the simpler model. Models that are not nested are compared "
+                  "with AIC, BIC or ECVI."),
+            ("h2", "Limits of SEM"),
+            ("p", "SEM is confirmatory: you need theory before you draw arrows. It is correlational, not causal by "
+                  "itself; only the design creates causal evidence, although SEM can be used with experimental data to "
+                  "test mediation. The biggest limit is sample size: about 200 cases for a small or medium model, and at "
+                  "least 10 cases per estimated parameter. A fancy technique does not repair a weak design. The "
+                  "assigned paper, Li, Yi and Cui (2017), uses this kind of modeling."),
             ("terms", [
                 ("Latent variable", "A concept not observed directly, measured through several indicators."),
                 ("Factor loading", "How strongly an item reflects its latent factor."),
+                ("Residual matrix", "S minus Σ(θ): what the model fails to reproduce."),
                 ("Degrees of freedom", "Unique variances/covariances minus estimated parameters; must be ≥ 0."),
-                ("CFI / RMSEA", "Fit indices: CFI ≥ .90–.95 is good; RMSEA ≤ .08 good, ≤ .05 better."),
-                ("Nested models", "One model is the other with some paths removed; compare them with the χ² difference test."),
+                ("Nested models", "One model is the other with some paths fixed to zero; compare with the χ² difference test."),
             ]),
             ("remember", "Check the measurement model first, then the structure. Do not read paths from a model that "
-                         "does not fit."),
+                         "does not fit, and report several fit indices together."),
         ],
     },
     # ------------------------------------------------------------------ 5
@@ -428,61 +541,109 @@ CHAPTERS = [
     {
         "title": "Chapter 6 · Longitudinal research and panel data",
         "topics": "Session 6 · cross-sectional versus longitudinal data, time series, pooled cross sections, panels, "
-                  "long form and xtset, fixed effects, random effects, Hausman and other tests, clustered standard errors",
+                  "long form, reshape and xtset, fixed effects, random effects, reading Stata output, Hausman and other tests",
         "blocks": [
             ("p", "A cross-sectional study is a single photograph: one moment, different people. A longitudinal study "
                   "is a film: several moments, often the same people or firms. With one photo you can see that big "
-                  "firms trade more, but you cannot see what happens to a firm when its trade grows. Session 6 is about "
-                  "the film. There are three types of longitudinal data. <b>Time series</b> have many periods for few "
-                  "units, such as one country’s GDP. <b>Pooled cross sections</b> draw a new sample each period. "
-                  "<b>Panel data</b> follow the same units (people, firms, countries) over several periods. Panels let "
-                  "us describe change, get better estimates of trends and move closer to causal analysis, for example "
-                  "in policy evaluation."),
-            ("p", "Before any model, the data must be in <b>long form</b>: one row per unit and period, variables in "
-                  "columns. Wide data must be reshaped. In Stata you turn text IDs into numbers (encode), declare the "
-                  "panel with <i>xtset country year</i>, and look at the data with <i>xtline</i>. A panel is "
-                  "balanced if every unit appears in every year. <i>xtsum</i> splits variation into “between” (across "
-                  "units) and “within” (over time inside a unit). Skewed variables such as GDP are often logged."),
+                  "firms trade more, but you cannot see what happens to a firm when its trade grows. Cross-sectional "
+                  "surveys such as the Labour Force Survey show change at the level of society; longitudinal studies "
+                  "such as birth cohort studies show change inside each person. Session 6 is about the film."),
+            ("p", "There are three types of longitudinal data. <b>Time series</b> have many periods for few units, "
+                  "such as one stock price or one country’s GDP. <b>Pooled cross sections</b> draw a new independent "
+                  "sample each period, like the General Social Survey or a census. <b>Panel data</b> follow the same "
+                  "units (households, firms, countries) over several periods: (X<sub>it</sub>, Y<sub>it</sub>) for unit "
+                  "i at time t. We use panels for three reasons: to describe change (careers, attitudes, child "
+                  "development), to get better estimates of trends than one cross-section can give, and to move closer "
+                  "to causal models, for example in policy evaluation. The costs are data problems: sampling and "
+                  "coverage, dropout in individual panels, and correlation between countries in macro panels."),
+            ("h2", "Preparing the data"),
+            ("p", "Panel commands need <b>long form</b>: one row per unit and period, variables in columns. Data often "
+                  "arrive in wide form, with years or countries as columns, and must be reshaped (<i>reshape long gdp, "
+                  "i(id) j(year)</i>); Stata does not accept numbers as column names, so add a letter first. Text IDs "
+                  "must be turned into numbers with <i>encode country, gen(country1)</i>. Then declare the panel with "
+                  "<i>xtset country1 year</i>. Stata reports whether the panel is <b>balanced</b> (every unit in every "
+                  "year) or unbalanced; both can be analyzed. <i>xtline</i> plots each unit over time, and "
+                  "<i>xtsum</i> splits each variable’s variation into “between” (differences across units) and "
+                  "“within” (changes over time inside a unit). Skewed variables such as GDP, trade or labor force are "
+                  "logged with ln(); if a variable has zero or negative values, add a constant first. The course "
+                  "example uses World Bank data for 126 countries from 2000 to 2021 (2,772 rows)."),
             ("h2", "Fixed effects: comparing each unit with itself"),
-            ("p", "The main problem panels solve is <b>unobserved heterogeneity</b>. Firms differ in culture or "
-                  "business practices that we cannot measure. If these traits are linked to both X and Y, a simple "
-                  "regression is biased. <b>Entity fixed effects</b> give each unit its own intercept: "
-                  "Y<sub>it</sub> = α<sub>i</sub> + βX<sub>it</sub> + u<sub>it</sub>. They absorb everything stable about a unit, so β "
-                  "reads: for a given firm, when X rises by one unit over time, Y changes by β. <b>Time fixed effects</b> "
-                  "absorb shocks common to all units in a year, such as a national policy or a crisis. The price is "
-                  "that variables that never change within a unit (for example industry or founding country) cannot be "
-                  "estimated."),
-            ("h2", "Random effects and choosing between models"),
-            ("p", "<b>Random effects</b> assume the unit-specific part is not correlated with the predictors. Then the "
-                  "model is more efficient and can include time-invariant variables, but if the assumption is wrong "
-                  "the estimates are biased. The <b>Hausman test</b> compares FE and RE: if p &lt; .05, use fixed effects. "
-                  "A joint test of year dummies (<i>testparm i.year</i>) with p &lt; .05 means time fixed effects are "
-                  "needed. The Breusch–Pagan LM test compares random effects with simple pooled OLS; p &lt; .05 means "
-                  "there are real panel effects."),
-            ("p", "Panels also need checks on the errors. Heteroskedasticity (modified Wald test) calls for robust "
-                  "standard errors. Serial correlation (Wooldridge test) makes standard errors too small and R² too "
-                  "high, which matters in long panels. Cross-sectional dependence (Pesaran CD test) matters in long "
-                  "macro panels and can be handled with Driscoll–Kraay errors. In practice, cluster standard errors "
-                  "by unit. Commands: <i>xtreg, fe</i>; <i>xtreg, re</i>; <i>reghdfe</i> with absorb()."),
-            ("p", "When you read Stata output from <i>xtreg, fe</i>, look at three R² values. <b>Within R²</b> shows how "
-                  "well the model explains change inside units over time, and it is the one that matters for fixed "
-                  "effects. <b>Between R²</b> and <b>overall R²</b> describe differences across units and the pooled "
-                  "data. The line “corr(u_i, Xb)” shows how strongly the unit effects are related to the predictors. "
-                  "The same fixed-effects model can be run as OLS with a dummy for every unit (LSDV), with "
-                  "<i>xtreg</i>, or with <i>reghdfe</i>; the coefficients are the same."),
-            ("p", "The assigned paper, Chatterjee and Hambrick (2007), follows CEOs and firms over years. CEO narcissism "
-                  "is measured without asking the CEO: the size of the CEO’s photo in annual reports, prominence in "
-                  "press releases, use of “I” in interviews, and pay relative to the second-highest executive. "
-                  "Narcissistic CEOs choose bolder strategies and produce more extreme, less stable performance."),
+            ("p", "The main problem panels solve is <b>unobserved heterogeneity</b>. Countries differ in culture and "
+                  "politics, firms in business practices; such traits are usually unavailable or hard to measure. If "
+                  "they are related to both X and Y, a simple regression is biased. Panels control for two kinds. "
+                  "Traits that differ across units but not over time are removed by <b>entity fixed effects</b>. Shocks "
+                  "that change over time but hit all units, such as national policies or international agreements, "
+                  "are removed by <b>time fixed effects</b>."),
+            ("p", "The entity fixed-effects model is Y<sub>it</sub> = α<sub>i</sub> + βX<sub>it</sub> + u<sub>it</sub>: "
+                  "each unit gets its own intercept α<sub>i</sub>. Adding δ<sub>t</sub> gives the two-way model with "
+                  "unit and time effects. β reads: <i>for a given unit</i>, when X rises by one over time, Y changes by "
+                  "β. When both variables are logged, β is an elasticity: a 1% rise in X goes with a β% change in Y. "
+                  "Because fixed effects absorb everything stable about a unit, the coefficients cannot be biased by "
+                  "time-invariant traits such as culture, religion or gender. The price is that these traits cannot be "
+                  "studied: they are perfectly collinear with the unit dummies. Fixed-effects models are designed to "
+                  "study the causes of <i>change</i> within a unit, and a constant cannot cause a change. One more "
+                  "limit: fixed effects remove only <i>stable</i> hidden traits. A hidden factor that changes over time "
+                  "inside a unit, such as a new manager, can still bias β."),
+            ("h2", "Reading fixed-effects output in Stata"),
+            ("p", "The course runs <i>xtreg ln_gdppc ln_trade ln_labor, fe robust</i>. Read the output from top to "
+                  "bottom. The header gives the number of rows (2,772) and units (126). <b>Prob > F</b> below .05 says "
+                  "the predictors are jointly significant. There are three R² values: <b>within</b> (0.63) describes how "
+                  "well the model explains change inside countries and is the one that matters for fixed effects; "
+                  "<b>between</b> and <b>overall</b> describe differences across countries and the pooled data. "
+                  "<b>corr(u_i, Xb)</b> shows how much the unit effects are related to the predictors; fixed effects "
+                  "allow this correlation. In the coefficient table, ln_trade = 0.36 with p &lt; .001: when a "
+                  "country’s trade rises by 1%, its GDP per capita rises by about 0.36%. ln_labor (0.05, p = .74) is "
+                  "not significant. At the bottom, <b>rho</b> = 0.99 is the share of variance due to differences "
+                  "between countries (rho = σ<sub>u</sub>² / (σ<sub>u</sub>² + σ<sub>e</sub>²))."),
+            ("newpage", None),
+            ("p", "Adding year dummies (<i>i.year</i>) changes the story: trade falls to 0.24 and labor becomes −0.30 and "
+                  "significant, because common global shocks were partly driving the earlier estimates. Using lagged "
+                  "predictors (<i>L1.ln_trade</i>) asks whether last year’s trade predicts this year’s GDP, which "
+                  "reduces worries about reverse timing. The same models can be run with <i>reghdfe</i>, which absorbs "
+                  "several sets of fixed effects at once (absorb(country1 year)) and is faster with many units, or as "
+                  "OLS with a dummy for every unit (LSDV). All three give the same coefficients, and <i>outreg2</i> "
+                  "puts them side by side in one table."),
+            ("h2", "Random effects and choosing a model"),
+            ("p", "<b>Random effects</b> treat the unit-specific part as random and <i>uncorrelated</i> with the "
+                  "predictors. As Greene puts it, the key difference is whether the unobserved unit effect is related "
+                  "to the regressors, not whether it is random. If the assumption holds, RE is more efficient, can "
+                  "include time-invariant variables such as gender, and lets you generalize beyond the sample. If it "
+                  "fails, RE suffers from omitted-variable bias. In the course example RE gave ln_trade = 0.42 instead "
+                  "of 0.36. Use fixed effects when there is a clear reason to think unit traits affect the predictors, "
+                  "as with countries whose government, culture and policies shape their trade."),
+            ("caption", "Panel tests from the slides: what each one asks and what to do"),
+            ("table", ([
+                ["Test (Stata)", "Null hypothesis", "If p &lt; .05", "Course result"],
+                ["Hausman (hausman fixed random)", "Unit effects not correlated with X (RE is fine)", "Use fixed effects", "χ² = 484, p &lt; .001: FE"],
+                ["testparm i.year", "All year effects are zero", "Add time fixed effects", "F = 4.44, p &lt; .001"],
+                ["Breusch–Pagan LM (xttest0)", "No panel effect (pooled OLS is fine)", "Use RE rather than OLS", "p &lt; .001"],
+                ["Modified Wald (xttest3)", "Constant error variance", "Use robust standard errors", "p &lt; .001"],
+                ["Wooldridge (xtserial)", "No first-order autocorrelation", "Cluster or correct errors", "F = 290, p &lt; .001"],
+                ["Pesaran CD (xtcsd)", "Units’ errors not correlated", "Driscoll–Kraay errors (xtscc)", "p &lt; .001"],
+            ], [44, 48, 40, 44], None)),
+            ("p", "Serial correlation makes standard errors too small and R² too high; it and cross-sectional "
+                  "dependence matter mostly in long macro panels (over 20–30 years), much less in micro panels with a "
+                  "few waves. In practice, cluster standard errors by unit."),
+            ("p", "A results section then reports the choices in plain words, for example: “We estimate two-way "
+                  "fixed-effects models with country and year effects and standard errors clustered by country. The "
+                  "Hausman test (χ² = 484, p &lt; .001) rejects random effects, and the year dummies are jointly "
+                  "significant (F = 4.44, p &lt; .001). A 1% increase in trade is associated with a 0.24% increase in "
+                  "GDP per capita within countries (p = .001).” Every number in this paragraph comes from the course "
+                  "output, and each sentence answers a question a reviewer would ask."),
+            ("p", "The assigned paper, Chatterjee and Hambrick (2007), follows CEOs and firms over years. CEO "
+                  "narcissism is measured without asking the CEO: the size of the CEO’s photo in annual reports, "
+                  "prominence in press releases, use of “I” in interviews, and pay relative to the second-highest "
+                  "executive. Narcissistic CEOs choose bolder strategies and produce more extreme, less stable "
+                  "performance."),
             ("terms", [
                 ("Long form", "Data layout with one row per unit and period, variables in columns."),
                 ("Within variation", "Change inside the same unit over time; what fixed-effects models use."),
-                ("Random effects", "Treats unit differences as random and unrelated to X; more efficient if true."),
                 ("Fixed effects", "Unit (and/or time) intercepts that absorb stable unobserved differences."),
-                ("Hausman test", "Compares FE and RE; p &lt; .05 means random effects are biased, so use FE."),
+                ("Random effects", "Treats unit differences as random and unrelated to X; more efficient if true."),
+                ("rho", "Share of the outcome’s variance that comes from differences between units."),
             ]),
             ("remember", "Panels turn a photo into a film. Fixed effects compare each unit with itself; always state "
-                         "which fixed effects and which clustering you used."),
+                         "which fixed effects and which clustering you used, and justify FE versus RE with a test."),
         ],
     },
     # ------------------------------------------------------------------ 7
@@ -545,53 +706,106 @@ CHAPTERS = [
     {
         "title": "Chapter 8 · Difference-in-differences (DiD)",
         "topics": "Session 8 · before–after problem, treatment and control groups, the 2×2 table, parallel trends, "
-                  "the DiD regression, two-way fixed effects, testing pre-trends, staggered adoption and event-study plots",
+                  "the DiD regression, two-way fixed effects, Stata steps, testing pre-trends, staggered adoption and event-study plots",
         "blocks": [
             ("p", "A group of countries introduces a new policy in 2009. Afterwards their GDP per capita grows. Was it "
                   "the policy, or would they have grown anyway? Looking only at the treated group before and after "
-                  "mixes the policy with general time trends. <b>Difference-in-differences</b> adds a comparison group "
-                  "that did not receive the policy and uses its change as the estimate of what would have happened "
-                  "without treatment. The slides call it perhaps the most popular identification strategy in applied "
-                  "work: it imitates random assignment with a treatment group and a comparison group, and it is an "
-                  "application of the two-way fixed effects model."),
+                  "mixes the policy with general (“secular”) changes over time. In the slide graph, the true effect is "
+                  "the gap between where the treated group ends up and where it would have been without the policy, "
+                  "but a simple before–after comparison measures something else. <b>Difference-in-differences</b> "
+                  "solves this by adding a comparison group that did not receive the policy, and uses that group’s "
+                  "change as the estimate of what would have happened without treatment. The slides call it perhaps "
+                  "the most popular identification strategy in applied work. It imitates random assignment with a "
+                  "treatment group and a comparison group, and it is an application of the two-way fixed effects model."),
+            ("p", "Why are two simple comparisons not enough? A <i>before–after</i> comparison of the treated group "
+                  "mixes the policy with everything else that changed over time, such as a world recession or a boom. "
+                  "A <i>treated–untreated</i> comparison after the policy mixes the policy with permanent differences "
+                  "between the groups, for example that richer countries adopt more policies. Each simple comparison "
+                  "is biased in its own way. DiD subtracts both: the first difference removes permanent gaps between "
+                  "groups, and the second removes changes over time that affect everyone. What is left is the part of "
+                  "the change that happened only to the treated group, only after treatment."),
             ("h2", "The 2 × 2 logic"),
-            ("p", "Write the four group averages in a table. The change for the treated group is Y<sub>T,after</sub> − "
-                  "Y<sub>T,before</sub>; the change for the control group is Y<sub>C,after</sub> − Y<sub>C,before</sub>. The "
-                  "treatment effect is the difference between these two changes. In regression form, "
-                  "Y = β0 + β1·Treat + β2·After + β3·(Treat × After) + ε. The control group before is β0, after is "
-                  "β0 + β2; the treated group before is β0 + β1, after is β0 + β1 + β2 + β3. Subtract the changes and "
-                  "only <b>β3</b> remains: β3 is the DiD estimate. β1 captures permanent differences in level between "
-                  "groups, β2 the common time change. The slides show the same idea in three forms: a table of four "
-                  "means, a graph of two lines (the control line’s slope is drawn through the treated group’s starting "
-                  "point to show what would have happened), and the regression above. The graph is often the most "
-                  "convincing for readers."),
+            ("p", "DiD can be shown in three ways: as a table, as a graph and as a regression. All three tell the same "
+                  "story. In the table, you compute the change for the treated group and the change for the control "
+                  "group, and the effect is the difference between these two changes."),
+            ("table", ([
+                ["", "Before", "After", "Change"],
+                ["Treated group", "β0 + β1", "β0 + β1 + β2 + β3", "β2 + β3"],
+                ["Control group", "β0", "β0 + β2", "β2"],
+                ["Difference", "β1", "β1 + β3", "<b>β3 = DiD estimate</b>"],
+            ], [44, 40, 52, 40], 1)),
+            ("p", "The regression behind the table is Y = β0 + β1·Treat + β2·After + β3·(Treat × After) + ε. "
+                  "<i>Treat</i> = 1 for units that are (or will be) treated, <i>After</i> = 1 in the periods after the "
+                  "intervention, and the product is 1 only for treated units after treatment. β0 is the control "
+                  "group’s level before; β1 is the permanent gap in level between the groups; β2 is the change over "
+                  "time that both groups share; and <b>β3</b>, the coefficient on the interaction, is the treatment "
+                  "effect. In the graph, you draw the control group’s line, then draw a parallel line from the treated "
+                  "group’s starting point; this dashed line is the “counterfactual,” and the vertical distance between "
+                  "it and the treated group’s actual outcome is β3."),
             ("h2", "The key assumption: parallel trends"),
-            ("p", "DiD does not need the two groups to have the same level of Y. It needs them to have the <b>same "
-                  "trend</b> in the absence of treatment. If the policy was adopted in places where Y was already falling "
-                  "faster, DiD will overstate or understate the effect. You cannot prove parallel trends for the "
-                  "post-period, but you can check the pre-period: plot the group means over time, and test whether "
-                  "treated-by-year interactions before the event are close to zero. In the lecture example, Stata’s "
-                  "<i>estat ptrends</i> gave p = .0495, a warning that linear pre-trends may not be parallel."),
-            ("h2", "Many periods and staggered timing"),
+            ("p", "DiD does not need the two groups to have the same <i>level</i> of Y; differences in level are "
+                  "absorbed by β1. It needs them to have the same <b>trend</b> in the absence of treatment: the control "
+                  "group must show the time path the treated group would have followed. If the policy was adopted in "
+                  "places where Y was already falling faster, DiD will understate or overstate the effect. You can "
+                  "never prove parallel trends for the post-period, because the counterfactual is not observed. You "
+                  "can check the pre-period: plot the group means by year, and test whether treated-by-year "
+                  "interactions before the event are close to zero. In the slides, a regression on pre-2009 years only "
+                  "gave pre-period differences with p-values between .05 and .71, which “may suggest” parallel trends, "
+                  "while Stata’s <i>estat ptrends</i> gave F = 3.94, p = .0495, so the linear pre-trends were "
+                  "<i>not</i> parallel at the 5% level. Two checks can disagree; report both honestly."),
+            ("h2", "Many units and periods: two-way fixed effects"),
             ("p", "With many units and years, the general model is Y<sub>it</sub> = β3·D<sub>it</sub> + u<sub>i</sub> + "
-                  "λ<sub>t</sub> + ε<sub>it</sub>, where D = 1 for treated units after treatment, u<sub>i</sub> are unit "
-                  "fixed effects (permanent differences, for example policies adopted where Y is higher) and "
-                  "λ<sub>t</sub> are time fixed effects (shocks common to all). In Stata: <i>xtdidregress</i> or "
-                  "<i>xtreg y did i.year, fe vce(cluster id)</i>. In the slide example the DiD coefficient was 1,164 with "
-                  "p = .059. Read correctly, that is “not significant at the 5% level”, so we cannot claim an effect."),
-            ("p", "When units are treated in different years (<b>staggered adoption</b>), build a “time to event” "
-                  "variable and estimate leads (years before) and lags (years after), with the year just before the "
-                  "event as the reference. The event-study plot shows each coefficient with a 95% confidence band. A "
-                  "coefficient is significant when its band does not cross zero. Leads should be near zero; if they "
-                  "are not, the groups were already moving apart. Lags show how the effect builds up over time. "
-                  "Cluster standard errors at the level where treatment is assigned. Units that are never treated serve "
-                  "as controls, and very distant leads and lags are often grouped into end bins. In the slide example the "
-                  "leads were negative and significant, a clear warning that pre-trends were not flat."),
+                  "λ<sub>t</sub> + ε<sub>it</sub>. D = Treat × After; u<sub>i</sub> are unit fixed effects and "
+                  "λ<sub>t</sub> are year fixed effects. The advantage is important: treatment does not have to be "
+                  "random. If policies are adopted in places with higher or lower average Y, the unit effects capture "
+                  "it; if they are adopted in years with unusual Y, the year effects capture it. Treat and After "
+                  "themselves drop out, because the fixed effects already contain them."),
+            ("newpage", None),
+            ("h2", "Doing it in Stata"),
+            ("p", "The slides use a fake event in 2009 with World Bank data for 126 countries. The preparation has four "
+                  "steps. Create the before/after dummy: <i>gen after = (year >= 2009)</i>. Create the treatment dummy: "
+                  "treated = 1 for countries that receive the policy and 0 for those that never do. Create the DiD "
+                  "indicator: <i>gen did = after * treated</i>. Encode the country name and declare the panel with "
+                  "<i>xtset country1 year</i>. Then estimate in one of two ways. In Stata 17 or later, "
+                  "<i>xtdidregress (gdppc) (did), group(country1) time(year)</i> reports the average treatment effect "
+                  "on the treated (ATET); use <i>didregress</i> for repeated cross-sections such as yearly surveys. "
+                  "Manually, <i>xtreg gdppc did i.year, fe vce(cluster country1)</i> gives the same number."),
+            ("p", "Both commands gave a DiD coefficient of 1,164 with a robust standard error of 610, t = 1.91, "
+                  "p = .059, and a 95% confidence interval from −43 to 2,372. Read correctly: the point estimate is "
+                  "positive, but the interval includes zero and p is above .05, so the event did <i>not</i> have a "
+                  "significant effect on GDP per capita at the 5% level. Do not call it “almost significant” and then "
+                  "treat it as an effect. After <i>xtdidregress</i>, <i>estat ptrends</i> tests the pre-trends and "
+                  "<i>estat trendplots</i> draws the group means over time. A simple self-made graph of the mean of "
+                  "Y by year for each group, with a vertical line at 2009, often convinces readers more than any test."),
+            ("h2", "Staggered adoption and event-study plots"),
+            ("p", "Often units are treated in different years: country A in year 3, B in year 6, C in year 9. This is "
+                  "<b>staggered adoption</b>, also called dynamic DiD. First record the year of the event for each "
+                  "unit (eventX), then build a <b>time-to-event</b> variable: <i>gen time_to_event = year − eventX</i>. "
+                  "Negative values are years before the event (<b>leads</b>), zero is the event year, positive values "
+                  "are years after (<b>lags</b>). Very distant periods have few observations, so they are grouped into "
+                  "end bins; in the slides everything before −5 is set to −5 and everything after 6 to 6 (the "
+                  "“accum” option). Create a dummy for each period and leave out the year just before the event "
+                  "(−1) as the reference. Then estimate <i>reghdfe gdppc x1–x4 x6–x12, absorb(country1) vce(cluster "
+                  "country1)</i>, or use the ready-made <i>eventdd</i> command. Units that are never treated serve as "
+                  "controls, together with the pre-event years of treated units, and the unit fixed effects absorb "
+                  "stable differences between countries."),
+            ("p", "The <b>event-study plot</b> (<i>coefplot</i>) shows each lead and lag as a dot with a shaded 95% "
+                  "confidence band. A coefficient is significant when its band does not cross the zero line. Read the "
+                  "two halves separately. The leads compare treated and untreated units <i>x</i> years before the event; "
+                  "they should be close to zero. The lags compare them <i>x</i> years after; they show whether the "
+                  "effect appears and how it grows. In the slide example the lags rise steadily from about 400 in the "
+                  "event year to about 2,460 six years later, all significant. But the leads at −5, −4 and −2 are "
+                  "negative and significant (for example −1,788 at −5): the treated countries were already on a "
+                  "different path before the event. That is exactly the warning sign a reader should spot. Cluster "
+                  "standard errors at the level where treatment is assigned."),
             ("p", "The assigned paper, Bai and Ru (2024), uses this logic across countries to study whether carbon "
-                  "emissions trading systems improve environmental outcomes."),
+                  "emissions trading systems improve environmental outcomes. When you read such a paper, look for "
+                  "four things: who is treated and who is the control group, when treatment starts, the pre-trend "
+                  "evidence, and which fixed effects and clustering were used."),
             ("terms", [
                 ("Parallel trends", "Without treatment, treated and control groups would have changed in the same way."),
                 ("β3 (Treat × After)", "The difference-in-differences estimate of the treatment effect."),
+                ("ATET", "Average treatment effect on the treated, the quantity DiD estimates."),
                 ("Leads and lags", "Coefficients for periods before and after treatment in an event-study DiD."),
                 ("Two-way fixed effects", "Unit and time fixed effects together: permanent differences and common shocks removed."),
                 ("Clustered standard errors", "Errors that allow correlation within a group (e.g., a country) over time."),

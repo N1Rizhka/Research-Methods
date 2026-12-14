@@ -212,13 +212,26 @@ def fit_page(name, flowables):
 
 
 def chapter_page(S, title, topics, blocks):
-    flow = [P(title, S["h1"]), P(topics, S["topics"])] + render_blocks(blocks, S)
-    return fit_page(title, flow)
+    """A chapter takes one page, or two when its blocks contain a ("newpage", None) marker."""
+    parts = [[]]
+    for block in blocks:
+        if block[0] == "newpage":
+            parts.append([])
+        else:
+            parts[-1].append(block)
+    out = []
+    for i, part in enumerate(parts):
+        if i == 0:
+            head = [P(title, S["h1"]), P(topics, S["topics"])]
+        else:
+            head = [P(f"{title} <font color='#7a8796'>(continued)</font>", S["topics"])]
+        name = title if i == 0 else f"{title} (cont.)"
+        out += fit_page(name, head + render_blocks(part, S))
+    return out
 
 
 def cover_page(S):
     flow = [
-        Spacer(1, 6 * mm),
         P("Research Methods in Management", S["cover_title"]),
         P("A Simple Study Book That Covers Every Course Week", S["cover_sub"]),
         P(
@@ -226,10 +239,11 @@ def cover_page(S):
             "Built from the weekly lecture slides (Sessions 1–13) and the course syllabus",
             S["cover_sub"],
         ),
-        Spacer(1, 3 * mm),
+        Spacer(1, 1 * mm),
         P("How this book works", S["h2"]),
         P(
-            "Each chapter covers one lecture week and fills exactly one page. The chapters are written "
+            "Each chapter covers one lecture week. Most take one full page; the weeks with the most "
+            "material (surveys and mediation, SEM, panel data, DiD) take two. The chapters are written "
             "as a short story: first the problem a researcher faces, then the method that answers it, "
             "then how the method is used and judged in real papers. The language is kept plain on purpose. "
             "Every chapter ends with a small table of key terms and a short <b>Remember</b> box.",
@@ -251,23 +265,42 @@ def cover_page(S):
             S["note"],
         ),
         P("Contents", S["h2"]),
-        grid_table(
-            [
-                ["Chapter R · Reading results of the models (2 pages)", "Chapter 7 · Endogeneity and instrumental variables"],
-                ["Chapter 1 · Introduction to empirical research", "Chapter 8 · Difference-in-differences (DiD)"],
-                ["Chapter 2 · Theory development and research design", "Chapter 9 · Regression discontinuity design (RDD)"],
-                ["Chapter 3 · Surveys, measurement, mediation, moderation", "Chapter 10 · Event studies"],
-                ["Chapter 4 · Structural equation modeling, EFA and CFA", "Chapter 11 · Qualitative methods and grounded theory"],
-                ["Chapter 5 · Experiments and validity threats", "Chapter 12 · Case study research"],
-                ["Chapter 6 · Longitudinal research and panel data", "Chapter 13 · LLM-based research methods"],
-                ["", "Last page · Cheat sheet (all chapters)"],
-            ],
-            [AVAIL_W / 2, AVAIL_W / 2],
-            S,
-            header=False,
-        ),
+        contents_table(S),
     ]
     return fit_page("Cover", flow)
+
+
+CONTENTS_NAMES = [
+    "Chapter R · Reading results of the models",
+    "Chapter 1 · Introduction to empirical research",
+    "Chapter 2 · Theory development and research design",
+    "Chapter 3 · Surveys, measurement, mediation, moderation",
+    "Chapter 4 · Structural equation modeling, EFA and CFA",
+    "Chapter 5 · Experiments and validity threats",
+    "Chapter 6 · Longitudinal research and panel data",
+    "Chapter 7 · Endogeneity and instrumental variables",
+    "Chapter 8 · Difference-in-differences (DiD)",
+    "Chapter 9 · Regression discontinuity design (RDD)",
+    "Chapter 10 · Event studies",
+    "Chapter 11 · Qualitative methods and grounded theory",
+    "Chapter 12 · Case study research",
+    "Chapter 13 · LLM-based research methods",
+]
+
+
+def contents_table(S):
+    lengths = [sum(1 + sum(b[0] == "newpage" for b in p["blocks"]) for p in RESULTS_PAGES)]
+    lengths += [1 + sum(b[0] == "newpage" for b in ch["blocks"]) for ch in CHAPTERS]
+    entries, page = [], 2
+    for name, n in zip(CONTENTS_NAMES, lengths):
+        entries.append((name, f"p. {page}" if n == 1 else f"pp. {page}–{page + n - 1}"))
+        page += n
+    entries.append(("Cheat sheet (all chapters)", f"p. {page}"))
+    half = (len(entries) + 1) // 2
+    left, right = entries[:half], entries[half:] + [("", "")] * (2 * half - len(entries))
+    rows = [[a, b, c, d] for (a, b), (c, d) in zip(left, right)]
+    w = AVAIL_W / 2
+    return grid_table(rows, [w - 17 * mm, 17 * mm, w - 17 * mm, 17 * mm], S, header=False)
 
 
 def header_footer(canvas, doc):
@@ -405,8 +438,8 @@ def build():
     pdf = pymupdf.open(OUT)
     n = pdf.page_count
     print(f"Wrote {OUT} with {n} pages")
-    if not 16 <= n <= 20:
-        raise SystemExit(f"Page count {n} outside the 16–20 target")
+    if n > 24:
+        print(f"WARNING: {n} pages; chapters should stay at one or two pages each")
 
 
 if __name__ == "__main__":

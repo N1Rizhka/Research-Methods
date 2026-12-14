@@ -4,16 +4,16 @@ Printable summary of **Research Methods in Management** (Tongji SEM, Dr. Shoumin
 
 ## Deliverable
 
-- `Research-Methods-Study-Book.pdf` — 17 A4 pages
-  - Cover with course map and contents
+- `Research-Methods-Study-Book.pdf` — 21 A4 pages
+  - Cover with course map and contents (with page numbers)
   - Chapter **Reading results of the models** (2 pages: coefficients, SE, p-values, stars, synthetic practice table)
-  - Chapters for lecture weeks 1–13, exactly one full page each
+  - Chapters for lecture weeks 1–13: one full page each, two full pages for the densest weeks (3 surveys/mediation/moderation, 4 SEM, 6 panel data, 8 DiD)
   - Final page: dense full-A4 **Cheat Sheet**
 
 ## Files
 
-- `content.py` — all text (chapters, synthetic table, cheat sheet)
-- `build_study_book.py` — layout; fits every chapter to one full page and prints a fill report
+- `content.py` — all text (chapters, synthetic table, cheat sheet); a `("newpage", None)` block splits a chapter over two pages
+- `build_study_book.py` — layout; fills every chapter page to full height and prints a fill report
 
 ## Rebuild
 
