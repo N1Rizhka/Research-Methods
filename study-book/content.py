@@ -148,7 +148,7 @@ CHAPTERS = [
                   "A researcher asks how we could check it with data that other people can also inspect. Session 1 is "
                   "about this first step. <b>Empirical</b> research means research based on observation and data. In "
                   "management it is a public craft: you ask a clear question, define the ideas you study, measure them, "
-                  "choose a design and present evidence that others can check and repeat. The slides give three reasons "
+                  "choose a design and present evidence that others can check and repeat. There are three reasons "
                   "for quantitative work: the methods are standardized, they are public, so in principle anyone can "
                   "repeat your study, and they force you to think hard about how to measure each key factor."),
             ("p", "Good research lives in good journals. The A-list includes Academy of Management Journal (AMJ), Academy "
@@ -160,8 +160,8 @@ CHAPTERS = [
                   "as SSRN and NBER."),
             ("h2", "The vocabulary of research"),
             ("p", "A <b>construct</b> is an abstract idea that we cannot observe directly, such as “academic ability.” A "
-                  "<b>variable</b> is something we can measure and give a number. In the lecture example, socioeconomic "
-                  "status is measured by income and job prestige, ability by math and language skills, and achievement "
+                  "<b>variable</b> is something we can measure and give a number. For example, socioeconomic "
+                  "status can be measured by income and job prestige, ability by math and language skills, and achievement "
                   "by grades and years of schooling. <b>Propositions</b> link constructs; <b>hypotheses</b> link "
                   "measurable variables and say how they are related. Causal paths can be direct (X → Y), reciprocal "
                   "(X and Y affect each other) or indirect (X → Z → Y). An <b>operational definition</b> states exactly "
@@ -221,7 +221,7 @@ CHAPTERS = [
                   "where, when</b>: the boundary conditions. A real contribution changes the what or how, challenges "
                   "the why, or adds moderators for who, where and when. Reviewers ask: What is new? So what? Why so? "
                   "Is it well done and well written? Why now? Who cares? A good theory explains many phenomena, is "
-                  "simple and is supported by evidence. Upper echelons theory is the lecture example: executives’ "
+                  "simple and is supported by evidence. A well-known example is upper echelons theory: executives’ "
                   "values and thinking, visible in age or education, shape how they read situations, which shapes "
                   "strategic choices and finally performance."),
             ("p", "Sutton and Staw (1995) list what theory is <b>not</b>: data, a list of variables, a diagram, a set "
@@ -259,117 +259,166 @@ CHAPTERS = [
     # ------------------------------------------------------------------ 3
     {
         "title": "Chapter 3 · Survey research, measurement, mediation and moderation",
-        "topics": "Session 3 · what a survey is, sampling, sample size, question wording and order, survey modes, "
-                  "nonresponse, measurement error, reliability and validity, mediation (Baron–Kenny, Sobel, bootstrap), "
-                  "moderation (interactions)",
+        "topics": "Session 3 · what a survey is, sampling, question design, nonresponse, reliability and validity, "
+                  "mediation (how and why X affects Y), moderation (when and for whom X affects Y)",
         "blocks": [
             ("p", "A company wants to know how satisfied its 20,000 employees are, but it cannot talk to all of them. "
-                  "A <b>survey</b> is the standard answer: a standardized procedure that asks a fixed set of questions "
-                  "to a sample, in order to estimate attitudes, beliefs, behavior and attributes of a larger population. "
-                  "A survey is good for estimating and comparing. It is not a deep, open conversation, not a record "
-                  "of real behavior, not representative by default, and not a substitute for an experiment when the "
-                  "question is causal. The method follows the research question, not the other way around:"),
+                  "A <b>survey</b> asks the same fixed questions, in the same way, to a sample of people, and uses "
+                  "their answers to estimate the attitudes and behavior of the whole population. Surveys are good for "
+                  "describing and comparing groups. They are weak for proving cause and effect, they record what "
+                  "people <i>say</i>, not what they do, and they represent the population only if the sample was "
+                  "drawn well. The question decides the method:"),
             ("table", ([
                 ["", "Survey", "Experiment", "Qualitative study"],
-                ["Main goal", "Estimate attitudes and behavior in a population", "Test cause and effect", "Understand meaning and process"],
-                ["Main strength", "Generalizable, comparable, scalable", "Strong causal control through randomization", "Rich, detailed, sensitive to context"],
-                ["Main limit", "Weak on causation and depth", "Artificial setting, hard to generalize", "Small samples, not representative"],
-                ["Choose it when", "You need to describe a population", "A policy or treatment is tested", "You do not yet know what to ask"],
+                ["Main goal", "Describe a population", "Test cause and effect", "Understand meaning and process"],
+                ["Main limit", "Weak on cause and depth", "Artificial, hard to generalize", "Small, non-representative samples"],
             ], [27, 50, 49, 50], None)),
-            ("h2", "From question to sample"),
-            ("p", "Quality is built at six stages, and each one can add error: research question, instrument, "
-                  "sampling, fieldwork, data cleaning and analysis. Problems should be fixed where they start, not at "
-                  "the analysis stage. Three links decide whether you can generalize: the <b>population</b> (everyone "
-                  "the question is about), the <b>sampling frame</b> (the list you can actually draw from) and the "
-                  "<b>sample</b> (the people you measure). A sample only represents its frame, so a weak frame ruins "
-                  "even a perfect draw. In <b>probability sampling</b> (simple random, stratified, cluster, systematic) "
-                  "every unit has a known chance of selection, which allows margins of error. Convenience, quota, "
-                  "snowball and purposive samples are cheap and fast, good for pilots and hard-to-reach groups, but "
-                  "their bias is unknown. With a random sample the margin of error is about ±10% for n = 100, ±5% for "
-                  "400, ±3% for 1,000 and ±2% for 2,000; the gains flatten quickly. A bigger sample reduces random "
-                  "error only. It does not fix a bad frame, leading questions or self-selection."),
-            ("h2", "Asking good questions"),
-            ("p", "An abstract concept is broken into dimensions and indicators. “Life satisfaction” becomes a "
-                  "cognitive judgment of one’s life, measured with items like “In most ways my life is close to ideal,” "
-                  "rated 1–5. Constructs can be measured with indicators (ROI for firm performance), with established "
-                  "scales (the Minnesota Satisfaction Questionnaire for job satisfaction) or with proxies. Use several "
-                  "items, usually 4–6 per construct, and write twice as many at first. Avoid <i>leading</i> questions "
-                  "(“Don’t you agree…?”), <i>double-barreled</i> ones (“useful and well taught?”), <i>loaded</i> words "
-                  "(“the outdated policy”) and answer options that do not cover all cases. Order matters too: consent, "
-                  "easy warm-ups, core questions, sensitive questions, and demographics last. Online surveys are "
-                  "cheapest but get lower response; face-to-face costs most but works best for sensitive topics, and "
-                  "mixing modes across groups can bias comparisons. A low response rate is a problem only if "
-                  "non-responders differ from responders; reminders, small incentives, comparing early and late "
-                  "responders, and weighting help. Ethics means consent, privacy, no harm, honest reporting and "
-                  "ethics review."),
+            ("h2", "Who to ask: sampling"),
+            ("p", "Three groups must be kept apart. The <b>population</b> is everyone the question is about (all "
+                  "employees). The <b>sampling frame</b> is the list you can actually draw from (the HR email list). "
+                  "The <b>sample</b> is the people you finally measure. If the frame misses people, for example workers "
+                  "without company email, no sampling method can fix that. In <b>probability sampling</b> (simple "
+                  "random, stratified, cluster) everyone in the frame has a known chance of selection, so you can "
+                  "generalize and compute a margin of error. Convenience and snowball samples are cheap but their bias "
+                  "is unknown; use them for pilots. With a random sample the margin of error is about ±10% for 100 "
+                  "people, ±5% for 400 and ±3% for 1,000, but a bigger sample never fixes a bad frame."),
+            ("h2", "What to ask: questions and nonresponse"),
+            ("p", "An abstract idea such as job satisfaction is measured with several statements rated on a scale, "
+                  "usually 4–6 per idea, because one question is too noisy. Avoid <i>leading</i> questions (“Don’t you "
+                  "agree that…?”), <i>double-barreled</i> questions that ask two things at once (“Is the course useful "
+                  "and well taught?”) and answer options that leave people out. Put sensitive questions and "
+                  "demographics last. Low response is a problem only when non-responders differ from responders."),
             ("h2", "Measurement quality: reliability and validity"),
-            ("p", "Every observed score is <b>true score + measurement error</b>. Random error (mood, fatigue) is "
-                  "noise that tends to cancel out; systematic error (confusing terms, low literacy) pushes answers in "
-                  "one direction. <b>Reliability</b> is freedom from random error, checked by test–retest, parallel "
-                  "forms or internal consistency. Cronbach’s alpha of .80 or more is acceptable, .70–.80 marginal, "
-                  "below .70 questionable; test–retest values can be as low as .50–.60. <b>Validity</b> means measuring "
-                  "the right thing. <i>Content</i> validity asks whether the items cover the concept (OCB needs "
-                  "altruism, conscientiousness, sportsmanship, civic virtue and courtesy). <i>Face</i> validity asks "
-                  "whether it looks right to respondents. <i>Convergent</i> validity: it correlates with other measures "
-                  "of the same concept; <i>discriminant</i>: it does not correlate with unrelated ones; "
-                  "<i>criterion</i>: it predicts an outcome, as reported income should predict a credit score. If a "
-                  "measure is not reliable it cannot be valid, but a reliable measure can still measure the wrong "
-                  "thing."),
+            ("p", "Think of a bathroom scale. If you step on it three times and it shows 70, 74 and 67 kg, it is "
+                  "<b>unreliable</b>: the numbers are not consistent. If it shows 75 kg every time but you really weigh "
+                  "70, it is <b>reliable but not valid</b>: consistent, but wrong. A good measure is both consistent and "
+                  "correct. Every observed score is <b>true score + error</b>. <i>Random error</i> (mood, tiredness) "
+                  "moves scores up and down and damages reliability. <i>Systematic error</i> (a confusing word that "
+                  "everyone misreads the same way) pushes all scores in one direction and damages validity."),
+            ("p", "<b>Reliability</b> is checked in three ways: give the same test twice and correlate the scores "
+                  "(test–retest; values around .50–.60 can be acceptable because people really change); use two "
+                  "equivalent versions of the test (parallel forms); or check whether the items of one scale agree with "
+                  "each other (internal consistency, measured by <b>Cronbach’s alpha</b>: .80 or higher is acceptable, "
+                  ".70–.80 marginal, below .70 questionable). <b>Validity</b> asks whether you measure the concept you "
+                  "claim to measure. It has several faces:"),
+            ("table", ([
+                ["Type of validity", "The question it asks", "Example"],
+                ["Face", "Does the measure look right to the people answering it?", "A history test written only about Europe looks unfair to other groups"],
+                ["Content", "Do the items cover every part of the concept?", "Helpfulness at work (OCB) has five parts; a scale with only “helping colleagues” misses four"],
+                ["Convergent", "Does it correlate strongly with other measures of the same concept?", "Two different anxiety scales give similar scores"],
+                ["Discriminant", "Does it correlate weakly with measures of different concepts?", "An anxiety scale is not just measuring intelligence"],
+                ["Criterion", "Does it predict an outcome it should predict?", "Reported income predicts a person’s credit score"],
+            ], [26, 66, 84], None)),
+            ("p", "The two qualities are linked in one direction only. An unreliable measure cannot be valid, because "
+                  "noise hides the true differences. A reliable measure is not automatically valid. A valid measure must "
+                  "also be reliable."),
             ("newpage", None),
-            ("h2", "Mediation: how and why X affects Y"),
-            ("p", "Most research starts with “Does X predict Y?” Good research then asks two further questions. "
-                  "A <b>mediator</b> answers <i>how</i> or <i>why</i>: X changes the mediator, and the mediator changes "
-                  "Y. A <b>moderator</b> answers <i>when</i> or <i>for whom</i>: the X–Y relation is stronger, weaker or "
-                  "reversed depending on a third variable. Do not mix them up."),
-            ("p", "Baron and Kenny (1986) test mediation with three regressions: (1) Y = cX, the total effect; "
-                  "(2) Me = aX, the effect of X on the mediator; (3) Y = c′X + bMe, both together. Mediation needs a "
-                  "significant a, a significant b in the third equation, and a direct effect c′ that is smaller (or less "
-                  "significant) than c. If c′ drops to zero we speak of full mediation; if it only shrinks, partial "
-                  "mediation. Two warnings from the slides: test mediation only when there is a relation to mediate, "
-                  "and remember that the outcome must not cause the mediator. Without a causal argument (ideally X "
-                  "randomized and the mediator measured after X and before Y) these are just regression equations."),
-            ("p", "The lecture example (Yarcheski et al., 1994) asks whether hopefulness explains why social "
-                  "support improves well-being in 99 adolescents aged 15–17. All three variables were correlated "
-                  "(r = .55, .57 and .60). In the first equation social support explained 32% of the variance in "
-                  "hopefulness; in the second it explained 30% of well-being; in the third, with both predictors, "
-                  "hopefulness carried part of the effect and the direct effect of support became weaker."),
-            ("p", "The <b>Sobel test</b> checks directly whether the indirect effect a × b differs from zero. It is "
-                  "more accurate than the step logic but assumes a normal distribution, so it has low power: you need "
-                  "about 1,000 cases to detect a small effect, 100 for a medium and 50 for a large one. The "
-                  "<b>bootstrap</b> method of Preacher and Hayes (2004) draws thousands of resamples with replacement, "
-                  "computes a × b in each, and builds a confidence interval. If the 95% interval does not include "
-                  "zero, the indirect effect is significant. This is now the standard way to report mediation."),
-            ("h2", "Moderation: when and for whom"),
-            ("p", "A moderator changes the strength or direction of the X–Y relation; statistically it is simply an "
-                  "<b>interaction</b>. The slide example: unhelpful social support increases depression, and the "
-                  "relation may be stronger for women than for men, because relationships tend to matter more to "
-                  "them. Moderators and the type of interaction should be chosen before the analysis. An "
-                  "<i>enhancing</i> moderator makes the effect larger, a <i>buffering</i> one makes it smaller, and an "
-                  "<i>antagonistic</i> one reverses it."),
-            ("p", "The steps are always the same. Code categorical variables as dummies (levels minus one: female = 1, "
-                  "male = 0). Center or standardize continuous variables, because the product term is otherwise highly "
-                  "correlated with its parts. Create the product X × Z. Enter X and Z first, then add the product, and "
-                  "check whether R² rises significantly. Read the main effects only in the full model: with centered "
-                  "variables, each one is the effect at the <i>average</i> level of the other. Finally, plot simple "
-                  "slopes at low, medium and high Z. Use regression, not ANOVA on artificially split groups, so "
-                  "continuous variables stay continuous. Li and Tang (2010) test whether managerial discretion "
-                  "moderates the effect of CEO hubris on risk taking."),
+            ("h2", "Mediation and moderation: the two questions after “Does X affect Y?”"),
+            ("p", "Suppose we find that training (X) improves job performance (Y). A good researcher asks two more "
+                  "questions. <b>How</b> does it work? Perhaps training builds skills, and skills raise performance. "
+                  "Skills are a <b>mediator</b>: a variable that sits <i>between</i> X and Y and carries the effect "
+                  "(X → M → Y). <b>When</b> does it work best? Perhaps training helps more when employees have freedom "
+                  "to use what they learned. Autonomy is a <b>moderator</b>: a variable that changes the <i>strength or "
+                  "direction</i> of the X → Y effect, without being caused by X. These are among the most important ideas "
+                  "of the course, and mixing them up is a serious mistake."),
+            ("h2", "Mediation: four paths and three regressions"),
+            ("p", "Mediation uses four labeled effects. <b>c</b> is the <i>total</i> effect of X on Y. <b>a</b> is the "
+                  "effect of X on the mediator. <b>b</b> is the effect of the mediator on Y, holding X constant. "
+                  "<b>c′</b> (“c prime”) is the <i>direct</i> effect of X on Y that remains after the mediator is "
+                  "included. The part that travels through the mediator is the <b>indirect effect a × b</b>, and in "
+                  "ordinary regression the pieces add up: <b>total = direct + indirect</b>, or c = c′ + a × b. Baron and "
+                  "Kenny (1986) test this with three regressions:"),
+            ("table", ([
+                ["Step", "Regression", "What must be true", "Example value"],
+                ["1", "Y on X: Y = cX", "X affects Y (there is something to explain)", "c = 0.50***"],
+                ["2", "M on X: M = aX", "X affects the mediator", "a = 0.55***"],
+                ["3", "Y on X and M: Y = c′X + bM", "M affects Y, and the effect of X shrinks (c′ &lt; c)", "b = 0.40***, c′ = 0.28**"],
+            ], [12, 50, 78, 36], None)),
+            ("p", "<b>Worked example.</b> Does hopefulness explain why social support improves well-being? A real "
+                  "study of 99 adolescents (Yarcheski et al., 1994) found that support explained 32% of the variance in "
+                  "hopefulness and 30% of well-being, and that the effect of support weakened once hopefulness was added. "
+                  "With the illustrative numbers in the table: the indirect effect is a × b = 0.55 × 0.40 = 0.22, and the "
+                  "direct effect is 0.28, which together give the total 0.50. So 0.22 / 0.50 = 44% of the effect of "
+                  "support travels through hopefulness. Because c′ is smaller but still significant, this is "
+                  "<b>partial mediation</b>. If c′ had dropped to about zero, it would be <b>full mediation</b>: X works "
+                  "only through M."),
+            ("h2", "Testing the indirect effect: Sobel and bootstrap"),
+            ("p", "The three steps show a pattern, but they never test the indirect effect a × b itself. The "
+                  "<b>Sobel test</b> does: it divides a × b by its standard error and reads the result as a z-value "
+                  "(above 1.96 means p &lt; .05). Its weakness is that it assumes a × b is normally distributed, which is "
+                  "rarely true in small samples, so it needs many cases: about 1,000 to find a small effect, 100 for a "
+                  "medium and 50 for a large effect. The <b>bootstrap</b> (Preacher and Hayes, 2004) avoids this "
+                  "assumption. The computer draws, say, 5,000 new samples of the same size from your data (with "
+                  "replacement), computes a × b in each, and takes the middle 95% of the results as a confidence "
+                  "interval. If the interval is, for example, [0.10, 0.36], it does not include zero, so the indirect "
+                  "effect is significant. The bootstrap is more powerful and is the standard today."),
+            ("p", "Two warnings. Mediation is a causal story, so the order in time must make sense: X first, then M, "
+                  "then Y, and Y must not cause M. Ideally X is manipulated in an experiment and M is measured before Y. "
+                  "Without that argument, the three equations are just correlations. And test mediation only when X "
+                  "is related to Y in the first place."),
+            ("p", "<b>Writing it up.</b> A results sentence names all the pieces: “Social support was positively "
+                  "related to hopefulness (a = 0.55, p &lt; .001), and hopefulness to well-being (b = 0.40, p &lt; .001). "
+                  "The indirect effect was 0.22, 95% bootstrap CI [0.10, 0.36], and the direct effect remained "
+                  "significant (c′ = 0.28, p &lt; .01), indicating partial mediation.”"),
+            ("p", "<b>Mediator or moderator? A quick test.</b> Ask: can X change the third variable? Training can "
+                  "change skills, so skills can be a mediator. Training cannot change an employee’s gender or a firm’s "
+                  "industry, so those can only be moderators. Then ask what your theory says: does the third variable "
+                  "<i>explain</i> the effect (mediator) or <i>condition</i> it (moderator)? The same variable can play "
+                  "either role in different studies, so the theory, not the variable, decides. Mediation can also be "
+                  "tested inside SEM (Chapter 4), where several mediators and latent variables can be modeled at once, "
+                  "and the same bootstrap logic is used for each indirect path."),
+            ("newpage", None),
+            ("h2", "Moderation: the effect depends on a third variable"),
+            ("p", "A moderator (Z) answers <i>when</i> or <i>for whom</i> X affects Y. Statistically, moderation is an "
+                  "<b>interaction</b>: the effect of X on Y depends on the level of Z. Example: unhelpful social support "
+                  "(for example, criticism disguised as advice) increases depression, and this effect may be stronger for "
+                  "women than for men, because relationships tend to matter more to them. Choose the moderator and the "
+                  "expected type of interaction from theory before you analyze. There are three types. "
+                  "<b>Enhancing</b>: more Z makes the effect of X stronger. <b>Buffering</b>: more Z makes it weaker "
+                  "(social support buffers the effect of stress). <b>Antagonistic</b>: more Z reverses the effect."),
+            ("h2", "Testing moderation step by step"),
+            ("p", "<b>(1) Code categories as dummies.</b> A variable with k groups needs k − 1 dummies; gender needs "
+                  "one (female = 1, male = 0). <b>(2) Center or standardize continuous variables</b> (subtract the mean, "
+                  "or also divide by the SD). The product term is otherwise highly correlated with its parts, and "
+                  "centering makes zero mean “average,” which makes the coefficients readable. <b>(3) Create the product "
+                  "term</b> X × Z. <b>(4) Run two regressions.</b> First enter X and Z, then add X × Z. <b>(5) Test the "
+                  "interaction</b>: is the product coefficient significant, and does R² rise significantly (ΔR²)? "
+                  "<b>(6) Interpret and plot</b> the effect of X at different levels of Z. Keep continuous variables "
+                  "continuous; splitting them into “high” and “low” groups for an ANOVA throws away information."),
+            ("caption", "Worked example (illustrative numbers) · Dependent variable: depression"),
+            ("table", ([
+                ["Variable", "Step 1: main effects", "Step 2: + interaction"],
+                ["Unhelpful support (standardized)", "0.40***", "0.25**"],
+                ["Female (1 = female, 0 = male)", "0.30*", "0.28*"],
+                ["Unhelpful support × Female", "", "0.35**"],
+                ["R² / ΔR²", "0.20", "0.24 / ΔR² = 0.04**"],
+            ], [66, 55, 55], 1)),
+            ("p", "<b>How to read it.</b> The interaction is positive and significant, and R² rises by 0.04, so gender "
+                  "moderates the effect: it is enhancing for women. Now the key point. In Step 2, the coefficient of "
+                  "support (0.25) is <i>not</i> the effect for everyone; it is the effect when the other variable is "
+                  "zero, that is, for men. The effect for women is 0.25 + 0.35 = 0.60. These are the <b>simple "
+                  "slopes</b>. Plotted, they are two lines: a flat one for men and a steep one for women. When the "
+                  "moderator is continuous, compute the slopes at low (−1 SD), average and high (+1 SD) values of Z. "
+                  "This is why main effects should be read only in the full model and only with this meaning."),
+            ("p", "In management papers moderation is everywhere. The assigned paper by Li and Tang (2010) argues that "
+                  "CEO hubris increases risk taking, and that the effect is stronger when managers have more discretion "
+                  "(freedom of action), so discretion is the moderator."),
             ("table", ([
                 ["", "Mediation", "Moderation"],
-                ["Question it answers", "How or why does X affect Y?", "When, or for whom, does X affect Y?"],
-                ["Role of the third variable", "Lies on the path: X → Me → Y", "Changes the strength of X → Y"],
-                ["Typical test", "a × b with bootstrap confidence interval", "X × Z product term and ΔR²"],
-                ["Slide example", "Hopefulness links support and well-being", "Gender changes support → depression"],
+                ["Question", "How or why does X affect Y?", "When, or for whom, does X affect Y?"],
+                ["Place of the third variable", "Between X and Y: X → M → Y", "Acts on the arrow X → Y"],
+                ["Is it caused by X?", "Yes, X changes M", "No, Z is independent of X"],
+                ["Key number", "Indirect effect a × b, bootstrap CI", "Product term X × Z and ΔR²"],
             ], [40, 68, 68], None)),
             ("terms", [
-                ("Sampling frame", "The list or reachable set of units from which the sample is actually drawn."),
-                ("Cronbach’s alpha", "Internal consistency of a multi-item scale; .80+ is acceptable."),
-                ("Indirect effect", "The part of X’s effect on Y that passes through the mediator (a × b)."),
-                ("Simple slope", "The effect of X on Y at one chosen level of the moderator (e.g., ±1 SD)."),
-                ("Centering", "Subtracting the mean so zero means “average”; reduces collinearity with the product term."),
+                ("Indirect effect", "a × b: the part of X’s effect on Y that passes through the mediator."),
+                ("Full / partial mediation", "c′ drops to zero (full) or only becomes smaller (partial)."),
+                ("Simple slope", "The effect of X at one chosen value of the moderator."),
+                ("Centering", "Subtracting the mean so that zero means “average.”"),
             ]),
-            ("remember", "Mediation answers how or why; moderation answers when or for whom. Report mediation with a "
-                         "bootstrap interval and moderation with a product term, ΔR² and a simple-slopes plot."),
+            ("remember", "Mediator = how (X → M → Y, report a × b with a bootstrap CI). Moderator = when (X × Z, report "
+                         "the product term, ΔR² and simple slopes). In a model with an interaction, a main effect is the "
+                         "effect when the other variable is zero."),
         ],
     },
     # ------------------------------------------------------------------ 4
@@ -393,13 +442,14 @@ CHAPTERS = [
                   "<b>residual matrix</b>. The goals of SEM follow from this: use fewer parameters than the "
                   "p(p + 1)/2 unique variances and covariances, produce an implied matrix that is not significantly "
                   "different from S, and find the population values that make the sample data most likely."),
-            ("p", "How does a model “imply” covariances? The slides use <b>tracing rules</b>. In a one-factor model "
-                  "with three items X1–X3, the covariance between two items is found by tracing the path from one item "
-                  "to the factor and back to the other, multiplying the loadings: .9457 × 1 × 1.1445 = 1.0824 for X1 "
-                  "and X2. The variance of an item is the traced path back to itself plus its unique (error) variance: "
-                  ".9457² + .9838 = 1.8782. In the slide example the implied matrix matched the sample matrix almost "
-                  "exactly, so the residuals were about .0001. With 492 cases, χ² = fit function × (N − 1) was close to "
-                  "zero."),
+            ("p", "How does a model “imply” covariances? Take one factor, such as depression, measured by three "
+                  "questionnaires. If the model says all three reflect the same factor, then two questionnaires should "
+                  "covary only because they share that factor. Their predicted covariance is found with a <b>tracing "
+                  "rule</b>: follow the arrows from one item up to the factor and down to the other item, and multiply "
+                  "the loadings on the way (loading 1 × factor variance × loading 2). The predicted variance of an item "
+                  "is its loading squared (times the factor variance) plus its own error variance. If these predicted "
+                  "numbers are very close to the real ones in S, the residuals are near zero and the model fits. In a "
+                  "worked example with 492 cases, the residuals were about .0001 and χ² was almost zero."),
             ("p", "Diagrams have a fixed grammar. Boxes are measured variables, ovals are latent variables, "
                   "single-headed arrows are loadings or regression paths, and double-headed arrows are covariances. "
                   "The <b>measurement model</b> is the factor-analysis part that links items to latent factors. The "
@@ -428,7 +478,7 @@ CHAPTERS = [
                   "test each parameter: the estimate divided by its standard error is a critical ratio, read like a "
                   "z-value (above 1.96 means p &lt; .05)."),
             ("newpage", None),
-            ("caption", "Fit indices used in the course and how to read them"),
+            ("caption", "Common fit indices and how to read them"),
             ("table", ([
                 ["Index", "Type", "What it measures", "Good value"],
                 ["χ² test", "Statistical test", "Difference between S and Σ(θ); grows with N", "Non-significant (p > .05)"],
@@ -449,13 +499,13 @@ CHAPTERS = [
                   "or reduces many items to a few components, without fixing the number of factors in advance. "
                   "<b>Confirmatory factor analysis</b> is used when strong theory or earlier research tells you the "
                   "structure. You state in advance how many factors there are, which items load on which factor, and "
-                  "whether the factors correlate. In the slide example, S1–S4 measure academic self-esteem and S5–S8 "
+                  "whether the factors correlate. For example, items S1–S4 measure academic self-esteem and S5–S8 "
                   "relationship self-esteem; each item loads only on its own factor, and the two factors may correlate. "
                   "We usually look at the standardized loadings and the factor correlation. A typical paper runs EFA "
                   "in a pilot sample and CFA in the main sample, and reports the CFA fit before testing any hypothesis."),
             ("h2", "The structural model and nested comparisons"),
             ("p", "Once the measurement model fits, the structural model is “path analysis with latent variables.” "
-                  "The slide example has two equations: Coping = γ21 × Illness perceptions + d2, and Depression = "
+                  "For example, a model of how patients cope with illness has two equations: Coping = γ21 × Illness perceptions + d2, and Depression = "
                   "γ31 × Illness perceptions + γ32 × Coping + d3. Model 1 leaves out the direct path from illness "
                   "perceptions to depression (only the indirect path through coping); Model 2 includes it. Model 1 is "
                   "<b>nested</b> in Model 2: it is the same model with one parameter fixed to zero. The nested model "
@@ -489,48 +539,48 @@ CHAPTERS = [
             ("p", "A bank wants to know if a new training program really improves service quality. If it gives the "
                   "training only to volunteers, better results may simply reflect who volunteered. The cleanest answer "
                   "is an <b>experiment</b>: take an action, assign it by chance, and observe the consequences. "
-                  "Experiments suit limited, well-defined concepts and hypothesis testing. They are better for "
-                  "explanation than for description, and they are the main tool for studying cause and effect."),
+                  "Experiments are the main tool for testing cause and effect with well-defined concepts."),
             ("p", "The <b>classical experiment</b> has three parts: an independent variable (the stimulus) and a "
                   "dependent variable (the effect); a pretest and a posttest; and an experimental group and a control "
                   "group. The five steps are: form at least two groups, assign people to them at random, measure the "
-                  "outcome (pretest), introduce the treatment, and measure again (posttest). <b>Randomization</b> can use "
-                  "a coin, a random number table or software; larger groups make the groups more similar. "
-                  "<b>Matching</b> pairs similar people and puts one in each group. In a <b>double-blind</b> design "
+                  "outcome (pretest), introduce the treatment, and measure again (posttest). <b>Randomization</b> (a "
+                  "coin or software) makes the groups similar on average; <b>matching</b> pairs similar people and puts "
+                  "one in each group. In a <b>double-blind</b> design "
                   "neither participants nor experimenters know who gets the treatment, which protects against the "
                   "Hawthorne effect and experimenter expectations."),
             ("h2", "Four kinds of experiments"),
             ("p", "A <b>true experiment</b> follows all five steps, in the lab or in the field. A <b>quasi-experiment</b> "
-                  "lacks full random assignment. Example from the slides: one branch office adopts TQM and another keeps "
-                  "the old method; after a year the TQM branch has higher quality. This is a quasi-experiment because "
-                  "the branches were not randomly chosen, so other differences may explain the result. A <b>natural "
+                  "lacks full random assignment. Example: one branch office adopts TQM (total quality management) and another keeps "
+                  "the old method; the TQM branch later has higher quality, but the branches were not chosen at random, "
+                  "so other differences may explain it. A <b>natural "
                   "experiment</b> happens by itself (a disaster, a new law) and the researcher only evaluates it. A "
                   "<b>naturalistic experiment</b> is arranged by the researcher in a real setting, such as measuring "
                   "drivers’ patience behind a car that does not move at a green light, or sending matched pairs of "
-                  "applicants to test hiring discrimination. Natural experiments just happen; naturalistic ones are "
-                  "made to happen."),
-            ("p", "Weaker <b>pre-experimental</b> designs are common in practice: the one-shot case study (treatment, "
-                  "then one measurement), the one-group pretest–posttest design (no control group), and the static-group "
-                  "comparison (control group but no pretest and no randomization)."),
+                  "applicants to test hiring discrimination."),
+            ("p", "Weaker <b>pre-experimental</b> designs lack a control group (one-shot case study; one-group "
+                  "pretest–posttest) or randomization (static-group comparison)."),
             ("h2", "Internal and external validity"),
-            ("p", "<b>Internal validity</b> asks whether the treatment really caused the change. Threats include "
-                  "<i>history</i> (outside events), <i>maturation</i> (people grow tired or learn), <i>testing</i> "
-                  "(the pretest changes behavior; the Hawthorne effect), <i>placebo</i> and <i>experimenter "
-                  "expectancy</i> (Pygmalion effect), <i>instrumentation</i> (measures change over time), "
-                  "<i>regression to the mean</i> (extreme scores move toward average), <i>selection bias</i>, "
-                  "<i>attrition</i> (if the worst cases drop out of one group, that group looks better), "
-                  "<i>diffusion</i> of the treatment, <i>compensation</i> of the control group, "
-                  "<i>compensatory rivalry</i> and <i>demoralization</i>."),
+            ("p", "<b>Internal validity</b> asks: did the treatment really cause the change, or did something else? "
+                  "Each threat below is another possible reason why trained bank staff improved. Random assignment with "
+                  "a control group removes most of them, because they hit both groups equally:"),
+            ("table", ([
+                ["Threat", "What happens", "Bank training example"],
+                ["History", "An outside event happens during the study", "A new bonus scheme starts at the same time"],
+                ["Maturation", "People change by themselves over time", "Staff simply gain experience"],
+                ["Testing", "The pretest itself changes behavior (Hawthorne effect)", "Being observed makes staff try harder"],
+                ["Instrumentation", "The measure changes between pretest and posttest", "Different mystery shoppers rate service"],
+                ["Regression to the mean", "Extreme scores move toward average on their own", "The worst branches were picked, and they improve anyway"],
+                ["Selection", "The groups differed from the start", "Volunteers were already more motivated"],
+                ["Attrition", "People drop out unevenly", "Weak employees quit the training group"],
+                ["Contact between groups", "Diffusion, compensation, rivalry or demoralization", "Untrained staff copy the trained ones"],
+            ], [34, 70, 72], None)),
             ("p", "<b>External validity</b> asks whether the result holds for other people, settings and measures. "
-                  "Students as subjects, sensitization by the pretest and narrow operationalizations all limit it. "
-                  "Experiments isolate the effect and are easy to replicate, but lab settings can feel artificial. "
+                  "Student subjects, pretest sensitization and narrow measures limit it; lab settings can feel artificial. "
                   "Jia et al. (2024), the assigned paper, uses an experimental design to study when AI assistance "
                   "increases employee creativity."),
             ("terms", [
                 ("Random assignment", "Using chance to decide who is treated, so groups are similar on average."),
                 ("Control group", "Similar group that does not receive the treatment; shows what would happen anyway."),
-                ("Hawthorne effect", "People change behavior because they know they are being studied."),
-                ("Attrition", "Participants dropping out unevenly, which can bias the comparison."),
                 ("Quasi-experiment", "An experiment-like comparison without full random assignment to groups."),
             ]),
             ("remember", "Random assignment is the strongest basis for a causal claim. If you did not randomize, name "
@@ -565,8 +615,9 @@ CHAPTERS = [
                   "year) or unbalanced; both can be analyzed. <i>xtline</i> plots each unit over time, and "
                   "<i>xtsum</i> splits each variable’s variation into “between” (differences across units) and "
                   "“within” (changes over time inside a unit). Skewed variables such as GDP, trade or labor force are "
-                  "logged with ln(); if a variable has zero or negative values, add a constant first. The course "
-                  "example uses World Bank data for 126 countries from 2000 to 2021 (2,772 rows)."),
+                  "logged with ln(); if a variable has zero or negative values, add a constant first. Our running "
+                  "example (the “GDP example”) uses World Bank data for 126 countries from 2000 to 2021 (2,772 rows) "
+                  "and asks whether trade and labor force explain GDP per capita."),
             ("h2", "Fixed effects: comparing each unit with itself"),
             ("p", "The main problem panels solve is <b>unobserved heterogeneity</b>. Countries differ in culture and "
                   "politics, firms in business practices; such traits are usually unavailable or hard to measure. If "
@@ -585,7 +636,8 @@ CHAPTERS = [
                   "limit: fixed effects remove only <i>stable</i> hidden traits. A hidden factor that changes over time "
                   "inside a unit, such as a new manager, can still bias β."),
             ("h2", "Reading fixed-effects output in Stata"),
-            ("p", "The course runs <i>xtreg ln_gdppc ln_trade ln_labor, fe robust</i>. Read the output from top to "
+            ("p", "In the GDP example we run <i>xtreg ln_gdppc ln_trade ln_labor, fe robust</i>: logged GDP per "
+                  "capita on logged trade and logged labor force, with country fixed effects and robust errors. Read the output from top to "
                   "bottom. The header gives the number of rows (2,772) and units (126). <b>Prob > F</b> below .05 says "
                   "the predictors are jointly significant. There are three R² values: <b>within</b> (0.63) describes how "
                   "well the model explains change inside countries and is the one that matters for fixed effects; "
@@ -608,12 +660,12 @@ CHAPTERS = [
                   "predictors. As Greene puts it, the key difference is whether the unobserved unit effect is related "
                   "to the regressors, not whether it is random. If the assumption holds, RE is more efficient, can "
                   "include time-invariant variables such as gender, and lets you generalize beyond the sample. If it "
-                  "fails, RE suffers from omitted-variable bias. In the course example RE gave ln_trade = 0.42 instead "
-                  "of 0.36. Use fixed effects when there is a clear reason to think unit traits affect the predictors, "
+                  "fails, RE suffers from omitted-variable bias. In the GDP example RE gave a trade coefficient of 0.42 "
+                  "instead of 0.36. Use fixed effects when there is a clear reason to think unit traits affect the predictors, "
                   "as with countries whose government, culture and policies shape their trade."),
-            ("caption", "Panel tests from the slides: what each one asks and what to do"),
+            ("caption", "Panel tests: what each one asks and what to do (results from the GDP example)"),
             ("table", ([
-                ["Test (Stata)", "Null hypothesis", "If p &lt; .05", "Course result"],
+                ["Test (Stata)", "Null hypothesis", "If p &lt; .05", "GDP example"],
                 ["Hausman (hausman fixed random)", "Unit effects not correlated with X (RE is fine)", "Use fixed effects", "χ² = 484, p &lt; .001: FE"],
                 ["testparm i.year", "All year effects are zero", "Add time fixed effects", "F = 4.44, p &lt; .001"],
                 ["Breusch–Pagan LM (xttest0)", "No panel effect (pooled OLS is fine)", "Use RE rather than OLS", "p &lt; .001"],
@@ -661,9 +713,9 @@ CHAPTERS = [
             ("h2", "Three sources of endogeneity"),
             ("p", "<b>Omitted variables.</b> A variable that belongs in the model is missing, often because it cannot "
                   "be measured, like ability. If it is correlated with an included X, the coefficient on X picks up its "
-                  "effect. The bias equals the omitted variable’s effect on Y times its covariance with X (divided by "
-                  "the variance of X). If both have the same sign, the bias is positive; if they differ, it is "
-                  "negative."),
+                  "effect. The size of the bias depends on two things: how strongly the missing variable affects Y, and "
+                  "how strongly it moves together with X. If ability raises pay <i>and</i> is higher in large firms, the "
+                  "size coefficient is too large (positive bias); if the two links have opposite signs, it is too small."),
             ("p", "<b>Simultaneity.</b> X and Y are decided at the same time and affect each other. Do antitakeover "
                   "provisions lower firm value, or do managers of low-value firms adopt them to protect themselves? "
                   "Both arrows run at once, so OLS cannot separate them."),
@@ -672,7 +724,7 @@ CHAPTERS = [
                   "estimates less precise. Error in an independent variable is more serious: it biases the "
                   "coefficient, usually toward zero."),
             ("h2", "Ways to address endogeneity"),
-            ("p", "The slides give two families. The first relies on a clear source of <b>exogenous variation</b>: "
+            ("p", "There are two families of solutions. The first relies on a clear source of <b>exogenous variation</b>: "
                   "instrumental variables, difference-in-differences and regression discontinuity. The second relies "
                   "more on <b>modeling assumptions</b>: panel methods (fixed and random effects), matching and "
                   "measurement-error methods. Firm, industry and year fixed effects remove stable hidden differences, "
@@ -686,7 +738,7 @@ CHAPTERS = [
                   "built-in command, because running the two stages by hand gives wrong standard errors. More "
                   "instruments are not always better; in small samples they can increase bias. Lagged variables are "
                   "popular instruments but are weak if the hidden problem is persistent over time."),
-            ("p", "The lecture example is Bennedsen et al. (2007). Does handing the CEO job to a family member hurt "
+            ("p", "A classic example is Bennedsen et al. (2007), a study of Danish family firms. Does handing the CEO job to a family member hurt "
                   "performance? Families who choose a family heir may differ in many hidden ways. The instrument is "
                   "the <b>gender of the departing CEO’s first-born child</b>: families with a first-born son are more "
                   "likely to appoint a family CEO (relevance), while a child’s gender should not affect firm "
@@ -710,11 +762,11 @@ CHAPTERS = [
         "blocks": [
             ("p", "A group of countries introduces a new policy in 2009. Afterwards their GDP per capita grows. Was it "
                   "the policy, or would they have grown anyway? Looking only at the treated group before and after "
-                  "mixes the policy with general (“secular”) changes over time. In the slide graph, the true effect is "
-                  "the gap between where the treated group ends up and where it would have been without the policy, "
-                  "but a simple before–after comparison measures something else. <b>Difference-in-differences</b> "
+                  "mixes the policy with general (“secular”) changes over time. The true effect is the gap "
+                  "between where the treated group ends up and where it <i>would have been</i> without the policy; a "
+                  "simple before–after comparison cannot see that second point. <b>Difference-in-differences</b> "
                   "solves this by adding a comparison group that did not receive the policy, and uses that group’s "
-                  "change as the estimate of what would have happened without treatment. The slides call it perhaps "
+                  "change as the estimate of what would have happened without treatment. It is perhaps "
                   "the most popular identification strategy in applied work. It imitates random assignment with a "
                   "treatment group and a comparison group, and it is an application of the two-way fixed effects model."),
             ("p", "Why are two simple comparisons not enough? A <i>before–after</i> comparison of the treated group "
@@ -749,7 +801,7 @@ CHAPTERS = [
                   "places where Y was already falling faster, DiD will understate or overstate the effect. You can "
                   "never prove parallel trends for the post-period, because the counterfactual is not observed. You "
                   "can check the pre-period: plot the group means by year, and test whether treated-by-year "
-                  "interactions before the event are close to zero. In the slides, a regression on pre-2009 years only "
+                  "interactions before the event are close to zero. In the example below, a regression on pre-2009 years only "
                   "gave pre-period differences with p-values between .05 and .71, which “may suggest” parallel trends, "
                   "while Stata’s <i>estat ptrends</i> gave F = 3.94, p = .0495, so the linear pre-trends were "
                   "<i>not</i> parallel at the 5% level. Two checks can disagree; report both honestly."),
@@ -762,7 +814,7 @@ CHAPTERS = [
                   "themselves drop out, because the fixed effects already contain them."),
             ("newpage", None),
             ("h2", "Doing it in Stata"),
-            ("p", "The slides use a fake event in 2009 with World Bank data for 126 countries. The preparation has four "
+            ("p", "The standard teaching example uses World Bank data on GDP per capita for 126 countries (2000–2021) and an invented policy that some countries adopt in 2009. The preparation has four "
                   "steps. Create the before/after dummy: <i>gen after = (year >= 2009)</i>. Create the treatment dummy: "
                   "treated = 1 for countries that receive the policy and 0 for those that never do. Create the DiD "
                   "indicator: <i>gen did = after * treated</i>. Encode the country name and declare the panel with "
@@ -783,7 +835,7 @@ CHAPTERS = [
                   "unit (eventX), then build a <b>time-to-event</b> variable: <i>gen time_to_event = year − eventX</i>. "
                   "Negative values are years before the event (<b>leads</b>), zero is the event year, positive values "
                   "are years after (<b>lags</b>). Very distant periods have few observations, so they are grouped into "
-                  "end bins; in the slides everything before −5 is set to −5 and everything after 6 to 6 (the "
+                  "end bins; in the example everything before −5 is set to −5 and everything after 6 to 6 (the "
                   "“accum” option). Create a dummy for each period and leave out the year just before the event "
                   "(−1) as the reference. Then estimate <i>reghdfe gdppc x1–x4 x6–x12, absorb(country1) vce(cluster "
                   "country1)</i>, or use the ready-made <i>eventdd</i> command. Units that are never treated serve as "
@@ -793,7 +845,7 @@ CHAPTERS = [
                   "confidence band. A coefficient is significant when its band does not cross the zero line. Read the "
                   "two halves separately. The leads compare treated and untreated units <i>x</i> years before the event; "
                   "they should be close to zero. The lags compare them <i>x</i> years after; they show whether the "
-                  "effect appears and how it grows. In the slide example the lags rise steadily from about 400 in the "
+                  "effect appears and how it grows. In the GDP example the lags rise steadily from about 400 in the "
                   "event year to about 2,460 six years later, all significant. But the leads at −5, −4 and −2 are "
                   "negative and significant (for example −1,788 at −5): the treated countries were already on a "
                   "different path before the event. That is exactly the warning sign a reader should spot. Cluster "
@@ -839,8 +891,9 @@ CHAPTERS = [
                   "assumption is that all other factors change smoothly at the cutoff; only treatment jumps. In a "
                   "<b>sharp RDD</b> crossing the cutoff always gives treatment. In a <b>fuzzy RDD</b> crossing the "
                   "cutoff only raises the probability of treatment (for example, students who qualify for a scholarship "
-                  "but do not all take it). Then the cutoff is used as an instrument and the result is a local average "
-                  "treatment effect (LATE) for compliers near the cutoff."),
+                  "but do not all take it). Then crossing the cutoff is used as an instrument (Chapter 7), and the "
+                  "estimate is a local average treatment effect (LATE): the effect for people near the cutoff who take "
+                  "the treatment <i>because</i> they crossed it (the “compliers”)."),
             ("h2", "Testing the “as good as random” assumption"),
             ("p", "Two tests are standard. First, the <b>density test</b> (McCrary, or <i>rddensity</i>) checks that "
                   "the number of observations does not jump at the cutoff; a jump would suggest people manipulated the "
@@ -853,7 +906,7 @@ CHAPTERS = [
                   "day, with standard errors clustered by firm. In Stata, <i>rdrobust y x, c(0)</i> chooses an optimal "
                   "bandwidth, fits a local linear line on each side and reports conventional, bias-corrected and robust "
                   "results. Report the <b>bias-corrected estimate</b> with the <b>robust p-value and confidence "
-                  "interval</b>. In the slide example the estimate is 0.119, robust p = .009, 95% CI [0.029, 0.209]: a "
+                  "interval</b>. In Flammer’s data the estimate is 0.119, robust p = .009, 95% CI [0.029, 0.209]: a "
                   "positive, significant jump. Show the <b>RD plot</b>: binned points and fitted lines with a visible "
                   "jump at the cutoff."),
             ("p", "Robustness checks: results should hold with half and double the bandwidth, there should be no effect "
@@ -938,15 +991,17 @@ CHAPTERS = [
                   "on thick verbal descriptions of a social setting and, in Kirk and Miller’s words, on “watching "
                   "people in their own territory and interacting with them in their own language, on their own "
                   "terms.” It is most useful for complex areas where little is known."),
-            ("p", "The two traditions answer different questions. Qualitative work asks why and how; quantitative work "
-                  "asks how many. Qualitative studies often come early and generate ideas; quantitative studies test "
-                  "hypotheses later. Qualitative data are rich but slow to analyze; quantitative data are efficient but "
-                  "may miss context. Qualitative designs can change as the study unfolds, use inductive reasoning and "
-                  "theoretical sampling, and are strong on validity; quantitative designs are fixed in advance, deductive, "
-                  "statistically sampled and strong on reliability. Quantitative scholars have often seen qualitative "
-                  "work as less rigorous, so qualitative analysis must be explicit, systematic and traceable. The two "
-                  "approaches complement each other, and research is often more complete with both. Qualitative work "
-                  "can also define questions that later quantitative studies test."),
+            ("table", ([
+                ["", "Qualitative", "Quantitative"],
+                ["Typical question", "Why? How? What does it mean?", "How many? How much? Is X related to Y?"],
+                ["Role in research", "Often early: generates ideas and concepts", "Often later: tests hypotheses"],
+                ["Reasoning and design", "Inductive; design can change during the study", "Deductive; design fixed in advance"],
+                ["Sampling", "Theoretical: chosen to develop ideas", "Statistical: chosen to represent a population"],
+                ["Strength / weakness", "Strong on validity and context; slow to analyze", "Strong on reliability and efficiency; may miss context"],
+            ], [36, 70, 70], None)),
+            ("p", "Because qualitative work has often been seen as less rigorous, its analysis must be explicit, "
+                  "systematic and traceable. The two traditions complement each other, and many studies are stronger "
+                  "with both."),
             ("h2", "Families of qualitative methods"),
             ("p", "<b>Action research</b> improves practice by doing or changing something. A <b>case study</b> looks "
                   "closely at a bounded system by asking (interviews), watching (observation) and searching (documents). "
@@ -1057,7 +1112,7 @@ CHAPTERS = [
                   "abilities that appear at scale (long context, reasoning, many languages)."),
             ("p", "Management research needs this because unstructured text keeps growing: reviews, interviews, emails, "
                   "reports, social media and meeting notes. LLMs capture meaning beyond keywords, lower the cost of "
-                  "coding and make new questions possible. The slides list six uses: text classification and coding; "
+                  "coding and make new questions possible. There are six main uses: text classification and coding; "
                   "sentiment and tone; topic and concept extraction; qualitative analysis support; literature review "
                   "and summary; and expert judgment or synthetic data."),
             ("h2", "Coding text with a prompt"),
@@ -1196,7 +1251,7 @@ CHEAT = [
         "Parallel trends (not equal levels). Check pre-period plots and pre-trend tests.",
         "TWFE: Y = β3 D + u_i + λ_t + ε. Stata: xtdidregress; xtreg y did i.year, fe vce(cluster id).",
         "Staggered: time-to-event leads/lags, ref = −1; leads ≈ 0; band not crossing 0 = significant.",
-        "Slide example: DiD = 1,164, p = .059 → not significant at 5%.",
+        "Example: DiD = 1,164, p = .059 → not significant at 5%.",
     ]),
     ("9 · REGRESSION DISCONTINUITY", [
         "Cutoff on running variable; only treatment jumps → local randomization. Sharpest quasi-experiment.",

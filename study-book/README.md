@@ -7,9 +7,9 @@ Printable summary of **Research Methods in Management** (Tongji SEM, Dr. Shoumin
 - `Research-Methods-Study-Book.pdf` — 33 A4 pages
   - Cover with course map and contents (with page numbers)
   - Chapter **Reading results of the models** (2 pages: coefficients, SE, p-values, stars, synthetic practice table)
-  - Chapters for lecture weeks 1–13: one full page each, two full pages for the densest weeks (3 surveys/mediation/moderation, 4 SEM, 6 panel data, 8 DiD)
-  - Dense full-A4 **Cheat Sheet** (p. 21)
-  - **Practice exam questions with model answers** (pp. 22–33): 3–4 essay questions per chapter in the style of past finals, incl. the 2025–26 questions on Baron & Kenny/Sobel/bootstrap, EFA vs CFA, and writing a Results section
+  - Chapters for lecture weeks 1–13: one full page each, two or three for the densest weeks (3 surveys/measurement/mediation/moderation: 3 pages; 4 SEM, 6 panel data, 8 DiD: 2 pages)
+  - Dense full-A4 **Cheat Sheet** (p. 22)
+  - **Practice exam questions with model answers** (pp. 23–33): 3–4 essay questions per chapter, answered with new examples rather than repeating the chapters in the style of past finals, incl. the 2025–26 questions on Baron & Kenny/Sobel/bootstrap, EFA vs CFA, and writing a Results section
 
 ## Files
 

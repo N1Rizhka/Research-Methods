@@ -1,6 +1,7 @@
 """Practice exam questions with model answers, one section per chapter.
 
 Same markup rules as content.py. Each item is (question, blocks, from_past_exam).
+The answers deliberately use new examples and angles instead of repeating the chapter text.
 """
 
 ESG_TABLE = [
@@ -17,48 +18,37 @@ ESG_TABLE = [
 ]
 
 QA_INTRO = (
-    "The final exam has four essay questions worth 25 points each. Past papers mix three kinds of question: "
-    "<b>explain a method</b> (for example, “Introduce how to use Baron and Kenny’s method to test mediation, and "
-    "explain the functions of Sobel’s test and bootstrapping”), <b>compare two methods</b> (“What are the "
-    "differences between EFA and CFA?”), and <b>write a Results section</b> from a paper’s title, hypotheses, data "
-    "and table. The questions below follow the same style, at least three per chapter. Questions marked "
-    "<b>[past exam]</b> appeared in the 2025–2026 paper. A good essay answer usually has five parts: a definition, "
-    "why the method is needed, the steps or the key assumption, how to test or read the result, and a short "
-    "example from the course. The model answers are written in that order and are about the length you can write "
-    "in the exam."
+    "The final exam has four essay questions worth 25 points each. Past papers use three kinds: <b>explain a "
+    "method</b>, <b>compare two methods</b>, and <b>write a Results section</b> from a paper’s hypotheses and table. "
+    "Questions marked <b>[past exam]</b> come from the 2025–2026 paper. The answers here do not repeat the "
+    "chapters. They use new examples, everyday comparisons and the traps examiners like, so reading them is a "
+    "second, different pass through the material. A safe structure for any essay: define it, say why it is "
+    "needed, give the steps or the key assumption, say how to test or read it, and add one example."
 )
 
 QA = [
     ("Chapter R · Reading results of the models", [
-        ("What do a coefficient, its standard error, the p-value and the stars tell you? How do you decide "
-         "whether a hypothesis is supported?", [
-            ("p", "The <b>coefficient</b> is the expected change in the dependent variable when the predictor rises by "
-                  "one unit, holding the other variables constant. Its sign shows the direction and its size shows "
-                  "how much, in the units of the variables. The <b>standard error</b> shows how precise the estimate "
-                  "is: a smaller SE means a more precise estimate. Dividing the coefficient by its SE gives the "
-                  "t-value. The <b>p-value</b> is the probability of getting an estimate this far from zero if the "
-                  "true effect were zero. <b>Stars</b> are a shortcut for p-value thresholds: * p &lt; .05, "
-                  "** p &lt; .01, *** p &lt; .001 (sometimes † p &lt; .10). Stars do not measure the size or "
-                  "importance of an effect."),
-            ("p", "A hypothesis is supported when the coefficient has the predicted sign <i>and</i> is significant "
-                  "at the chosen level (usually p &lt; .05). A significant coefficient with the wrong sign means the "
-                  "hypothesis is not supported. A non-significant result does not prove that there is no effect; it "
-                  "means the data cannot distinguish the effect from zero. Finally, check the practical size and the "
-                  "95% confidence interval, and remember that only the design, not the stars, allows a causal claim."),
+        ("A classmate says: “The coefficient has three stars, so it is a very big effect.” What is wrong with this, "
+         "and how should a coefficient be judged?", [
+            ("p", "Stars only say how sure we are that the effect is not zero; they say nothing about how big it is. "
+                  "With 100,000 observations, an effect of 0.001 can get three stars and still be meaningless. With 60 "
+                  "observations, a large effect can miss the 5% level. So judge a coefficient in three separate steps. "
+                  "<b>Direction:</b> is the sign the one the hypothesis predicts? <b>Size:</b> what does a one-unit change "
+                  "in X mean in real units of Y, and is that large or small in practice? <b>Certainty:</b> the standard "
+                  "error, p-value and confidence interval tell you how precisely it is estimated. Only when the sign is "
+                  "right and p is below the chosen level (usually .05) do you write “supported.” And even then, a "
+                  "correlation from a survey is still an association; the design, not the stars, earns a causal claim."),
         ], False),
-        ("A table shows Model 1 (controls), Model 2 (adds X) and Model 3 (adds X × Z). Explain how to read a "
-         "moderation result in such a table.", [
-            ("p", "First read Model 2: the coefficient of X tests the main-effect hypothesis, and ΔR² shows how much "
-                  "X adds beyond the controls. Then read Model 3. The key number is the coefficient of the product "
-                  "term X × Z. If it is significant, Z moderates the effect of X. A positive sign means the effect of X "
-                  "becomes stronger as Z rises (enhancing); a negative sign means it becomes weaker (buffering) or "
-                  "even reverses. A significant ΔR² for Model 3 confirms that the interaction improves the model."),
-            ("p", "In Model 3, the main effect of X no longer means “the effect of X in general.” It is the effect of "
-                  "X when Z equals zero, which is the average of Z if Z was centered or standardized. To explain the "
-                  "result, compute <b>simple slopes</b>: the effect of X at low (−1 SD) and high (+1 SD) Z equals "
-                  "b<sub>X</sub> ± b<sub>X×Z</sub>. In the synthetic table of Chapter R this gives 0.31 − 0.22 = 0.09 "
-                  "at low autonomy and 0.31 + 0.22 = 0.53 at high autonomy. A plot of these two lines makes the "
-                  "moderation visible."),
+        ("In a model with an interaction, a student reads the main effect of X as “the effect of X for everyone.” "
+         "Explain the mistake with a small numerical example.", [
+            ("p", "Suppose sales training (X) predicts sales, and region (Z: 1 = city, 0 = rural) moderates it. The "
+                  "model gives X = 0.10 and X × Z = 0.30. The 0.10 is the effect of training when Z = 0, that is, in "
+                  "rural shops only. In city shops the effect is 0.10 + 0.30 = 0.40, four times larger. Reading 0.10 as "
+                  "“the” effect of training would badly understate it for the city. The rule: once a product term is in "
+                  "the model, each main effect is the effect when the other variable equals zero. That is why "
+                  "continuous moderators are centered first, so that “zero” means “average” and the main effect "
+                  "becomes the effect at the average level. To present the result, calculate and plot the effect of X "
+                  "at a few meaningful values of Z (the simple slopes)."),
         ], False),
         ("Write the “Results” section according to the following information of a paper. <b>Title:</b> ESG as a "
          "nonmarket strategy to cope with geopolitical tension: empirical evidence from multinationals’ ESG "
@@ -74,616 +64,518 @@ QA = [
             ("table", (ESG_TABLE, [55, 30, 30, 30, 30], 1)),
             ("note", "Notes: standard errors clustered by subsidiary in parentheses. * p &lt; .05; ** p &lt; .01; "
                      "*** p &lt; .001. Tension is standardized; conflict history and ongoing conflict are 0/1 dummies."),
-            ("p", "<i>Model answer.</i> “Table Q reports fixed-effects regressions of subsidiary ESG performance on "
-                  "media-reported interstate tension, using 8,412 subsidiary-year observations from Refinitiv Eikon. "
-                  "All models include subsidiary and year fixed effects and controls for firm size, ROA, leverage and "
-                  "subsidiary age, and standard errors are clustered by subsidiary. Model 1 contains only the control "
-                  "variables and the two conflict dummies; neither conflict dummy is significant."),
+            ("p", "<i>Model answer.</i> “Table Q reports fixed-effects regressions of subsidiary ESG performance, based "
+                  "on 8,412 subsidiary-year observations from Refinitiv Eikon. All models include subsidiary and year "
+                  "fixed effects and controls for size, ROA, leverage and subsidiary age; standard errors are clustered "
+                  "by subsidiary. Model 1 contains the controls and the two conflict dummies, neither of which is "
+                  "significant."),
             ("p", "Hypothesis 1 predicts that interstate tension increases a subsidiary’s ESG performance. In Model 2, "
-                  "the coefficient of media-reported tension is positive and significant (b = 0.142, SE = 0.031, "
-                  "p &lt; .001): a one standard deviation increase in tension is associated with a 0.14 standard "
-                  "deviation increase in the ESG score. Within R² rises from 0.21 to 0.23. Hypothesis 1 is supported."),
-            ("p", "Hypothesis 2 predicts that a history of conflict strengthens this relation. In Model 3, the "
-                  "interaction between tension and conflict history is positive and significant (b = 0.087, "
-                  "SE = 0.029, p &lt; .01). The effect of tension is 0.118 for subsidiaries without a conflict history "
-                  "and 0.118 + 0.087 = 0.205 for those with one. Hypothesis 2 is supported."),
-            ("p", "Hypothesis 3 predicts that ongoing conflict weakens the relation. In Model 4, the interaction "
-                  "between tension and ongoing conflict is negative and significant (b = −0.104, SE = 0.046, "
-                  "p &lt; .05). The effect of tension falls from 0.151 without ongoing conflict to 0.151 − 0.104 = "
-                  "0.047 when the countries are already in conflict. Hypothesis 3 is supported. Overall, the results "
-                  "suggest that subsidiaries use ESG as a nonmarket strategy when tension rises, especially when "
-                  "there is a history of conflict, but much less once open conflict has begun.”"),
-            ("p", "<i>Why this answer earns marks:</i> it states the data, sample, model and fixed effects first; it "
-                  "takes each hypothesis in order; it gives b, SE and p for the key coefficient; it explains the size "
-                  "and the interaction in words; and it ends each paragraph with “supported” or “not supported.” In "
-                  "a full paper you would also mention descriptive statistics, correlations or VIFs, and robustness "
-                  "checks."),
+                  "media-reported tension has a positive and significant coefficient (b = 0.142, SE = 0.031, "
+                  "p &lt; .001): a one-standard-deviation rise in tension goes with a 0.14 SD higher ESG score, and "
+                  "within R² rises from 0.21 to 0.23. Hypothesis 1 is supported."),
+            ("p", "Hypothesis 2 predicts a stronger effect when the countries have a history of conflict. In Model 3 "
+                  "the interaction of tension and conflict history is positive and significant (b = 0.087, SE = 0.029, "
+                  "p &lt; .01); the effect of tension is 0.118 without such a history and 0.205 with one. Hypothesis 2 "
+                  "is supported. Hypothesis 3 predicts a weaker effect when the countries are already in conflict. In "
+                  "Model 4 the interaction of tension and ongoing conflict is negative and significant (b = −0.104, "
+                  "SE = 0.046, p &lt; .05); the effect of tension falls from 0.151 to 0.047. Hypothesis 3 is supported. "
+                  "Taken together, subsidiaries appear to use ESG as a nonmarket strategy when tension rises, especially "
+                  "after past conflict, but much less once open conflict has begun.”"),
+            ("p", "<i>What earns the marks:</i> sample and model first; one paragraph per hypothesis; b, SE and p for "
+                  "the key coefficient; the size explained in words; the interaction turned into two concrete effects; "
+                  "and a clear “supported / not supported” at the end of each paragraph."),
         ], True),
     ]),
     ("Chapter 1 · Introduction to empirical research", [
-        ("What is the difference between a construct and a variable? Explain with an example, and explain what an "
-         "operational definition is.", [
-            ("p", "A <b>construct</b> is an abstract idea that cannot be observed directly, such as academic ability, "
-                  "job satisfaction or socioeconomic status. A <b>variable</b> is something we can measure and give a "
-                  "number. Research links the two: socioeconomic status (construct) can be measured by income and job "
-                  "prestige (variables); academic ability by math and language test scores; achievement by grades "
-                  "and years of schooling. Propositions describe relations between constructs; hypotheses describe "
-                  "relations between variables."),
-            ("p", "An <b>operational definition</b> states exactly how a variable is measured. Even a simple variable "
-                  "like age can be measured by guessing, checking an ID card, asking the number of years, or asking for "
-                  "an age group, and each choice gives a different variable. A good operational definition matches "
-                  "the construct, is clear enough for others to repeat, and keeps the unit and level of analysis "
-                  "consistent. When the measure does not match the construct, the study tests something different from "
-                  "what the hypothesis claims."),
+        ("Your manager says: “Happy employees are more productive.” Turn this opinion into something a researcher "
+         "could test. Use the terms construct, variable, operational definition and hypothesis.", [
+            ("p", "“Happiness at work” and “productivity” are <b>constructs</b>: ideas we cannot see directly. To study "
+                  "them we turn each into a <b>variable</b> with an <b>operational definition</b>, an exact recipe for "
+                  "measuring it. Happiness could be a five-item job-satisfaction scale rated 1–5; productivity could be "
+                  "the number of customer cases closed per week from company records. The opinion then becomes a "
+                  "<b>hypothesis</b>: “Employees with higher job-satisfaction scores close more cases per week.” Now "
+                  "anyone can repeat the test and check it. Two choices matter. First, the measures must really match "
+                  "the ideas (cases closed may miss quality). Second, the unit of analysis must be consistent: if "
+                  "satisfaction is measured per person, productivity must be measured per person too, not per team."),
         ], False),
-        ("Describe the roles variables can play in a research model and the types of measurement scale.", [
-            ("p", "The <b>independent variable</b> is the proposed cause and the <b>dependent variable</b> is the "
-                  "outcome. A <b>mediator</b> lies between them and explains how or why X affects Y (X → M → Y). A "
-                  "<b>moderator</b> is a context that changes the strength or direction of the X–Y relation. "
-                  "<b>Control variables</b> represent alternative explanations that we want to hold constant. Causal "
-                  "paths can be direct, indirect (through a mediator) or reciprocal (X and Y affect each other)."),
-            ("p", "Variables also differ in their scale. <b>Categorical</b> variables are binary (yes/no) or nominal "
-                  "(categories without order, such as industry). <b>Ordinal</b> variables have an order but unequal "
-                  "distances, such as a Likert scale. <b>Metric</b> variables are interval (equal distances, no true "
-                  "zero, such as temperature in °C) or ratio (equal distances and a true zero, such as sales). The "
-                  "scale decides which statistics and models are appropriate."),
+        ("A study uses one survey, at one point in time, in which employees rate both their leader and their own "
+         "performance. Which typical reviewer criticisms would it face?", [
+            ("p", "At least three. <b>Common method variance:</b> the same person answers all questions at the same "
+                  "time, so a generally positive mood can inflate every rating and create a correlation that is partly "
+                  "artificial. <b>Causal direction:</b> with cross-sectional data, good performers may simply like their "
+                  "leader more; the data cannot say which came first, so causal language is not allowed. <b>Missing "
+                  "controls:</b> experience, team size or job type may drive both ratings. Reviewers would also ask "
+                  "whether self-rated performance is a valid measure of real performance. Fixes include measuring the "
+                  "outcome from another source (supervisor ratings or company records), collecting variables at "
+                  "different times, adding controls, and writing conclusions as associations."),
         ], False),
-        ("What are common reasons why reviewers reject empirical papers in management journals?", [
-            ("p", "The course lists recurring problems. The research question is vague, or there are too many "
-                  "poorly defined constructs. Hypotheses are stated without theory explaining <i>why</i> they should "
-                  "hold. Measures do not match the constructs. Cross-sectional data are used to make causal claims. "
-                  "Important control variables are missing, so alternative explanations remain open. There is no "
-                  "clear sampling plan. All variables come from the same respondent at the same time, which creates "
-                  "<b>common method variance</b>. Finally, conclusions go beyond what the results show."),
-            ("p", "Top journals such as AMJ accept only about 10–12% of submissions, and their best-paper awards "
-                  "reward an important problem, strong theory and rigorous methods. The list above is therefore a "
-                  "useful checklist: before submitting, check that the question is clear, every construct has a "
-                  "matching measure, every hypothesis has a reason, and the design fits the claim."),
+        ("Explain the difference between theory-testing and theory-building research. Where does each appear in "
+         "top journals?", [
+            ("p", "They travel in opposite directions. <b>Theory-testing</b> (deductive) research starts from an existing "
+                  "theory, derives hypotheses, and checks them against data, usually with quantitative methods. "
+                  "<b>Theory-building</b> (inductive) research starts from data, often interviews or cases, and ends with "
+                  "new concepts and propositions. Wallace’s wheel of science joins them into a circle: theory gives "
+                  "hypotheses, hypotheses guide observation, observations become generalizations, and these feed back "
+                  "into theory. In journals, AMR publishes pure theory without data; AMJ publishes both empirical types, "
+                  "theory-testing papers that go from theory to data and theory-building papers that go from data to "
+                  "theory. A good question to ask of any paper: in which direction is it moving?"),
         ], False),
     ]),
     ("Chapter 2 · Theory development and research design", [
-        ("According to Whetten (1989), what are the building blocks of a theory, and what counts as a theoretical "
-         "contribution?", [
-            ("p", "Whetten names four elements. <b>What</b>: which factors (constructs) belong in the explanation; "
-                  "the list should be complete but parsimonious. <b>How</b>: how the factors are related, often shown "
-                  "as arrows in a model. <b>Why</b>: the psychological, economic or social logic that explains the "
-                  "relations; this is the heart of theory. <b>Who, where, when</b>: the boundary conditions that limit "
-                  "where the theory applies."),
-            ("p", "A contribution changes our understanding in one of these elements: it adds or removes factors, "
-                  "changes how they are related, challenges the logic behind a relation, or shows new boundary "
-                  "conditions, often by adding moderators. Simply applying an old theory to a new setting is not "
-                  "enough unless the setting changes the theory. Reviewers ask: What is new? So what? Why so? Is it "
-                  "well done? Why now? Who cares? Upper echelons theory is an example: executives’ values and "
-                  "cognition, visible in age or education, shape their interpretation of situations, their strategic "
-                  "choices and finally firm performance."),
+        ("A paper has a long literature review, a box-and-arrow figure and six hypotheses. A reviewer still says "
+         "“there is no theory.” How can that be?", [
+            ("p", "Sutton and Staw (1995) explain exactly this. References, data, lists of variables, diagrams and "
+                  "hypotheses can all <i>support</i> a theory, but none of them <i>is</i> a theory. A figure shows that "
+                  "A is linked to B; a hypothesis predicts it. A theory explains <b>why</b>: which mechanism makes A lead "
+                  "to B, and under what conditions it stops working. The paper above describes relations without "
+                  "giving the logic behind them, so it has the skeleton of a theory but not the heart. In Whetten’s "
+                  "terms, it has the “what” and the “how” but not the “why” and the boundaries (who, where, when). To "
+                  "fix it, each arrow needs an argument. Weick would add a softer note: theorizing is a process, and "
+                  "these pieces can be useful steps toward a real theory."),
         ], False),
-        ("Sutton and Staw (1995) explain what theory is not. Summarize their argument and the replies of Weick "
-         "and DiMaggio.", [
-            ("p", "Sutton and Staw list five things that are often presented as theory but are not: references to "
-                  "earlier work, data, lists of variables or constructs, diagrams, and hypotheses. Each can support a "
-                  "theory, but none of them explains <i>why</i> a relation exists. A paper full of citations, boxes "
-                  "and arrows can still have no theory if it never gives the underlying logic."),
-            ("p", "Weick replies that theorizing is a process: imperfect steps such as lists, diagrams and "
-                  "hypotheses are approximations on the way to a theory and still have value. DiMaggio adds that "
-                  "theory has several roles, such as generalization, explanation and enlightenment, so we should not "
-                  "judge all theory by one standard. Together, the three papers teach that a good paper must explain "
-                  "why, while accepting that theory grows step by step."),
+        ("What makes a theory “interesting” according to Davis (1971), and why does Tihanyi (2020) warn against "
+         "chasing interesting results?", [
+            ("p", "Davis argues that theories are remembered not because they are true but because they are "
+                  "interesting, and a theory is interesting when it denies something the audience takes for granted: "
+                  "“what seems to be X is really non-X.” If it denies nothing, it is obvious; if it denies everything the "
+                  "audience believes, it is dismissed as absurd. For example, “more choice makes customers less happy” is "
+                  "interesting because it denies a common assumption. Tihanyi worries that the field now rewards "
+                  "surprise for its own sake. Researchers may hunt for counter-intuitive findings and neglect questions "
+                  "that are less surprising but more <b>important</b> for organizations and society. A strong paper "
+                  "should be both interesting and important."),
         ], False),
-        ("What makes a good research question, and how does the research question guide the choice of research "
-         "design?", [
-            ("p", "A good research question is interesting to you and to others, neither too broad nor too narrow, "
-                  "feasible with your time and resources, and answerable with available data. Davis (1971) adds that "
-                  "interesting theories deny an assumption the audience takes for granted, and Tihanyi (2020) adds "
-                  "that the question should also be important for organizations and society, not only surprising."),
-            ("p", "The question then points to the design. A new, poorly understood issue calls for exploratory, "
-                  "often qualitative research. A question about how common something is calls for description, "
-                  "usually a survey. A causal question calls for an experiment or a quasi-experimental design. The "
-                  "design steps follow: define the purpose, specify the concepts, choose the method, decide how to "
-                  "measure, decide whom to study, collect and analyze the data, and report. A proposal covers the "
-                  "problem, literature, subjects, measurement, data collection, analysis, schedule, budget and "
-                  "ethics review."),
+        ("A student wants to study “AI at work.” Show how to move from this topic to a research design.", [
+            ("p", "“AI at work” is a topic, not a question. First narrow it to a question that is neither too broad "
+                  "nor too narrow and can be answered with available data: “Does using an AI writing assistant change "
+                  "the creativity of marketing employees?” Next decide the purpose. This is explanatory (it asks why or "
+                  "whether X affects Y), not exploratory or descriptive. The purpose points to the method: a causal "
+                  "question suggests an experiment, for example randomly giving the assistant to half of a team. Then "
+                  "define the concepts (what counts as creativity?), choose measures (expert ratings of ideas), decide "
+                  "whom to study, and plan analysis and ethics. If the topic were new and poorly understood, interviews "
+                  "would come first; if the goal were to describe how many firms use AI, a survey would fit."),
         ], False),
     ]),
     ("Chapter 3 · Surveys, measurement, mediation and moderation", [
         ("Introduce how to use the Baron and Kenny (1986) method to test the mediation effect, and explain the "
          "functions of Sobel’s test and the bootstrapping method in mediation testing.", [
-            ("p", "A mediator (Me) explains how or why X affects Y. Baron and Kenny test it with three regressions. "
-                  "(1) Regress Y on X: Y = cX. The total effect c should be significant, because there must be a "
-                  "relation to mediate. (2) Regress the mediator on X: Me = aX. The coefficient a must be "
-                  "significant. (3) Regress Y on X and Me together: Y = c′X + bMe. The mediator must be significant "
-                  "(b), and the direct effect c′ must be smaller or less significant than c. If c′ becomes "
-                  "non-significant, the mediation is full; if it only becomes smaller, it is partial. The method "
-                  "assumes that Y does not cause Me, and a strong case needs a causal argument, ideally with X "
-                  "manipulated and Me measured after X and before Y. Example: hopefulness mediates the relation "
-                  "between social support and well-being in 99 adolescents."),
-            ("p", "The steps show a pattern but do not test the indirect effect itself. <b>Sobel’s test</b> does: it "
-                  "tests whether the indirect effect a × b is significantly different from zero, that is, whether the "
-                  "X–Y relation is significantly reduced when the mediator is included. It is more accurate than the "
-                  "steps, but it assumes that a × b is normally distributed, so it has low power and needs large "
-                  "samples (about 1,000 for a small effect, 100 for a medium, 50 for a large effect)."),
-            ("p", "The <b>bootstrapping</b> method (Preacher and Hayes, 2004) solves this. It draws thousands of "
-                  "samples with replacement from the data, computes a × b in each, and uses their distribution to "
-                  "build a confidence interval. If the 95% interval does not contain zero, the indirect effect is "
-                  "significant. Bootstrapping does not need the normality assumption and has more power, so it is now "
-                  "the preferred way to report mediation."),
+            ("p", "<i>Exam-style answer with a new example:</i> does ethical leadership (X) raise team performance (Y) "
+                  "<i>because</i> it builds trust (M)? A mediator explains how X affects Y. Baron and Kenny use three "
+                  "regressions. First, regress performance on leadership; the total effect c must be significant, "
+                  "otherwise there is nothing to explain. Second, regress trust on leadership; the effect a must be "
+                  "significant. Third, regress performance on leadership and trust together; trust must be significant "
+                  "(b), and the effect of leadership must drop (c′ &lt; c). If c′ becomes non-significant, trust carries "
+                  "the whole effect (full mediation); if it shrinks but stays significant, the mediation is partial. The "
+                  "order must make sense in time, and performance must not be the cause of trust."),
+            ("p", "The weakness of the steps is that they never test the indirect effect a × b directly. The <b>Sobel "
+                  "test</b> does: it divides a × b by its standard error and checks whether it differs from zero. But "
+                  "it assumes a × b is normally distributed, which is usually false, so it has low power and needs large "
+                  "samples. The <b>bootstrap</b> fixes this. It resamples the data thousands of times, computes a × b each "
+                  "time, and builds a 95% confidence interval from the results; if zero is outside the interval, the "
+                  "indirect effect is significant. It needs no normality assumption, has more power, and is today’s "
+                  "standard."),
         ], True),
-        ("What is the difference between mediation and moderation? Explain the steps to test a moderation effect.", [
-            ("p", "A mediator answers <i>how</i> or <i>why</i> X affects Y: it lies on the causal path (X → Me → Y). "
-                  "A moderator answers <i>when</i> or <i>for whom</i>: it changes the strength or direction of the "
-                  "X–Y relation. Statistically, moderation is an interaction. It can be enhancing (the effect becomes "
-                  "stronger), buffering (weaker) or antagonistic (reversed). Example: the relation between unhelpful "
-                  "social support and depression may be stronger for women than for men."),
-            ("p", "Steps: (1) choose the moderator and the type of interaction in advance, from theory. (2) Code "
-                  "categorical variables as dummies (number of levels minus one). (3) Center or standardize "
-                  "continuous variables to reduce collinearity with the product term. (4) Create the product X × Z. "
-                  "(5) Run a hierarchical regression: X and Z first, then add the product. (6) Test whether the product "
-                  "is significant and R² increases significantly. (7) Interpret the main effects only in the full "
-                  "model, as effects at the average of the other variable. (8) Plot simple slopes at low, medium and "
-                  "high levels of the moderator. Do not split a continuous variable into groups for ANOVA."),
+        ("For each case, say whether the third variable is a mediator or a moderator, and why: (a) job stress "
+         "between workload and burnout; (b) gender in the link between criticism and depression; (c) industry "
+         "growth in the link between R&amp;D spending and firm performance.", [
+            ("p", "(a) <b>Mediator.</b> Workload can raise stress, and stress can cause burnout, so stress lies on the "
+                  "path and explains <i>how</i> workload leads to burnout. (b) <b>Moderator.</b> Criticism cannot change a "
+                  "person’s gender; gender can only change how strongly criticism affects depression, so it answers "
+                  "<i>for whom</i>. (c) <b>Moderator.</b> A firm’s R&amp;D spending does not change the growth of its "
+                  "industry, but R&amp;D may pay off more in fast-growing industries, so growth answers <i>when</i>. The "
+                  "quick test: if X can cause the third variable and the theory says it explains the effect, it is a "
+                  "mediator; if it stands outside the X → Y path and changes its strength, it is a moderator. In the "
+                  "analysis, (a) needs the indirect effect a × b with a bootstrap interval, while (b) and (c) need an "
+                  "X × Z product term, ΔR² and simple slopes."),
         ], False),
-        ("Explain reliability and validity. How are they related, and how can each be assessed?", [
-            ("p", "Every observed score is the true score plus measurement error. <b>Reliability</b> is the "
-                  "consistency of a measure, its freedom from random error. It is assessed by test–retest (the same "
-                  "test twice), parallel forms (two equivalent versions) and internal consistency, usually Cronbach’s "
-                  "alpha: .80 or above is acceptable, .70–.80 marginal, below .70 questionable."),
-            ("p", "<b>Validity</b> is whether the measure captures the construct it claims to measure. Content "
-                  "validity: the items cover all parts of the construct. Face validity: the measure looks right to "
-                  "respondents. Convergent validity: it correlates with other measures of the same construct. "
-                  "Discriminant validity: it does not correlate with measures of unrelated constructs. Criterion "
-                  "validity: it predicts a relevant outcome. Factor analysis is a key tool for construct validation."),
-            ("p", "The two are linked in one direction. An unreliable measure cannot be valid, because random noise "
-                  "hides true differences. But a reliable measure is not automatically valid: a scale can give the "
-                  "same answer every time and still measure the wrong thing. If a measure is valid, it must be "
-                  "reliable."),
+        ("A scale has Cronbach’s alpha of .92 but correlates .85 with an intelligence test, although it is meant to "
+         "measure customer orientation. What can you say about its reliability and validity?", [
+            ("p", "The scale is highly <b>reliable</b>: an alpha of .92 means its items agree strongly with each other, "
+                  "so it measures <i>something</i> consistently. But its <b>discriminant validity</b> is doubtful. A "
+                  "measure of customer orientation should not correlate so strongly with a measure of a different "
+                  "concept like intelligence; a correlation of .85 suggests the items may really capture general mental "
+                  "ability, perhaps because they are long and complicated to read. This is the classic case of a "
+                  "measure that is consistent but wrong, like a scale that always shows 75 kg for a 70 kg person. Next "
+                  "steps: check convergent validity (does it correlate with other customer-orientation measures?), "
+                  "check content validity (do the items cover the concept?), simplify the wording, and run a factor "
+                  "analysis with both scales to see if they separate."),
         ], False),
-        ("Describe the main steps and risks in designing a survey, from sampling to nonresponse.", [
-            ("p", "A survey moves through six stages: research question, instrument, sampling, fieldwork, data "
-                  "preparation and analysis. Sampling links the population, the sampling frame and the sample; a "
-                  "sample can only represent its frame. Probability sampling (simple random, stratified, cluster, "
-                  "systematic) allows generalization and margins of error; convenience, quota and snowball samples "
-                  "are only for pilots or hard-to-reach groups. Larger samples reduce random error (±5% at n = 400, "
-                  "±3% at 1,000) but do not fix a bad frame or bad questions."),
-            ("p", "The instrument should use several items per construct and avoid leading, double-barreled and "
-                  "loaded questions and incomplete answer options. Order matters: easy questions first, sensitive "
-                  "ones late, demographics last. The mode (online, phone, mail, face-to-face) affects cost and "
-                  "response. Nonresponse is a problem when non-responders differ from responders; reminders, "
-                  "incentives, comparing early and late responders, and weighting reduce it. Ethics requires consent, "
-                  "privacy, no harm and honest reporting."),
+        ("A survey of 2,000 people was collected through an online panel that reached only internet users. The "
+         "researcher says the large sample makes the results representative. Do you agree?", [
+            ("p", "No. Sample size reduces <i>random</i> error, not <i>systematic</i> error. The problem here is the "
+                  "<b>sampling frame</b>: people without internet access, often older or poorer, had no chance of being "
+                  "selected. A sample can only represent its frame, so 2,000 internet users represent internet users, "
+                  "not the whole population. Adding more of the same people would make the estimate more precise but "
+                  "not less biased. Self-selection into the panel adds a second bias. Better options: draw a "
+                  "probability sample from a full frame, use mixed modes (phone or face-to-face for those offline), "
+                  "compare respondents with known population figures, and weight the results. In the report, state "
+                  "clearly to whom the results generalize."),
         ], False),
     ]),
     ("Chapter 4 · Structural equation modeling, EFA and CFA", [
         ("What are the differences between exploratory factor analysis (EFA) and confirmatory factor analysis "
          "(CFA)?", [
-            ("p", "Both methods study how observed items reflect underlying factors, but they start from different "
-                  "positions. <b>EFA</b> is exploratory. It “takes what the data give you”: the researcher does not "
-                  "fix the number of factors or which items load on which factor. Every item may load on every factor, "
-                  "and the analysis searches for a structure or reduces many items to a few components. It is used "
-                  "when theory is weak, for example when developing a new scale."),
-            ("p", "<b>CFA</b> is confirmatory. The researcher specifies the structure a priori from theory or earlier "
-                  "research: the number of factors, which items load on which factor (other loadings are fixed to "
-                  "zero), and whether the factors are correlated. CFA then tests how well the data fit this structure "
-                  "with χ² and fit indices (CFI above .90–.95, RMSEA below .08, SRMR below .05), and tests each "
-                  "loading with a critical ratio. It is part of SEM: the measurement model."),
-            ("p", "In short: EFA generates a hypothesis about structure and CFA tests one. EFA has no overall fit "
-                  "test; CFA does. EFA is data-driven; CFA is theory-driven. Example: in CFA we can state that items "
-                  "S1–S4 measure academic self-esteem and S5–S8 relationship self-esteem, with the two factors "
-                  "correlated, and test whether this model fits. A common practice is EFA in a pilot sample and CFA "
-                  "in the main sample."),
+            ("p", "<i>Think of a new country you visit.</i> EFA is walking around without a map to discover where the "
+                  "neighborhoods are; CFA is checking whether the map you brought is correct. In <b>EFA</b> the "
+                  "researcher does not fix the number of factors or which item belongs to which factor. Every item may "
+                  "load on every factor, and the data reveal a structure. It is used when theory is weak, for example "
+                  "when developing a new scale or reducing many items to a few dimensions. It gives no overall test of "
+                  "fit."),
+            ("p", "In <b>CFA</b> the structure is stated in advance from theory or earlier studies: how many factors, "
+                  "which items load on each (all other loadings are fixed to zero), and whether factors correlate. The "
+                  "model is then tested with χ² and fit indices (CFI above .90–.95, RMSEA below .08, SRMR below .05), and "
+                  "each loading is tested for significance. CFA is the measurement part of SEM. So EFA generates a "
+                  "structure and CFA tests one; EFA is data-driven and CFA theory-driven. A sound procedure uses EFA on "
+                  "one sample and confirms the structure with CFA on another, because using the same data to discover "
+                  "and to confirm proves little."),
         ], True),
-        ("Explain the four steps of SEM: specification, identification, estimation and evaluation.", [
-            ("p", "<b>Specification</b>: draw the hypothesized model and turn it into equations, one for each "
-                  "dependent variable, for example S1 = λ1 × Academic self-esteem + e1. Decide which parameters are free "
-                  "and which are fixed. <b>Identification</b>: check that the model can be solved. Degrees of freedom "
-                  "= p(p + 1)/2 unique variances and covariances minus estimated parameters. With four items, 10 − 8 = "
-                  "2 df. Over-identified models (df > 0) can be tested; just-identified models (df = 0) cannot test "
-                  "fit; under-identified models cannot be estimated. Each factor needs at least three indicators and a "
-                  "fixed scale."),
-            ("p", "<b>Estimation</b>: usually maximum likelihood, which chooses the parameters that make the "
-                  "model-implied covariance matrix Σ(θ) as close as possible to the sample matrix S. "
-                  "<b>Evaluation</b>: first overall fit (χ² should be non-significant; CFI > .90, RMSEA &lt; .08, "
-                  "SRMR &lt; .05). If the model fits, test each parameter with its critical ratio (estimate ÷ SE, read as "
-                  "z). If it does not fit, do not interpret the parameters."),
+        ("A researcher reports: χ²(48) = 135.2, p &lt; .001; CFI = .97; RMSEA = .06; SRMR = .04; N = 650. Should "
+         "the model be accepted? Explain.", [
+            ("p", "Yes, most likely. The χ² test is significant, which formally says the model-implied covariance "
+                  "matrix differs from the data. But χ² grows with sample size, and with 650 cases even tiny, "
+                  "unimportant differences become significant. This is why researchers look at fit indices together. "
+                  "CFI = .97 is above .95 (great), RMSEA = .06 is below .08 (good), and SRMR = .04 is below .05 (good). "
+                  "All three point the same way, so the model fits acceptably and its parameters can be interpreted: "
+                  "next, check that loadings are significant (critical ratio above 1.96) and reasonably large. If "
+                  "instead CFI were .82 and RMSEA .12, the model should be rejected and no path should be read, however "
+                  "many stars the paths show."),
         ], False),
-        ("How do you compare two SEM models? Explain nested models and the χ² difference test.", [
-            ("p", "Two models are <b>nested</b> when one is a restricted version of the other: it has the same "
-                  "variables but some parameters are fixed, usually to zero. In the course example, Model 1 has only "
-                  "the indirect path from illness perceptions through coping to depression, while Model 2 also has the "
-                  "direct path. Model 1 is nested in Model 2. The nested model always has a higher χ² (worse fit) and "
-                  "more degrees of freedom."),
-            ("p", "The <b>χ² difference test</b> computes Δχ² = χ²(nested) − χ²(target) and Δdf = df(nested) − "
-                  "df(target). If Δχ² is significant, the larger model fits better; with Δdf = 1 the critical value is "
-                  "3.84 at p &lt; .05. If it is not significant, the simpler model is preferred because it explains the "
-                  "data equally well with fewer parameters. Models that are not nested cannot use this test; they are "
-                  "compared with AIC, BIC or ECVI, and the model with the smaller value fits better."),
-        ], False),
-        ("What are the main limitations of SEM?", [
-            ("p", "SEM is a confirmatory approach: it needs established theory, and changing the model after looking "
-                  "at the data turns it into exploration. SEM is correlational: the arrows show hypothesized "
-                  "directions, but only the research design can show cause; SEM can, however, be used with "
-                  "experimental data to test mediation. The biggest practical limit is sample size: stable estimates "
-                  "need about 200 cases for a small to medium model, or at least 10 cases per estimated parameter. "
-                  "Finally, a sophisticated technique does not repair a weak design or poor measures."),
+        ("Why must an SEM model be identified, and how do you check it? Use a numerical example.", [
+            ("p", "A model is a set of equations, and you cannot solve for more unknowns than you have pieces of "
+                  "information. The information is the number of unique variances and covariances, p(p + 1)/2 for p "
+                  "observed variables. Take a factor measured by three items: 3 × 4 / 2 = 6 pieces. The model estimates "
+                  "three loadings and three error variances, also 6 (after fixing the factor’s scale), so df = 0. The "
+                  "model is <b>just-identified</b>: it can be estimated but its fit cannot be tested, because it "
+                  "reproduces the data perfectly by construction. With four items there are 10 pieces and 8 parameters, "
+                  "so df = 2: <b>over-identified</b>, and fit can be tested. With two items the model is "
+                  "<b>under-identified</b> and cannot be estimated. This is why a factor needs at least three indicators "
+                  "and why one loading or the factor variance is fixed to 1: a latent variable has no natural unit."),
         ], False),
     ]),
     ("Chapter 5 · Experiments and threats to validity", [
-        ("Describe the classical experimental design and the role of randomization.", [
-            ("p", "The classical experiment has three pairs of elements: an independent variable (the treatment) and "
-                  "a dependent variable; a pretest and a posttest; and an experimental group and a control group. "
-                  "The steps are: form at least two groups, assign people to them at random, measure the outcome, give "
-                  "the treatment to the experimental group only, and measure again. The effect is the difference in "
-                  "change between the two groups."),
-            ("p", "<b>Random assignment</b> is the core. It makes the groups equal on average in every characteristic, "
-                  "measured or not, so the only systematic difference is the treatment. That is why experiments give "
-                  "the strongest basis for causal claims. Matching can support randomization in small samples, and "
-                  "double-blind procedures, where neither participants nor experimenters know who is treated, guard "
-                  "against the Hawthorne effect and experimenter expectations."),
+        ("A school tests a new teaching method on its weakest class and finds that test scores rise sharply. Name "
+         "the validity threats and design a better study.", [
+            ("p", "Several threats explain the rise without the method working. <b>Regression to the mean:</b> the "
+                  "class was chosen for very low scores, and extreme scores tend to move toward the average on retest "
+                  "anyway. <b>Maturation:</b> students learn over the term regardless. <b>Testing:</b> taking the pretest "
+                  "teaches students the format. <b>Hawthorne effect:</b> students and teachers know they are part of a "
+                  "trial and try harder. <b>History:</b> something else, such as a new tutoring program, may have started "
+                  "at the same time. A better design is a true experiment: take several comparable classes, assign them "
+                  "to the new and old method at random, give both groups the same pretest and posttest, and compare the "
+                  "change. Because every threat now affects both groups, the difference in change can be attributed to "
+                  "the method."),
         ], False),
-        ("What are the threats to internal validity? Give at least five with short explanations.", [
-            ("p", "Internal validity asks whether the treatment really caused the observed change. <b>History</b>: an "
-                  "outside event during the study affects the outcome. <b>Maturation</b>: participants change over time "
-                  "by themselves (they learn, grow tired). <b>Testing</b>: the pretest changes behavior, as in the "
-                  "Hawthorne effect. <b>Instrumentation</b>: the measure or the observers change between pretest and "
-                  "posttest. <b>Regression to the mean</b>: groups chosen for extreme scores move toward the average "
-                  "anyway. <b>Selection bias</b>: groups differ from the start. <b>Attrition</b>: people drop out "
-                  "unevenly, so the remaining groups are no longer comparable."),
-            ("p", "Other threats come from contact between groups: <b>diffusion</b> (the control group learns about "
-                  "the treatment), <b>compensation</b> (the control group receives something extra), <b>compensatory "
-                  "rivalry</b> (the control group works harder) and <b>demoralization</b> (it gives up). Placebo and "
-                  "expectancy effects (Pygmalion) also matter. A control group with random assignment removes most of "
-                  "these threats, because they affect both groups equally."),
+        ("Explain the difference between natural and naturalistic experiments, and between a true experiment and a "
+         "quasi-experiment.", [
+            ("p", "A <b>natural experiment</b> happens by itself: a new law, a factory closure or an earthquake changes "
+                  "conditions for some people and not others, and the researcher only studies the consequences. A "
+                  "<b>naturalistic experiment</b> is set up by the researcher in a real setting, for example sending two "
+                  "identical CVs with different names to employers to measure discrimination. One is found; the other "
+                  "is made."),
+            ("p", "A <b>true experiment</b> assigns units to treatment and control by chance; a "
+                  "<b>quasi-experiment</b> compares groups that were not randomly formed, such as two branches where "
+                  "management chose which one adopts a new system. Quasi-experiments are common in management because "
+                  "random assignment is often impossible, but the researcher must then argue why the groups are "
+                  "comparable. DiD and RDD (Chapters 8 and 9) are tools that make such comparisons more convincing."),
         ], False),
-        ("Compare true experiments, quasi-experiments, natural experiments and naturalistic experiments. What is "
-         "external validity?", [
-            ("p", "A <b>true experiment</b> has random assignment and a control group, in the lab or in the field. A "
-                  "<b>quasi-experiment</b> lacks full random assignment; for example, one branch adopts TQM and another "
-                  "does not, so other differences between branches may explain the result. A <b>natural "
-                  "experiment</b> is caused by events outside the researcher’s control, such as a new law or a "
-                  "disaster, and the researcher evaluates it afterwards. A <b>naturalistic experiment</b> is arranged by "
-                  "the researcher in a real setting, such as sending matched job applicants to test discrimination."),
-            ("p", "<b>External validity</b> is whether the result generalizes to other people, settings, times and "
-                  "measures. Lab experiments with students, sensitization by the pretest and narrow measures limit it. "
-                  "Experiments are strong on internal validity and easy to replicate, but they can feel artificial; "
-                  "field experiments improve realism at the cost of some control."),
+        ("Why is internal validity often traded against external validity?", [
+            ("p", "Internal validity is about getting the cause right in <i>this</i> study; external validity is about "
+                  "whether the result travels to other people and settings. The things that raise internal validity "
+                  "often lower external validity. A laboratory gives full control: random assignment, identical "
+                  "conditions, no outside events. But participants are often students, tasks are artificial, and people "
+                  "know they are observed, so the result may not hold in a real firm. A field experiment in a real "
+                  "company is more realistic but harder to control: employees talk to each other, managers interfere, "
+                  "people quit. Researchers balance the two by combining a lab study (to establish the cause) with a "
+                  "field study or survey (to show it matters in practice), which many top papers do."),
         ], False),
     ]),
     ("Chapter 6 · Longitudinal research and panel data", [
-        ("What are panel data, and why do researchers use them? Compare them with time series and pooled cross "
-         "sections.", [
-            ("p", "<b>Panel data</b> follow the same units (people, firms, countries) over several periods, giving "
-                  "observations X<sub>it</sub> and Y<sub>it</sub> for unit i at time t. <b>Time series</b> have many "
-                  "periods for one or a few units, such as a stock price. <b>Pooled cross sections</b> draw a new "
-                  "independent sample in each period, such as repeated social surveys, so the same units are not "
-                  "followed."),
-            ("p", "Researchers use panels to describe change within units (careers, firm growth), to get better "
-                  "estimates of trends, and to move closer to causal analysis. Their main advantage is control for "
-                  "<b>unobserved heterogeneity</b>: stable hidden traits such as culture or management practices can "
-                  "be removed with fixed effects, and common shocks can be removed with time effects. Drawbacks "
-                  "include data collection costs, attrition in individual panels and correlation between units in "
-                  "macro panels."),
+        ("Explain with an example why a cross-sectional regression can give a misleading answer that a fixed-effects "
+         "panel model avoids.", [
+            ("p", "Suppose we ask whether employee training raises firm profits, using data on 500 firms. In one year, "
+                  "firms that train more are more profitable. But well-managed firms may both train more <i>and</i> earn "
+                  "more; management quality is hard to measure and is left out, so the training coefficient is too large. "
+                  "With panel data we follow each firm over ten years and use <b>firm fixed effects</b>. The question "
+                  "becomes: when <i>the same firm</i> increases its training, do <i>its</i> profits rise? Management "
+                  "quality, culture or location, as long as they stay stable, are now held constant automatically, even "
+                  "without measuring them. Adding <b>year fixed effects</b> also removes shocks that hit all firms, such "
+                  "as a recession. The remaining risk is a hidden factor that changes within a firm over time, such as a "
+                  "new CEO who raises both training and profits."),
         ], False),
-        ("Explain the fixed-effects and random-effects models and how to choose between them.", [
-            ("p", "The <b>fixed-effects</b> model gives each unit its own intercept: Y<sub>it</sub> = α<sub>i</sub> + "
-                  "βX<sub>it</sub> + u<sub>it</sub>. It uses only variation within units over time, so all stable "
-                  "unit characteristics are controlled, even unmeasured ones. β means: for a given unit, when X "
-                  "increases by one over time, Y changes by β. FE allows the unit effects to be correlated with X. "
-                  "The cost is that time-invariant variables, such as gender or country of origin, cannot be "
-                  "estimated."),
-            ("p", "The <b>random-effects</b> model assumes the unit effects are random and uncorrelated with X. "
-                  "If true, RE is more efficient, can include time-invariant variables and generalizes beyond the "
-                  "sample. If false, its estimates are biased. The <b>Hausman test</b> compares the two: the null "
-                  "hypothesis is that the difference in coefficients is not systematic (RE is consistent). If "
-                  "p &lt; .05, use fixed effects. In the course example χ² = 484, p &lt; .001, so FE was chosen. "
-                  "The Breusch–Pagan LM test then decides between RE and pooled OLS, and <i>testparm i.year</i> "
-                  "tests whether time fixed effects are needed."),
+        ("When should you use random effects instead of fixed effects, and how do you decide?", [
+            ("p", "The core question is whether the hidden unit traits are related to the predictors. If you study "
+                  "countries and believe their culture or institutions affect both trade and GDP, the traits are related "
+                  "to X, and only fixed effects give unbiased estimates. Random effects assume no such relation. When "
+                  "that is true, RE is more efficient and has a practical advantage: it can estimate the effect of "
+                  "time-invariant variables like gender or region, which fixed effects absorb. To decide, run both and "
+                  "use the <b>Hausman test</b>. Its null hypothesis is that the two give similar coefficients (RE is "
+                  "consistent); p &lt; .05 means they differ systematically, so use FE. Two more checks complete the "
+                  "picture: the Breusch–Pagan LM test (is there a panel effect at all, or is pooled OLS fine?) and a "
+                  "joint test of year dummies (are time effects needed?)."),
         ], False),
-        ("You run <i>xtreg ln_gdppc ln_trade ln_labor, fe robust</i>. Explain how to read the output.", [
-            ("p", "The header gives the number of observations (2,772) and groups (126 countries). Prob > F below .05 "
-                  "means the predictors are jointly significant. Of the three R² values, the <b>within R²</b> (0.63) "
-                  "is the relevant one for fixed effects: it shows how much of the change inside countries is "
-                  "explained. corr(u_i, Xb) shows the correlation between country effects and predictors, which FE "
-                  "allows."),
-            ("p", "The coefficient of ln_trade is 0.36 with p &lt; .001. Because both variables are logged, it is an "
-                  "elasticity: when a country’s trade rises by 1% over time, its GDP per capita rises by about 0.36%. "
-                  "ln_labor (0.05, p = .74) is not significant. <i>Robust</i> gives standard errors adjusted for 126 "
-                  "clusters. <b>rho</b> = 0.99 means that 99% of the variance in the outcome comes from differences "
-                  "between countries. After adding year fixed effects, the trade coefficient falls to 0.24, showing "
-                  "that common shocks were part of the first estimate."),
+        ("In a fixed-effects regression of log GDP per capita on log trade, the trade coefficient is 0.36, the "
+         "within R² is 0.63 and rho is 0.99. Interpret these three numbers.", [
+            ("p", "<b>0.36:</b> because both variables are logged, the coefficient is an elasticity. Within a given "
+                  "country, a 1% increase in trade over time is associated with about a 0.36% increase in GDP per "
+                  "capita. It is a within-country statement, not a comparison between rich and poor countries. "
+                  "<b>Within R² = 0.63:</b> the model explains 63% of the year-to-year variation inside countries, which "
+                  "is the relevant R² for fixed effects. <b>rho = 0.99:</b> 99% of the unexplained variance comes from "
+                  "permanent differences between countries rather than from year-to-year noise. This is why the country "
+                  "fixed effects matter so much here: countries differ hugely in their levels of GDP, and ignoring that "
+                  "would mix those level differences into the trade coefficient."),
         ], False),
     ]),
     ("Chapter 7 · Endogeneity and instrumental variables", [
-        ("What is endogeneity? Explain its three main sources with examples.", [
-            ("p", "<b>Endogeneity</b> means that an explanatory variable is correlated with the error term. OLS "
-                  "estimates then become biased and inconsistent, and a larger sample does not help. The three main "
-                  "sources are:"),
-            ("p", "<b>Omitted variables</b>: a variable that affects Y and is correlated with X is left out, often "
-                  "because it cannot be measured. Example: managerial ability raises both firm size and CEO pay, so "
-                  "the effect of size on pay is overstated. The bias equals the omitted variable’s effect on Y times "
-                  "its relation with X. <b>Simultaneity</b> (reverse causality): X and Y affect each other. Example: "
-                  "antitakeover provisions may lower firm value, or low-value firms may adopt them. <b>Measurement "
-                  "error</b>: proxies such as book debt for market debt measure X with error; error in X biases the "
-                  "coefficient toward zero, while error in Y mainly reduces precision."),
-            ("p", "Remedies either use exogenous variation (instrumental variables, DiD, RDD) or rely on modeling "
-                  "assumptions (fixed effects, matching, measurement-error models)."),
+        ("Firms with female CEOs show higher sustainability scores. Give one example of each source of endogeneity "
+         "that could explain this result.", [
+            ("p", "<b>Omitted variable:</b> progressive boards may both appoint female CEOs and invest in "
+                  "sustainability; board values are unmeasured, so the CEO coefficient absorbs their effect. "
+                  "<b>Simultaneity (reverse causality):</b> firms that already have strong sustainability records may "
+                  "attract or choose female candidates, so the outcome influences the predictor. <b>Measurement "
+                  "error:</b> sustainability scores from rating agencies are noisy proxies, and if a predictor such as "
+                  "“female leadership” is measured roughly (only the CEO, not the top team), its coefficient is biased "
+                  "toward zero. Each story needs its own remedy: fixed effects for stable board traits, lagged or "
+                  "timed designs for reverse causality, better measures for error, or an instrument or a quasi-"
+                  "experiment if one is available."),
         ], False),
-        ("What is an instrumental variable? Explain the two conditions and how two-stage least squares works.", [
-            ("p", "An <b>instrument</b> z is a variable that moves the endogenous X but has no other path to Y. It must "
-                  "satisfy two conditions. <b>Relevance</b>: z is correlated with X after the controls; this is "
-                  "tested in the first stage, usually with the F-statistic (weak instruments give biased results). "
-                  "<b>Exclusion</b>: z affects Y only through X and is uncorrelated with the error; this cannot be "
-                  "tested statistically and must be argued from theory and institutional knowledge."),
-            ("p", "<b>Two-stage least squares</b>: in stage one, regress X on z and the controls and save the predicted "
-                  "values X̂, which contain only the variation caused by z. In stage two, regress Y on X̂ and the "
-                  "controls; the coefficient of X̂ is the IV estimate. Use the built-in command, because running the "
-                  "stages by hand gives wrong standard errors. More instruments are not always better, and lagged "
-                  "variables are weak instruments when the hidden problem persists over time."),
+        ("What makes a good instrument? Evaluate two candidate instruments for the effect of a CEO’s MBA degree on "
+         "firm innovation: (a) the firm’s past innovation; (b) whether a top business school opened near the CEO’s "
+         "hometown when the CEO was young.", [
+            ("p", "A valid instrument must be <b>relevant</b> (it moves X; check with a first-stage F-statistic) and "
+                  "satisfy the <b>exclusion restriction</b> (it affects Y only through X; this cannot be tested and must "
+                  "be argued). (a) <b>Past innovation fails.</b> It is related to current innovation directly, through "
+                  "firm capabilities, so it violates exclusion. Lagged variables are tempting but usually weak "
+                  "instruments when the hidden problem persists. (b) <b>Nearby business school is more promising.</b> "
+                  "It plausibly raises the chance of getting an MBA (relevance), and a school opening decades ago near "
+                  "someone’s hometown should not affect today’s firm innovation except through education (exclusion). "
+                  "Doubts remain, for example if such regions also produce more innovative people in general, so the "
+                  "argument must be defended. This is the same logic as Bennedsen et al. using the gender of the "
+                  "first-born child."),
         ], False),
-        ("Explain the instrument used by Bennedsen et al. (2007) and why it is convincing.", [
-            ("p", "The question is whether appointing a family member as CEO hurts firm performance. OLS is biased "
-                  "because families that choose a family heir may differ in hidden ways, for example in the firm’s "
-                  "prospects. The instrument is the <b>gender of the departing CEO’s first-born child</b>."),
-            ("p", "Relevance: families whose first child is a son are more likely to pass the CEO position to a "
-                  "family member, which can be shown in the first stage. Exclusion: the gender of a first-born child "
-                  "is essentially random and should not affect firm performance except through the succession "
-                  "decision. The IV estimate shows that family succession reduces performance, and the effect is "
-                  "larger than the OLS estimate, suggesting that OLS hid part of the negative effect."),
-        ], False),
-        ("How do fixed effects help with endogeneity, and what can they not solve?", [
-            ("p", "Fixed effects remove every characteristic of a unit that does not change over time. Firm fixed "
-                  "effects control for stable culture, founding conditions or management style; industry fixed effects "
-                  "for stable industry traits; year fixed effects for shocks common to all firms, such as a crisis. If "
-                  "the omitted variable behind the endogeneity is one of these stable factors, fixed effects remove the "
-                  "bias without needing to measure it."),
-            ("p", "They cannot solve three problems. First, omitted variables that <i>change over time</i> within a "
-                  "unit, such as a new CEO’s ability, remain in the error term. Second, they do not fix simultaneity: "
-                  "if Y affects X in the same year, the within-unit relation is still biased. Third, measurement error "
-                  "can become worse, because removing the stable part of X leaves a larger share of noise. That is why "
-                  "the course lists fixed effects among methods that rely on modeling assumptions, while IV, DiD and RDD "
-                  "rely on a clear source of exogenous variation."),
+        ("Explain two-stage least squares in plain words, and say why IV estimates are often less precise than "
+         "OLS.", [
+            ("p", "Think of X as having a “clean” part and a “dirty” part. The dirty part is correlated with the error "
+                  "(for example, ability hidden in CEO pay). In the <b>first stage</b>, we regress X on the instrument "
+                  "and controls and keep only the predicted X̂, the part of X explained by the instrument, which is "
+                  "clean by assumption. In the <b>second stage</b>, we regress Y on X̂ and the controls; the coefficient "
+                  "is the IV estimate. Statistical software does both stages together because doing them by hand gives "
+                  "wrong standard errors. IV uses only the slice of variation in X that the instrument creates, which is "
+                  "usually much smaller than all the variation OLS uses. Less information means larger standard "
+                  "errors. A weak instrument makes this much worse and can also bias the estimate, so the first-stage "
+                  "strength always has to be reported."),
         ], False),
     ]),
     ("Chapter 8 · Difference-in-differences", [
-        ("Explain the logic of the difference-in-differences method and its key assumption.", [
-            ("p", "DiD estimates the effect of a policy or event by comparing the change in a treated group with the "
-                  "change in a control group over the same period. A simple before–after comparison mixes the effect "
-                  "with general time trends; a simple treated–untreated comparison mixes it with permanent group "
-                  "differences. DiD removes both: Effect = (Y<sub>T,after</sub> − Y<sub>T,before</sub>) − "
-                  "(Y<sub>C,after</sub> − Y<sub>C,before</sub>)."),
-            ("p", "The key assumption is <b>parallel trends</b>: without treatment, both groups would have changed in "
-                  "the same way. The levels may differ; the trends may not. If the policy is adopted where Y is "
-                  "already falling faster, DiD will over- or understate the effect. The assumption cannot be proven "
-                  "for the post-period, but it can be checked before treatment by plotting group means over time, "
-                  "testing treated-by-year interactions in the pre-period, or using <i>estat ptrends</i>. The "
-                  "method imitates random assignment and is an application of the two-way fixed effects model."),
+        ("In 2018 some cities banned plastic bags and others did not. Plastic waste fell by 30 tons in banned cities "
+         "and by 10 tons in other cities. Estimate the effect and explain each step.", [
+            ("p", "The DiD estimate is (change in treated) − (change in control) = (−30) − (−10) = <b>−20 tons</b>. "
+                  "The first difference, −30, mixes the ban with everything else that happened after 2018, such as "
+                  "national campaigns. The control cities show that waste would have fallen by about 10 tons anyway. "
+                  "Subtracting it isolates the 20 tons that fell only in banned cities after the ban. The level of waste "
+                  "does not need to be equal in the two groups; big cities can produce more waste. What is needed is "
+                  "<b>parallel trends</b>: without the ban, both groups would have changed by the same amount. To support "
+                  "this, plot waste for both groups for several years before 2018 and check that the lines move "
+                  "together. In a regression, the −20 is the coefficient of Treated × After."),
         ], False),
-        ("Write the DiD regression equation and explain the meaning of each coefficient.", [
-            ("p", "Y = β0 + β1·Treat + β2·After + β3·(Treat × After) + ε, where Treat = 1 for the treated group and "
-                  "After = 1 for periods after the intervention. <b>β0</b> is the control group’s mean before "
-                  "treatment. <b>β1</b> is the permanent difference in level between treated and control groups. "
-                  "<b>β2</b> is the change over time common to both groups. <b>β3</b> is the DiD estimate: the extra "
-                  "change in the treated group after treatment. The control group goes from β0 to β0 + β2, and the "
-                  "treated group from β0 + β1 to β0 + β1 + β2 + β3, so the difference in changes is β3."),
-            ("p", "With many units and periods, the model becomes Y<sub>it</sub> = β3·D<sub>it</sub> + u<sub>i</sub> + "
-                  "λ<sub>t</sub> + ε<sub>it</sub>, with unit fixed effects u<sub>i</sub> and time fixed effects "
-                  "λ<sub>t</sub>; standard errors are clustered by unit. In the course example, β3 = 1,164 with "
-                  "p = .059, so the event had no significant effect at the 5% level."),
+        ("How do you check the parallel-trends assumption, and what do you conclude if the leads in an event-study "
+         "plot are significant?", [
+            ("p", "Parallel trends concern what would have happened after treatment without it, which we never "
+                  "observe, so the assumption cannot be proven. We can only check its plausibility before treatment. "
+                  "Three common checks: plot the average outcome of both groups by year and see whether the lines move "
+                  "together before the event; regress the outcome on group-by-year interactions in the pre-period and "
+                  "test whether they are zero; and estimate an event-study model with leads (years before treatment) "
+                  "and lags (years after)."),
+            ("p", "If the leads are significant, the treated group was already moving differently before treatment. "
+                  "Then the post-treatment difference may simply continue an existing trend, and the DiD estimate is not "
+                  "credible as a causal effect. Honest options are to report the problem, look for a better control "
+                  "group, add group-specific trends with care, or choose another design."),
         ], False),
-        ("What is a staggered DiD (event-study) design, and how do you read an event-study plot?", [
-            ("p", "When units are treated in different years, we build a time-to-event variable (year minus event "
-                  "year) and estimate a coefficient for each period before the event (<b>leads</b>) and after it "
-                  "(<b>lags</b>), with the year just before the event as the reference. Distant periods are grouped "
-                  "into end bins. Units never treated serve as controls, and unit fixed effects remove stable "
-                  "differences."),
-            ("p", "In the plot each dot is a coefficient and the shaded band is its 95% confidence interval; a "
-                  "coefficient is significant when the band does not cross zero. The leads test the parallel-trends "
-                  "assumption: they should be close to zero. The lags show when the effect appears and how it "
-                  "develops. In the course example the lags rise from about 400 to about 2,460, but several leads are "
-                  "negative and significant, a warning that treated countries were already on a different path."),
+        ("Stata reports a DiD coefficient of 1,164 with p = .059 and a 95% CI from −43 to 2,372. Write two "
+         "sentences for a Results section and explain why “marginally significant” is a risky phrase.", [
+            ("p", "“The difference-in-differences estimate of the policy’s effect on GDP per capita is positive "
+                  "(b = 1,164, SE = 610) but not statistically significant at the 5% level (p = .059; 95% CI [−43, "
+                  "2,372]). We therefore cannot conclude that the policy increased GDP per capita.”"),
+            ("p", "Calling p = .059 “marginally significant” invites the reader to treat it as an effect. The interval "
+                  "includes zero, so the data are consistent with no effect, as well as with a large one. The honest "
+                  "message is uncertainty. You may mention the direction and that more data might clarify it, but the "
+                  "hypothesis is not supported."),
         ], False),
     ]),
     ("Chapter 9 · Regression discontinuity design", [
-        ("Explain the idea of regression discontinuity design. What is the difference between sharp and fuzzy "
-         "RDD?", [
-            ("p", "RDD uses a rule that assigns treatment when a <b>running variable</b> crosses a known "
-                  "<b>cutoff</b>. Units just above and just below the cutoff are very similar, so comparing them is "
-                  "close to a randomized experiment. Example: shareholder proposals on long-term executive pay that "
-                  "pass with 50.1% of votes versus fail with 49.9%; only the passing firms adopt the policy. The key "
-                  "assumption is that all other factors change smoothly at the cutoff and only treatment jumps."),
-            ("p", "In a <b>sharp RDD</b>, crossing the cutoff always gives treatment, so the jump in the outcome is the "
-                  "effect. In a <b>fuzzy RDD</b>, crossing the cutoff only increases the probability of treatment "
-                  "(not every eligible student takes the scholarship). The cutoff is then used as an instrument, and "
-                  "the estimate is a local average treatment effect for compliers near the cutoff."),
+        ("Students with an entrance score of 80 or more receive a scholarship. Explain how RDD would estimate the "
+         "scholarship’s effect on graduation, and what could go wrong.", [
+            ("p", "The <b>running variable</b> is the entrance score and the <b>cutoff</b> is 80. A student with 80.5 "
+                  "and one with 79.5 are almost identical in ability and motivation; only one gets the scholarship. "
+                  "Comparing graduation rates just above and just below 80 therefore estimates the effect of the "
+                  "scholarship, almost as if it had been assigned by lottery. If some eligible students refuse the "
+                  "scholarship, the design is <b>fuzzy</b>, and the estimate applies to students who take it because "
+                  "they crossed 80."),
+            ("p", "Things that can go wrong: <b>manipulation</b>, if teachers round scores of 79 up to 80 (a density "
+                  "test would show too many students just above 80); <b>other rules at the same cutoff</b>, such as "
+                  "admission to an honors program, which would mix two treatments; and <b>external validity</b>, since "
+                  "the effect is for students near 80 and may differ for a student with a score of 60 or 95."),
         ], False),
-        ("How do you test the validity of an RDD?", [
-            ("p", "Two tests check that the cutoff works “as good as random.” The <b>density test</b> (McCrary or "
-                  "rddensity) checks that the number of observations does not jump at the cutoff; a jump would "
-                  "suggest manipulation of the running variable. In Flammer’s data p = 0.997, so there is no sign of "
-                  "manipulation. The <b>covariate balance</b> test checks that units just above and below are similar "
-                  "on variables measured before treatment."),
-            ("p", "Robustness checks follow: the result should hold with half and double the bandwidth, there should "
-                  "be no jump at placebo (fake) cutoffs, and different functional forms (local linear and local "
-                  "quadratic) should give similar answers. An RD plot with binned averages and fitted lines on each "
-                  "side should show the jump visually."),
+        ("Why is RDD often considered closer to a randomized experiment than IV or DiD?", [
+            ("p", "Near the cutoff, treatment is decided by a tiny difference in the running variable that units cannot "
+                  "precisely control, so treated and untreated units are similar in everything else, like a local "
+                  "lottery. The key assumption can also be checked with data: a density test shows whether units bunch "
+                  "just above the cutoff, and covariate balance tests show whether units on both sides look alike "
+                  "before treatment. IV relies on an exclusion restriction that cannot be tested at all, and DiD relies "
+                  "on parallel trends that can only be checked indirectly. The price of RDD is that its answer is local, "
+                  "and it needs many observations close to the cutoff. Flammer’s close shareholder votes are a good "
+                  "example: a proposal that passes with 50.1% versus fails with 49.9% is nearly a coin flip."),
         ], False),
-        ("How are RDD results estimated and reported, and what is the main limitation of RDD?", [
-            ("p", "Estimation is usually non-parametric: a local linear regression on each side of the cutoff within "
-                  "an optimal bandwidth. In Stata, <i>rdrobust y x, c(0)</i> reports conventional, bias-corrected and "
-                  "robust results. Report the bias-corrected estimate with the robust p-value and confidence interval. "
-                  "In the course example the estimate is 0.119, robust p = .009, 95% CI [0.029, 0.209]: passing a "
-                  "long-term pay proposal increases the abnormal stock return."),
-            ("p", "The main limitation is <b>external validity</b>. The estimate is local: it applies to units near "
-                  "the cutoff, such as firms with close votes, and may not hold for firms far from it. Researchers "
-                  "address this by comparing firms near the threshold with the full sample. RDD also needs enough "
-                  "observations close to the cutoff."),
+        ("You run <i>rdrobust</i> and get an estimate of 0.119, robust p = .009, 95% CI [0.029, 0.209]. How do you "
+         "report it, and which robustness checks should follow?", [
+            ("p", "Report the bias-corrected estimate with the robust inference: “Passing a long-term compensation "
+                  "proposal leads to a 0.119 increase in abnormal returns on the vote day (robust p = .009, 95% CI "
+                  "[0.029, 0.209]).” The interval excludes zero, so the jump at the cutoff is significant. Add an RD "
+                  "plot that shows binned averages on both sides with a visible jump."),
+            ("p", "Robustness checks: repeat the estimate with half and double the bandwidth, use a local quadratic "
+                  "instead of a linear fit, run placebo tests at fake cutoffs (such as 40% or 60%, where nothing should "
+                  "happen), report the density test and covariate balance, and discuss how firms near the cutoff "
+                  "compare with the rest of the sample."),
         ], False),
     ]),
     ("Chapter 10 · Event studies", [
-        ("What is an event study, and what are its main steps?", [
-            ("p", "An event study measures how a specific piece of news, such as a merger, data breach, earnings "
-                  "announcement or new product, affects a firm’s stock price and therefore its value. It rests on the "
-                  "<b>efficient market hypothesis</b> (semi-strong form): prices quickly reflect all public "
-                  "information, so the price reaction around the announcement measures the value of the news."),
-            ("p", "The steps are: (1) define the event and the event window; (2) select the sample of firms; "
-                  "(3) choose how to measure normal and abnormal returns; (4) estimate the normal-return model in an "
-                  "estimation window before the event; (5) compute abnormal returns and test whether they differ from "
-                  "zero; (6) run diagnostics and robustness checks; (7) interpret the results."),
+        ("On the day a firm announces a data breach its stock falls 4%, while the market falls 1%. The firm’s "
+         "estimated market model is R = 0.0002 + 1.5 × R<sub>m</sub>. Compute the abnormal return and explain the "
+         "logic.", [
+            ("p", "The <b>expected (normal) return</b> on that day is 0.0002 + 1.5 × (−0.01) ≈ −1.48%. The stock "
+                  "normally moves 1.5 times as much as the market, so a 1% market fall predicts about a 1.5% fall for "
+                  "this firm. The <b>abnormal return</b> is actual minus expected: −4% − (−1.48%) ≈ <b>−2.5%</b>. This "
+                  "is the part of the drop that the market did not cause and that we attribute to the breach news. "
+                  "The market model was estimated in an earlier estimation window, before any news, so the news does "
+                  "not contaminate the estimate of normal behavior. For a whole sample of breach announcements, we "
+                  "average the abnormal returns across firms, add them up over the event window (for example days "
+                  "−1 to +1) to get the CAR, and test whether the average CAR differs from zero."),
         ], False),
-        ("Explain normal returns, abnormal returns and cumulative abnormal returns. How is the market model used?", [
-            ("p", "The <b>normal return</b> is what the stock would have earned without the event. The <b>abnormal "
-                  "return</b> is the actual return minus the normal return: AR<sub>it</sub> = R<sub>it</sub> − "
-                  "E(R<sub>it</sub>). The <b>cumulative abnormal return</b> (CAR) sums abnormal returns over the event "
-                  "window, for example days −1 to +1. Abnormal returns are averaged across firms, and the null "
-                  "hypothesis that the mean AR or CAR is zero is tested with a t-test."),
-            ("p", "The <b>market model</b> is the most common way to estimate normal returns: R<sub>it</sub> = "
-                  "α<sub>i</sub> + β<sub>i</sub>R<sub>mt</sub> + ε<sub>it</sub>, estimated in the estimation window "
-                  "with a market index such as the S&amp;P 500. In the event window, AR = R − (α̂ + β̂R<sub>m</sub>). "
-                  "Alternatives are the constant-mean model, the market-adjusted model and matched control "
-                  "portfolios. Example: if a stock falls 3% on the day of a data breach and the market model predicts "
-                  "−2%, the abnormal return is −1%."),
+        ("Why does the event study depend on the efficient market hypothesis, and what happens to the study if the "
+         "news leaked a week before the announcement?", [
+            ("p", "The method assumes the <b>semi-strong form</b> of market efficiency: prices quickly reflect all "
+                  "public information. Only then does the price change in a short window around the announcement "
+                  "measure the value investors place on the news. If markets reacted slowly, the effect would spread "
+                  "over weeks and be mixed with other news."),
+            ("p", "A <b>leak</b> breaks the timing. Investors trade on the information before the official date, so "
+                  "part or all of the reaction happens before the event window. The measured abnormal return on day 0 "
+                  "is then too small, and the study underestimates the effect. Remedies: search news archives for the "
+                  "first public mention, widen the window to include earlier days, or drop events with known rumors."),
         ], False),
-        ("What design problems threaten an event study, and how can researchers avoid them?", [
-            ("p", "McWilliams and Siegel (1997) list the main problems: <b>confounding events</b> in the window (other "
-                  "news on the same days), long or unjustified event windows, outliers, small samples, and weak "
-                  "explanations of why returns are abnormal. Leaks and rumors also make the event date uncertain, and "
-                  "some events trigger further events, such as a merger followed by an antitrust case."),
-            ("p", "Solutions: use a short window (such as −1 to +1) with daily data; keep the estimation window "
-                  "separate from the event; remove firms with other major news in the window; test several window "
-                  "lengths; check for outliers; and explain theoretically why the market should react. Events that "
-                  "are unexpected and precisely dated give the most powerful tests."),
-        ], False),
-        ("Explain the efficient market hypothesis and its three forms. Why does it matter for event studies?", [
-            ("p", "The <b>efficient market hypothesis</b> says that stock prices quickly reflect available "
-                  "information, because many investors compete to use it. Since new information arrives at random, "
-                  "price changes are also random (a random walk with a small upward trend). The <b>weak form</b> says "
-                  "prices reflect all past prices, so past trends cannot predict future returns. The <b>semi-strong "
-                  "form</b> says prices reflect all public information. The <b>strong form</b> says they reflect even "
-                  "private information. The Grossman–Stiglitz paradox notes a limit: if prices reflected everything, "
-                  "no one would pay to collect information, and then prices could not stay efficient."),
-            ("p", "Event studies rely on the semi-strong form. If prices adjust quickly to public news, the abnormal "
-                  "return in a short window around the announcement measures how investors value the event. If markets "
-                  "reacted slowly, a short window would miss part of the effect, and a long window would mix the event "
-                  "with other news."),
+        ("A researcher uses a 60-day event window to study the effect of CSR awards on stock prices. What are the "
+         "risks, and what would you recommend?", [
+            ("p", "A long window invites <b>confounding events</b>: within 60 days most firms release earnings, "
+                  "announce deals or face other news, and all of it ends up in the CAR. The longer the window, the "
+                  "noisier the abnormal returns and the weaker the test. It is also hard to justify why investors "
+                  "would need 60 days to react to an award if markets are efficient. McWilliams and Siegel (1997) list "
+                  "long and unjustified windows among the most common problems in management event studies."),
+            ("p", "Recommendations: use a short window such as (−1, +1) with daily data; justify it; screen out firms "
+                  "with other major news in the window; check robustness with a few alternative windows; watch for "
+                  "outliers; and explain theoretically why a CSR award should change expected future cash flows."),
         ], False),
     ]),
     ("Chapter 11 · Qualitative research and grounded theory", [
-        ("Compare qualitative and quantitative research.", [
-            ("p", "Qualitative research asks <i>how</i> and <i>why</i>; it relies on rich verbal descriptions of "
-                  "people in their own setting and language. Quantitative research asks <i>how many</i> and <i>how "
-                  "much</i>; it measures variables and tests hypotheses statistically. Qualitative designs are "
-                  "flexible and can change during the study, use inductive reasoning and theoretical sampling, and "
-                  "are strong on validity (closeness to meaning). Quantitative designs are fixed in advance, deductive, "
-                  "use statistical sampling, and are strong on reliability."),
-            ("p", "Qualitative work is slower to analyze but captures context and process; quantitative work is "
-                  "efficient and generalizable but may miss meaning. They complement each other: qualitative studies "
-                  "often come first, generate concepts and questions, and quantitative studies then test them. "
-                  "Because qualitative work has been criticized as less rigorous, its analysis must be explicit, "
-                  "systematic and traceable."),
+        ("A researcher plans to interview exactly 30 managers, code the interviews with a framework from the "
+         "literature, and call the result grounded theory. What is wrong with this plan?", [
+            ("p", "Almost everything that makes grounded theory distinctive is missing. First, the sample size should "
+                  "not be fixed in advance: interviewing continues until <b>theoretical saturation</b>, when new "
+                  "interviews stop adding new insights. Second, cases should be chosen by <b>theoretical sampling</b>, "
+                  "each new interview selected to develop the categories that are emerging, which means data collection "
+                  "and analysis must alternate rather than happen one after the other. Third, coding with a preset "
+                  "framework forces the data into existing categories; grounded theory builds categories from the data "
+                  "through open, axial and selective coding with <b>constant comparison</b>. A better label for the plan "
+                  "would be “qualitative content analysis.” To make it grounded theory, start coding after the first "
+                  "interviews, write memos, and let the emerging ideas decide whom to talk to next."),
         ], False),
-        ("Describe the grounded theory method, including theoretical sampling, constant comparison and saturation.", [
-            ("p", "Grounded theory (Glaser and Strauss, 1967) builds a middle-range theory from data rather than "
-                  "testing a theory chosen in advance. Data collection and analysis alternate. <b>Theoretical "
-                  "sampling</b> means choosing the next cases or interviews to develop the emerging categories, not to "
-                  "represent a population. <b>Constant comparison</b> means comparing each new piece of data with "
-                  "earlier data and categories, to refine their properties. <b>Memo writing</b> records ideas about "
-                  "codes and their relations and forms the bridge from codes to theory. Data collection stops at "
-                  "<b>theoretical saturation</b>, when new data no longer add new insights, not at a fixed number."),
-            ("p", "Grounded theory fits “how” and process questions where existing theory is weak. It is not suitable "
-                  "for testing hypotheses or estimating population values. Common misuses are a list of codes with no "
-                  "relations, forcing data into a preset framework, and stopping at an interview quota."),
+        ("Walk through open, axial and selective coding using an example of employees who stay in a job they "
+         "dislike.", [
+            ("p", "<b>Open coding</b> breaks the interviews into small labeled pieces: “afraid to lose pension,” “my "
+                  "friends are here,” “no jobs in my city,” “boss promised promotion.” Similar codes are grouped into "
+                  "categories, such as <i>financial ties</i>, <i>social ties</i> and <i>lack of options</i>. "
+                  "<b>Axial coding</b> links the categories around a central one: for example, staying is caused by lack "
+                  "of options, happens in a context of family duties, and has consequences like low engagement. "
+                  "<b>Selective coding</b> picks the core category, say “feeling trapped,” and writes the storyline that "
+                  "integrates all others: how employees become trapped, how they cope and what it costs. Memos written "
+                  "along the way record why codes were merged or linked, which makes the path from quotes to theory "
+                  "traceable."),
         ], False),
-        ("Explain open, axial and selective coding.", [
-            ("p", "<b>Open coding</b> breaks the data, often line by line, into initial concepts, and groups similar "
-                  "concepts into categories. <b>Axial coding</b> links categories around a central one, asking about "
-                  "causes, context, conditions, actions and consequences. <b>Selective coding</b> chooses the core "
-                  "category and integrates all other categories around it into a coherent storyline, which becomes "
-                  "the theory."),
-            ("p", "These steps come from Strauss and Corbin; Glaser preferred to let the theory emerge with less "
-                  "structure, and Charmaz sees theory as co-constructed with participants. A strong study shows how "
-                  "every concept is grounded in quotes, explains the relations between categories, and documents the "
-                  "path from raw data to theory. Bednar and Brown (2024), the assigned paper on organizational ghosts, "
-                  "is an example."),
+        ("When should a researcher choose qualitative rather than quantitative methods? Give two examples.", [
+            ("p", "Choose qualitative methods when the question is <i>how</i> or <i>why</i>, the phenomenon is new or "
+                  "poorly understood, and you do not yet know which variables matter, so you cannot write a good "
+                  "questionnaire. Choose quantitative methods when the concepts are clear and the question is how much, "
+                  "how often, or whether X is related to Y in a population."),
+            ("p", "Example 1: how remote workers build trust with colleagues they have never met. This is a process "
+                  "question in a new setting, so interviews or observation fit. Example 2: whether remote work is "
+                  "associated with lower turnover across 5,000 firms. This needs measured variables and statistics. "
+                  "Often the two follow each other: the first study discovers the concepts, the second tests them."),
         ], False),
     ]),
     ("Chapter 12 · Case study research", [
-        ("What is a case study, and when should researchers use it?", [
-            ("p", "Yin defines a case study as an empirical inquiry that investigates a contemporary phenomenon "
-                  "within its real-life context, when the boundaries between phenomenon and context are not clear, "
-                  "and in which multiple sources of evidence are used. It fits when the question is <i>how</i> or "
-                  "<i>why</i>, the phenomenon is current, the researcher cannot control events, and a holistic "
-                  "picture is needed."),
-            ("p", "Experiments need control over events, surveys measure frequencies across a sample, and archival "
-                  "analysis uses existing records; the case study instead follows a process in its context. Case "
-                  "studies can be exploratory, descriptive or explanatory. They generalize analytically to theory, "
-                  "not statistically to a population."),
+        ("A researcher studies one famous firm and concludes that its strategy will work for all firms. Explain the "
+         "difference between statistical and analytic generalization.", [
+            ("p", "A case study cannot support <b>statistical generalization</b>, which means estimating how common "
+                  "something is in a population from a random sample. One firm, chosen because it is famous, is not a "
+                  "sample of anything. Case studies support <b>analytic generalization</b>: the case is used to test, "
+                  "refine or build a theory, and it is the theory, not the numbers, that is generalized. So the "
+                  "researcher should not say “this strategy works for all firms,” but rather “this case shows the "
+                  "mechanism through which the strategy can work, and the conditions it needs.” Other cases can then "
+                  "test whether the mechanism appears elsewhere. If the firm is an extreme success, that is a reason to "
+                  "study it as a revelatory or extreme case, but also a warning: what explains extreme success may be "
+                  "rare."),
         ], False),
-        ("Compare single-case and multiple-case designs, and explain replication logic.", [
-            ("p", "A <b>single case</b> is justified when it is a critical test of a theory, an extreme or unique "
-                  "case, a typical case, or a revelatory case that gives rare access. It allows depth but limits "
-                  "generalization. <b>Multiple cases</b> follow <b>replication logic</b>, like repeated experiments: "
-                  "<i>literal replication</i> chooses cases expected to give similar results, and <i>theoretical "
-                  "replication</i> chooses cases expected to give contrasting results for predictable reasons."),
-            ("p", "Multiple cases give stronger and more robust evidence but need more time and access. In both "
-                  "designs, cases are selected purposively to fit the research question, not randomly, and the unit "
-                  "of analysis (person, team, firm, decision, process) must be defined clearly."),
+        ("You will study why some hospitals adopt a new digital system faster than others. Design a case study.", [
+            ("p", "<b>Question:</b> how and why do hospitals differ in the speed of adoption (a how/why question about "
+                  "a current process, so a case study fits). <b>Unit of analysis:</b> the hospital’s adoption process. "
+                  "<b>Case selection:</b> purposive, multiple cases with replication logic: two fast and two slow "
+                  "adopters of similar size (theoretical replication, contrasting results for predicted reasons). "
+                  "<b>Evidence:</b> interviews with doctors, IT staff and managers; meeting minutes and project "
+                  "documents; usage data; observation of training sessions, so that sources can be triangulated. "
+                  "<b>Quality:</b> a case study protocol and database (reliability), a chain of evidence and informant "
+                  "review (construct validity), pattern matching against rival explanations such as budget size "
+                  "(internal validity). <b>Analysis:</b> write up each case, then compare across cases."),
         ], False),
-        ("How can case study researchers ensure quality? Explain Yin’s four tests.", [
-            ("p", "<b>Construct validity</b>: use multiple sources of evidence, keep a chain of evidence, and let key "
-                  "informants review the draft report. <b>Internal validity</b> (for explanatory cases): use pattern "
-                  "matching, explanation building, address rival explanations and use logic models. <b>External "
-                  "validity</b>: use theory in single-case studies and replication logic in multiple-case studies. "
-                  "<b>Reliability</b>: use a case study protocol and build a case study database so another "
-                  "researcher could repeat the steps."),
-            ("p", "Evidence comes from six sources: interviews, documents, archival records, direct observation, "
-                  "participant observation and physical artifacts. Combining them (<b>triangulation</b>) makes "
-                  "conclusions more convincing. Researchers should avoid anecdotes without a protocol, cases chosen "
-                  "to support a desired conclusion, a single informant and over-generalization."),
-        ], False),
-        ("What are the components of a case study design, and which techniques are used to analyze case "
-         "evidence?", [
-            ("p", "Yin names five components: (1) the study questions, usually how or why; (2) propositions, which "
-                  "direct attention to what should be examined; (3) the unit of analysis, which defines what the case "
-                  "is; (4) the logic linking the data to the propositions; and (5) the criteria for interpreting the "
-                  "findings. Researchers also choose a tradition: Yin (structured protocol and validity tests), "
-                  "Eisenhardt (inductive theory building from several cases) or Stake (understanding the case "
-                  "itself)."),
-            ("p", "Analysis techniques include a detailed write-up of each case, coding, <b>pattern matching</b> "
-                  "(comparing the observed pattern with the predicted one), <b>explanation building</b> (developing an "
-                  "explanation step by step and testing it against rival explanations), time-series analysis and "
-                  "chronologies, logic models, and <b>cross-case synthesis</b> in multiple-case studies. Su, Gao and Tan "
-                  "(2024) use such methods to study how firms reach optimal distinctiveness."),
+        ("Compare the case study approaches of Yin, Eisenhardt and Stake.", [
+            ("p", "<b>Yin</b> treats the case study almost like an experiment in the field: a structured protocol, "
+                  "propositions stated in advance, explicit tests of construct validity, internal validity, external "
+                  "validity and reliability, and replication logic across cases. <b>Eisenhardt</b> uses cases to build "
+                  "new theory inductively: she analyzes each case in depth, then compares cases to find patterns, and "
+                  "ends with testable propositions; multiple cases (often four to ten) are typical. <b>Stake</b> is the "
+                  "most interpretive: the aim is to understand the case itself. He distinguishes intrinsic cases "
+                  "(interesting in themselves), instrumental cases (used to understand a broader issue) and collective "
+                  "cases (several cases together). In short, Yin tests and explains, Eisenhardt builds theory, and Stake "
+                  "understands."),
         ], False),
     ]),
     ("Chapter 13 · LLM-based research methods", [
-        ("What are large language models, and how can they be used in management research?", [
-            ("p", "A <b>large language model</b> is a generative model trained on huge amounts of text to predict "
-                  "the next token. Its key features are large-scale pretraining, in-context learning (it can do new "
-                  "tasks from instructions or a few examples without retraining), the ability to understand and "
-                  "generate text, and abilities that appear at scale such as long context and reasoning."),
-            ("p", "Management research produces more and more unstructured text: reviews, interviews, annual "
-                  "reports, emails and social media. LLMs can classify and code text, measure sentiment and tone, "
-                  "extract topics and concepts, support qualitative analysis, summarize literature, and act as expert "
-                  "raters or produce synthetic data. They capture meaning beyond keywords, such as irony and negation, "
-                  "and lower the cost of coding, but they describe and interpret; they do not replace causal designs."),
+        ("You want to use an LLM to classify 20,000 employee comments as “complaint about pay,” “complaint about "
+         "managers,” or “other.” Describe a rigorous workflow.", [
+            ("p", "First define the categories precisely, with examples and edge cases (is “my bonus was cut by my "
+                  "manager” about pay or managers?), and add an “uncertain” option. Write a prompt with the role and "
+                  "task, the definitions, a few labeled examples (few-shot), the comment, and a fixed output format: one "
+                  "label plus a one-sentence reason quoting the text. Then <b>pilot</b>: two humans code 300 comments, "
+                  "the LLM codes the same ones, and you compare agreement. Revise the definitions where they disagree, "
+                  "then <b>freeze</b> the prompt, record the model version and date, and set a low temperature. Run the "
+                  "full sample, re-run a subset to check stability, and spot-check results by hand. In the paper, "
+                  "report the model and version, full prompt, agreement statistics and the share of human review."),
         ], False),
-        ("How do you design a good prompt for coding text? Compare zero-shot and few-shot prompting.", [
-            ("p", "In <b>zero-shot</b> prompting the model receives only the category definitions and the text. In "
-                  "<b>few-shot</b> prompting it also receives labeled examples, which helps with borderline cases. A "
-                  "good classification prompt has five parts: the role and task; clear category definitions with "
-                  "edge cases; examples; the text to be coded; and a fixed output format, such as a label plus a "
-                  "one-sentence reason based on the text."),
-            ("p", "Categories should be mutually exclusive and cover all cases, with an “uncertain” option. Before "
-                  "running the full sample, freeze the coding scheme and output format, save the exact prompt and model "
-                  "version, and pilot on a sample that humans also code, to check agreement."),
+        ("Compare dictionary methods with direct LLM coding of text. When would you still choose a dictionary?", [
+            ("p", "A <b>dictionary</b> counts words from a fixed list, such as “risk,” “uncertain” and “threat.” It is "
+                  "transparent, cheap and perfectly reproducible, but it misses meaning: it cannot handle negation "
+                  "(“no risk at all”), irony or context. An <b>LLM</b> reads the whole sentence and captures meaning, "
+                  "needs no training data, and the coding scheme can be changed easily. But its outputs vary with "
+                  "wording and model version, it costs more at large scale, and it can invent reasons."),
+            ("p", "A dictionary is still a good choice when the concept is expressed in clear, standard words (for "
+                  "example, counting mentions of specific regulations in annual reports), when full transparency and "
+                  "exact replication matter most, or when the corpus is huge and budget is limited. A common compromise "
+                  "is to let an LLM label a sample and then train a small model on those labels (distillation)."),
         ], False),
-        ("What are the main risks of using LLMs in research, and how should researchers ensure rigor?", [
-            ("p", "Risks include <b>hallucination</b> (invented facts or papers), <b>prompt sensitivity</b> (small "
-                  "changes in wording, examples or temperature change the output), model updates that make results "
-                  "hard to reproduce, bias from training data, privacy of interview data, and questions of "
-                  "authorship: AI is not an author, and the researcher is responsible."),
-            ("p", "Rigor comes from a clear workflow: define the construct and coding scheme, design and pilot the "
-                  "prompt, validate against human coding, lock the model version, check agreement across people, "
-                  "models and repeated runs, and trace every conclusion back to the source text. The report should "
-                  "state the model and version, access date, full prompts, sample, share of human review, agreement "
-                  "measures and limitations."),
+        ("Can an LLM replace survey respondents or prove causal effects? Explain the limits.", [
+            ("p", "No to both. LLMs can generate “synthetic respondents” that answer like a type of person, which is "
+                  "useful for testing questionnaire wording or generating ideas. But their answers reflect patterns in "
+                  "training data, not the attitudes of a real population, and they may carry biases from that data. "
+                  "They never replace sampling real people. On causality, an LLM is a measurement tool: it can turn "
+                  "text into variables, such as the tone of CEO letters. Whether that tone causes anything still "
+                  "requires a causal design like an experiment, DiD or IV. Finally, responsibility stays with the "
+                  "researcher. An AI tool cannot be an author, every claim must be traced back to real sources, and "
+                  "privacy rules apply when interview data are sent to a model."),
         ], False),
     ]),
 ]
