@@ -20,7 +20,7 @@ ESG_TABLE = [
 QA_INTRO = (
     "The final exam has four essay questions worth 25 points each. Past papers use three kinds: <b>explain a "
     "method</b>, <b>compare two methods</b>, and <b>write a Results section</b> from a paper’s hypotheses and table. "
-    "Questions marked <b>[past exam]</b> come from the 2025–2026 paper. The answers here do not repeat the "
+    "The 2025–2026 paper had four essay questions; the three that were visible in the exam photo are included here with their <b>exact wording</b> and model answers (Q1 mediation / Baron &amp; Kenny / Sobel / bootstrap in Chapter 3; Q2 EFA vs CFA in Chapter 4; Q3 write a Results section for the ESG geopolitics paper in Chapter R). Questions marked <b>[past exam]</b> are those items. Question 4 was not visible in the photo. Practice questions for every chapter stay in place as well. The answers here do not repeat the "
     "chapters. They use new examples, everyday comparisons and the traps examiners like, so reading them is a "
     "second, different pass through the material. A safe structure for any essay: define it, say why it is "
     "needed, give the steps or the key assumption, say how to test or read it, and add one example."
@@ -84,6 +84,49 @@ QA = [
             ("p", "<i>What earns the marks:</i> sample and model first; one paragraph per hypothesis; b, SE and p for "
                   "the key coefficient; the size explained in words; the interaction turned into two concrete effects; "
                   "and a clear “supported / not supported” at the end of each paragraph."),
+        ], False),
+        ("<b>Past exam 2025–2026 · Question 3 (exact wording).</b> Write the “Results” section according to the "
+         "following information of a paper.<br/><br/>"
+         "<b>Title:</b> ESG as a nonmarket strategy to cope with geopolitical tension: Empirical evidence from "
+         "multinationals’ ESG performance<br/><br/>"
+         "<b>Hypothesis 1:</b> As media-reported interstate tension between its home and host countries increases, "
+         "a foreign MNE’s (Multinational Enterprise) host-country subsidiary will enhance its ESG performance.<br/><br/>"
+         "<b>Hypothesis 2:</b> If its home country has a history of conflict with its host country, a subsidiary of a "
+         "foreign MNE will enhance its ESG performance even more in the wake of media-reported interstate tension.<br/><br/>"
+         "<b>Hypothesis 3:</b> If its home and host countries are already involved in interstate conflict, the "
+         "relationship between media-reported interstate tension and an MNE subsidiary’s ESG activities in the host "
+         "country will diminish.<br/><br/>"
+         "<b>Data and sample:</b> Our main data source is the Refinitiv Eikon database, which provides comprehensive "
+         "organizational, financial, and ESG data on publicly traded firms in global market. To the best of our "
+         "knowledge, no previous study has examined the ESG performance of foreign MNE subsidiaries across a range of "
+         "countries.", [
+            ("p", "<i>Model answer (based on the published paper: Kim, Kwak and Park, Strategic Management Journal).</i> "
+                  "“We tested the hypotheses with fixed-effects panel regressions of subsidiary ESG scores, using "
+                  "Refinitiv Eikon data for 2002–2019. The final sample has 1,433 firm-year observations of 207 unique "
+                  "foreign subsidiaries of MNEs, from 23 home countries and located in 34 host countries. Media-reported "
+                  "interstate tension is measured with the lagged Goldstein conflict–cooperation scale from GDELT. "
+                  "Historical and ongoing conflict are coded from the International Crisis Behavior data. Models include "
+                  "firm and other fixed effects and financial controls. Multicollinearity is not a concern (mean VIF = "
+                  "1.36)."),
+            ("p", "Hypothesis 1 predicts that higher media-reported tension leads to higher subsidiary ESG performance. "
+                  "In the main specification, the coefficient of interstate tension is positive and significant "
+                  "(β = 1.039, p = .045). Hypothesis 1 is supported: when home–host tension rises in the media, foreign "
+                  "subsidiaries raise their ESG activities."),
+            ("p", "Hypothesis 2 predicts that a history of conflict strengthens this positive response. The interaction "
+                  "of interstate tension with historical conflict is positive and significant (β = 9.036, p = .040). "
+                  "Hypothesis 2 is supported: subsidiaries from home countries with a past conflict against the host "
+                  "country increase ESG even more when media tension rises."),
+            ("p", "Hypothesis 3 predicts that ongoing conflict weakens (and can reverse) the tension–ESG link. The "
+                  "coefficient of ongoing conflict is negative (β = −9.042, p &lt; .001), and the interaction of tension "
+                  "with ongoing conflict is also negative and significant (β = −10.603, p &lt; .001). Together these "
+                  "terms make the overall effect of tension negative when conflict is already under way. Hypothesis 3 is "
+                  "supported. In short, ESG works as an insurance-like nonmarket strategy when tension is rising and "
+                  "when conflict is historical, but not when the home and host countries are already in active "
+                  "conflict.”"),
+            ("p", "<i>How to write this in the exam if no numbers are printed:</i> still follow the same order—sample and "
+                  "model, then one short paragraph per hypothesis ending with “supported / not supported.” If the exam "
+                  "gives a results table, quote b (or β), SE or p for the key coefficient of each hypothesis, as in the "
+                  "practice table above."),
         ], True),
     ]),
     ("Chapter 1 · Introduction to empirical research", [
@@ -156,6 +199,32 @@ QA = [
         ], False),
     ]),
     ("Chapter 3 · Surveys, measurement, mediation and moderation", [
+        ("<b>Past exam 2025–2026 · Question 1 (exact wording).</b> Introduce that how to use the Baron "
+         "&amp; Kenny (1986)’s method to test the mediation effect, and explain the functions of Sobel’s test and "
+         "bootstrapping method in the mediation testing.", [
+            ("p", "Mediation asks <i>how</i> or <i>why</i> an independent variable X affects a dependent variable Y: a "
+                  "mediator Me sits between them (X → Me → Y). Baron and Kenny (1986) test this with three regressions."),
+            ("p", "<b>Step 1.</b> Regress Y on X: Y = i₁ + cX + e₁. The total effect c should be significant; otherwise "
+                  "there is no relationship to mediate. <b>Step 2.</b> Regress Me on X: Me = i₂ + aX + e₂. The path a "
+                  "must be significant, so X really moves the mediator. <b>Step 3.</b> Regress Y on X and Me together: "
+                  "Y = i₃ + c′X + bMe + e₃. Two things must hold: (a) Me predicts Y (b is significant), and (b) the "
+                  "direct effect of X becomes smaller or less significant than in Step 1 (c′ &lt; c). If c′ becomes "
+                  "non-significant, mediation is full; if it only shrinks, mediation is partial. The indirect effect is "
+                  "a × b, and in ordinary regression c = c′ + a × b. Important assumptions: Y must not cause Me, and the "
+                  "time order should be X → Me → Y. Without a causal argument these are only regressions."),
+            ("p", "The three steps show a pattern but do not formally test whether a × b differs from zero. "
+                  "<b>Sobel’s test</b> fills that gap: it divides the indirect effect a × b by its standard error and "
+                  "asks whether the result is significantly different from zero (like a z-test). It is more accurate "
+                  "than the step logic alone, but it assumes that a × b is normally distributed. That assumption often "
+                  "fails, so the test has low statistical power and needs large samples (about 1,000 cases for a small "
+                  "effect, 100 for a medium effect, and 50 for a large effect)."),
+            ("p", "The <b>bootstrapping</b> method (Preacher and Hayes, 2004) is preferred today. It repeatedly draws "
+                  "samples with replacement from the data (for example 5,000 times), computes a × b in each sample, and "
+                  "builds a confidence interval from that empirical distribution. If the 95% confidence interval does "
+                  "not include zero, the indirect effect is significant. Bootstrapping does not need the normality "
+                  "assumption, has higher power than Sobel’s test, and is the standard way to report mediation in "
+                  "current papers."),
+        ], True),
         ("Introduce how to use the Baron and Kenny (1986) method to test the mediation effect, and explain the "
          "functions of Sobel’s test and the bootstrapping method in mediation testing.", [
             ("p", "<i>Exam-style answer with a new example:</i> does ethical leadership (X) raise team performance (Y) "
@@ -173,7 +242,7 @@ QA = [
                   "time, and builds a 95% confidence interval from the results; if zero is outside the interval, the "
                   "indirect effect is significant. It needs no normality assumption, has more power, and is today’s "
                   "standard."),
-        ], True),
+        ], False),
         ("For each case, say whether the third variable is a mediator or a moderator, and why: (a) job stress "
          "between workload and burnout; (b) gender in the link between criticism and depression; (c) industry "
          "growth in the link between R&amp;D spending and firm performance.", [
@@ -212,6 +281,26 @@ QA = [
         ], False),
     ]),
     ("Chapter 4 · Structural equation modeling, EFA and CFA", [
+        ("<b>Past exam 2025–2026 · Question 2 (exact wording).</b> What are the difference between "
+         "exploratory factor analysis (EFA) and confirmatory factor analysis (CFA)?", [
+            ("p", "Both EFA and CFA study whether observed items reflect underlying latent factors, but they start from "
+                  "opposite positions and answer different questions."),
+            ("p", "<b>Exploratory factor analysis (EFA)</b> is used when theory is weak or when the researcher is still "
+                  "searching for structure. It “takes what the data give you.” The researcher does not fix in advance "
+                  "how many factors there are or which items load on which factor; every item may load on every factor. "
+                  "EFA is therefore data-driven. It is useful for developing a new scale or reducing many items to a few "
+                  "dimensions. EFA does not provide an overall statistical test of model fit."),
+            ("p", "<b>Confirmatory factor analysis (CFA)</b> is used when strong theory or earlier research already "
+                  "suggests a structure. The researcher specifies a priori: the number of factors, which items load on "
+                  "which factor (other loadings are fixed to zero), and whether the factors are allowed to correlate. "
+                  "CFA then tests how well this hypothesized measurement model fits the data, using χ² and fit indices "
+                  "such as CFI (good above about .90–.95), RMSEA (good below about .08) and SRMR (good below about .05), "
+                  "and it tests each loading with a critical ratio. CFA is theory-driven and is the measurement part of "
+                  "SEM."),
+            ("p", "In short: EFA discovers a possible structure; CFA tests a stated structure. EFA has no overall fit "
+                  "test; CFA does. A sound practice is to run EFA on a pilot sample and then confirm the structure with "
+                  "CFA on a new sample. Using the same data both to explore and to confirm is weak evidence."),
+        ], True),
         ("What are the differences between exploratory factor analysis (EFA) and confirmatory factor analysis "
          "(CFA)?", [
             ("p", "<i>Think of a new country you visit.</i> EFA is walking around without a map to discover where the "
@@ -227,7 +316,7 @@ QA = [
                   "structure and CFA tests one; EFA is data-driven and CFA theory-driven. A sound procedure uses EFA on "
                   "one sample and confirms the structure with CFA on another, because using the same data to discover "
                   "and to confirm proves little."),
-        ], True),
+        ], False),
         ("A researcher reports: χ²(48) = 135.2, p &lt; .001; CFI = .97; RMSEA = .06; SRMR = .04; N = 650. Should "
          "the model be accepted? Explain.", [
             ("p", "Yes, most likely. The χ² test is significant, which formally says the model-implied covariance "
