@@ -9,11 +9,11 @@ Printable summary of **Research Methods in Management** (Tongji SEM, Dr. Shoumin
   - Chapter **Reading results of the models** (2 pages: coefficients, SE, p-values, stars, synthetic practice table)
   - Chapters for lecture weeks 1–13: one full page each, two or three for the densest weeks (3 surveys/measurement/mediation/moderation: 3 pages; 4 SEM, 6 panel data, 8 DiD: 2 pages)
   - Dense full-A4 **Cheat Sheet** (p. 22)
-  - **Practice exam questions with model answers** (pp. 23–33): 3–4 essay questions per chapter, answered with new examples rather than repeating the chapters in the style of past finals, incl. the 2025–26 questions on Baron & Kenny/Sobel/bootstrap, EFA vs CFA, and writing a Results section
+  - **Practice exam questions with model answers** (pp. 23–33): 3–4 essay questions per chapter in the style of past finals, answered with new examples rather than repeating the chapters; incl. the 2025–26 questions on Baron & Kenny/Sobel/bootstrap, EFA vs CFA, and writing a Results section
 
 ## Files
 
-- `content.py` — all text (chapters, synthetic table, cheat sheet); a `("newpage", None)` block splits a chapter over two pages
+- `content.py` — all text (chapters, synthetic table, cheat sheet); each `("newpage", None)` block starts a new page within a chapter
 - `qa_content.py` — practice exam questions and model answers
 - `build_study_book.py` — layout; fills every chapter page to full height and prints a fill report
 
