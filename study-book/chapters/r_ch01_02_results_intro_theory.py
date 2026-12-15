@@ -200,6 +200,57 @@ R = {
               "for an interaction, report the simple slopes and describe the pattern in words. <b>Sixth</b>, mention "
               "robustness checks if the information is given. Report only what the data show; leave interpretation and "
               "theory for the Discussion section."),
+        ("p", "The template below turns these steps into sentences you can reuse for any Results section. Replace the "
+              "words in [brackets] with the information you are given and delete the parts that do not apply. The "
+              "sentences are deliberately neutral: they state what was estimated, what the numbers are and what this "
+              "means for the hypothesis, and nothing more. For a negative prediction (“X reduces Y”), a supported "
+              "hypothesis needs a negative and significant coefficient."),
+        ("table", ([
+            ["Part", "Template for any Results section: fill in the [brackets]"],
+            ["1. Data and sample",
+             "“The sample consists of [N] [observations, e.g. firm-years] from [number] [firms / employees / countries] "
+             "over [period / setting]. The data come from [sources].”"],
+            ["2. Descriptive statistics and correlations",
+             "“Table [1] reports means, standard deviations and correlations. The mean of [DV] is [value] (SD = [value]). "
+             "[X] is [positively / negatively] correlated with [DV] (r = [value]). The highest correlation among the "
+             "predictors is [value], and the highest VIF is [value], below the threshold of 10, so multicollinearity is "
+             "not a concern.”"],
+            ["3. Estimation strategy",
+             "“Because [reason, e.g. the data are a panel / the DV is binary], we estimate [OLS with firm and year fixed "
+             "effects / logit / …] with standard errors clustered by [unit]. Model 1 includes only the control variables, "
+             "Model 2 adds [X], and Model 3 adds the interaction [X × Z].”"],
+            ["4. Controls (one sentence)",
+             "“Among the controls, [variable] is [positively / negatively] related to [DV] (b = [value], p [&lt; .05]), "
+             "while the others are not significant.”"],
+            ["5. Each hypothesis: supported",
+             "“Hypothesis [1] predicted that [X] is [positively / negatively] related to [DV]. In Model [2], the "
+             "coefficient of [X] is [positive / negative] and significant (b = [value], SE = [value], p [&lt; .01]). "
+             "A one-unit increase in [X] is associated with a [value] [unit] [increase / decrease] in [DV], holding the "
+             "other variables constant. Adding [X] raises R² by [ΔR²] (p [&lt; .01]). Hypothesis [1] is supported.”"],
+            ["5. Each hypothesis: not supported",
+             "“Hypothesis [2] predicted [statement]. The coefficient of [X] is [positive / negative] but not significant "
+             "(b = [value], SE = [value], p = [value]). Hypothesis [2] is not supported.” If the sign is opposite to the "
+             "prediction and significant, say so: “…is significant but in the opposite direction.”"],
+            ["5. Each hypothesis: moderation",
+             "“Hypothesis [3] predicted that [Z] [strengthens / weakens] the relationship between [X] and [DV]. In Model "
+             "[3], the interaction [X × Z] is [positive / negative] and significant (b = [value], p [&lt; .05]). Simple "
+             "slope analysis shows that the effect of [X] is [value] (p [&lt; .05]) when [Z] is high (+1 SD) and [value] "
+             "(p = [value]) when [Z] is low (−1 SD) (Figure [1]). Hypothesis [3] is supported.”"],
+            ["5. Each hypothesis: mediation",
+             "“Hypothesis [4] predicted that [M] mediates the effect of [X] on [DV]. [X] is related to [M] (a = [value], "
+             "p [&lt; .01]), and [M] is related to [DV] controlling for [X] (b = [value], p [&lt; .01]). The indirect "
+             "effect is [a × b] with a 95% bootstrap confidence interval of [[lower], [upper]] based on [5,000] resamples, "
+             "which excludes zero. The direct effect [remains significant / becomes non-significant] (c′ = [value]), "
+             "indicating [partial / full] mediation. Hypothesis [4] is supported.”"],
+            ["6. Robustness",
+             "“The results are robust to [alternative measure of DV / different sample / alternative estimator / "
+             "instrumental variables] (Table [X]): the coefficient of [X] remains [positive] and significant "
+             "(b = [value], p [&lt; .05]).”"],
+            ["7. Closing summary",
+             "“In sum, [H1 and H3] are supported, and [H2] is not supported.”"],
+        ], [36, 139], None)),
+        ("note", "Keep the order the same every time: sample, descriptives, models, controls, hypotheses in order, robustness, "
+                 "summary. Always give the number, its sign, its significance and the verdict for each hypothesis."),
         ("p", "Applied to Table S1, a full Results paragraph reads like this: “Table S1 reports fixed-effects regressions "
               "of team performance for 640 team-year observations. Model 1 includes the controls and team autonomy; none "
               "of them is significantly related to performance. H1 predicted that training hours are positively related "
