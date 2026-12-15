@@ -346,7 +346,7 @@ def qa_flowables(S):
     out = [
         ChapterMark("qa", "Practice exam questions with model answers"),
         P("Practice exam questions with model answers", S["h1"]),
-        P("Essay questions in the style of past final exams, at least three per chapter", S["topics"]),
+        P("Essay questions in the style of past final exams, six to nine per chapter", S["topics"]),
         P(QA_INTRO, S["body"]),
     ]
     for c, (title, items) in enumerate(QA):
