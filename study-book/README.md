@@ -10,7 +10,7 @@ Printable summary of **Research Methods in Management** (Tongji SEM, Dr. Shoumin
     - Chapter **Reading results of the models** (coefficients, SE, t, p-values, stars, CIs, R², fixed effects, interactions, writing a Results section with a fill-in template for any Results section; synthetic practice table)
     - Chapters for lecture weeks 1–13; Chapter 3 (surveys, measurement, mediation, moderation) is the longest (about 7 pages)
     - Chapters flow continuously; a new chapter starts on a fresh page only when less than a third of the page is left
-  - Dense full-A4 **Cheat Sheet** (p. 63)
+  - Dense full-A4 **Cheat Sheet** (p. 63) that doubles as a detailed index: bold topic labels, chapter start pages and, for every bullet, the page of the section that explains it (the PDF also has bookmarks for every section)
   - **Practice exam questions with model answers** (pp. 64–96): 89 essay questions, 6–9 per chapter, in the style of past finals, answered with new examples rather than repeating the chapters; includes the three visible 2025–26 past-exam questions with exact wording and model answers (Baron & Kenny/Sobel/bootstrap; EFA vs CFA; write Results for the ESG geopolitics paper using the published estimates); Question 4 was not in the photo
 
 ## Files

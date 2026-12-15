@@ -2,12 +2,14 @@
 """Build the Research Methods study book: chapters, cheat sheet, practice exam Q&A."""
 
 import io
+import math
+import re
 from pathlib import Path
 
 import pymupdf
 from PIL import Image as PILImage
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
+from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT, TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
@@ -239,27 +241,122 @@ CHAPTER_PAGES = {}
 class ChapterMark(Flowable):
     """Zero-size marker that records the page a chapter starts on and adds a PDF bookmark."""
 
-    def __init__(self, key, title):
+    def __init__(self, key, title, level=0):
         super().__init__()
-        self.key, self.title = key, title
+        self.key, self.title, self.level = key, title, level
         self.width = self.height = 0
 
     def draw(self):
         page = self.canv.getPageNumber()
         CHAPTER_PAGES[self.key] = page
         self.canv.bookmarkPage(self.key)
-        self.canv.addOutlineEntry(self.title, self.key, level=0)
+        self.canv.addOutlineEntry(self.title, self.key, level=self.level)
+
+
+class SectionHeading(Paragraph):
+    """An h2 heading that records its page and adds a second-level PDF bookmark when drawn."""
+
+    def __init__(self, text, style, key):
+        super().__init__(text, style)
+        self.key, self.title = key, text
+
+    def draw(self):
+        CHAPTER_PAGES[self.key] = self.canv.getPageNumber()
+        self.canv.bookmarkPage(self.key)
+        self.canv.addOutlineEntry(re.sub("<[^>]+>", "", self.title), self.key, level=1)
+        super().draw()
 
 
 def chapter_flow(S, key, title, topics, blocks):
     """A chapter flows over as many pages as it needs; it starts on a fresh page only when little room is left."""
-    return [
+    out = [
         CondPageBreak(AVAIL_H * 0.3),
         Spacer(1, 4 * mm),
         ChapterMark(key, title),
         P(title, S["h1"]),
         P(topics, S["topics"]),
-    ] + render_blocks(blocks, S)
+    ]
+    section = 0
+    for block, flow in zip(blocks, render_blocks(blocks, S)):
+        if block[0] == "h2":
+            section += 1
+            flow = SectionHeading(block[1], flow.style, f"{key}:{section}")
+        out.append(flow)
+    return out
+
+
+STOP = set("""the and for with that this from are not but its into than then when what which who how why all any
+can has have was were will one two use used each more most only also both very per via vs""".split())
+
+
+def _tokens(text):
+    text = re.sub(r"<[^>]+>|&\w+;", " ", text).lower()
+    return [w for w in re.findall(r"[a-zα-ωχ²0-9]+(?:[-–][a-z0-9]+)?", text) if len(w) > 2 and w not in STOP]
+
+
+CHEAT_REF_OVERRIDES = {
+    (0, 2): "Step 3 · Uncertainty: standard error, t-value and p-value",
+    (0, 7): "Interaction terms and simple slopes",
+    (0, 9): "How to write a Results section step by step",
+    (1, 2): "Constructs and variables",
+    (6, 2): "The fixed-effects model",
+    (7, 1): "Source 1: omitted variables",
+    (8, 0): "The 2 × 2 logic: table, graph and regression",
+    (10, 3): "Normal returns: four models",
+    (11, 3): "Three-stage coding",
+    (12, 1): "What a case study is and when to use it",
+}
+
+
+def cheat_refs():
+    """For every cheat-sheet bullet, the chapter section (key "chX:n") whose text best matches its words."""
+    chapters = [("chR", RESULTS_PAGES[0])] + [(f"ch{i}", c) for i, c in enumerate(CHAPTERS, 1)]
+    refs = {}
+    for ci, (title, lines) in enumerate(CHEAT):
+        if ci >= len(chapters):
+            continue
+        key, ch = chapters[ci]
+        sections, current = [[]], 0
+        for kind, value in ch["blocks"]:
+            if kind == "h2":
+                sections.append([value, value])
+                current += 1
+                continue
+            texts = [value] if isinstance(value, str) else []
+            if kind == "table":
+                texts = [c for row in value[0] for c in row]
+            elif kind == "terms":
+                texts = [a + " " + b for a, b in value]
+            elif kind == "figure":
+                texts = [value[2]]
+            sections[current] += texts
+        bags = [set(_tokens(" ".join(t))) for t in sections]
+        heads = [set(_tokens(t[0])) if t else set() for t in sections]
+        df = {}
+        for bag in bags:
+            for w in bag:
+                df[w] = df.get(w, 0) + 1
+        for li, line in enumerate(lines):
+            m = re.match(r"<b>(.*?)</b>(.*)", line)
+            label, rest = (m.group(1), m.group(2)) if m else ("", line)
+            weights = {}
+            for w in _tokens(rest):
+                weights[w] = weights.get(w, 0) + 1
+            for w in _tokens(label):
+                weights[w] = weights.get(w, 0) + 3
+            best, best_score = 0, -1
+            forced = CHEAT_REF_OVERRIDES.get((ci, li))
+            for n, bag in enumerate(bags):
+                if forced:
+                    if n and sections[n][0] == forced:
+                        best, best_score = n, 1
+                    continue
+                score = sum(v * math.log((len(bags) + 1) / df[w]) for w, v in weights.items() if w in bag)
+                score += sum(v for w, v in weights.items() if w in heads[n])
+                if score > best_score:
+                    best, best_score = n, score
+            refs[(ci, li)] = f"{key}:{best}" if best else key
+    return refs
 
 
 def cover_page(S):
@@ -403,7 +500,7 @@ def cheat_banner(canvas, doc):
     canvas.setFillColor(GREY)
     canvas.setFont("Sans", 6.5)
     canvas.drawCentredString(
-        PAGE_W / 2, 4.2 * mm, f"Page {doc.page} · synthetic numbers are for practice only"
+        PAGE_W / 2, 4.2 * mm, f"Page {doc.page} · bold = topic · number on the right = page where it is explained · synthetic numbers are for practice only"
     )
     canvas.restoreState()
 
@@ -433,12 +530,47 @@ def cheat_flowables(size):
         "cheat_b", fontName="Sans", fontSize=size, leading=lead, textColor=INK,
         leftIndent=size * 0.9, firstLineIndent=-size * 0.9, spaceAfter=lead * 0.12,
     )
+    page_style = ParagraphStyle("cheat_pg", parent=body, leftIndent=0, firstLineIndent=0, alignment=TA_RIGHT,
+                                textColor=colors.HexColor("#3b6ea5"))
+    head_pg = ParagraphStyle("cheat_hpg", parent=head, alignment=TA_RIGHT, backColor=None, borderPadding=0,
+                             spaceBefore=0, spaceAfter=0)
+    head_tx = ParagraphStyle("cheat_htx", parent=head_pg, alignment=TA_LEFT)
+    _, col_w, _ = cheat_frames()
+    num_w = size * 1.7
+    keys = ["chR"] + [f"ch{i}" for i in range(1, len(CHAPTERS) + 1)]
+
+    def row(left, right, style_l, style_r, band=False):
+        w = num_w * 2.6 if band else num_w
+        t = Table([[P(left, style_l), P(right, style_r)]], colWidths=[col_w - w, w])
+        cmds = [("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+                ("VALIGN", (0, 0), (-1, -1), "BOTTOM")]
+        if band:
+            cmds += [("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#0b3d5c")),
+                     ("LEFTPADDING", (0, 0), (0, 0), 2), ("RIGHTPADDING", (1, 0), (1, 0), 2),
+                     ("TOPPADDING", (0, 0), (-1, -1), 1.2), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.6)]
+            t.spaceBefore, t.spaceAfter = lead * 0.75, lead * 0.45
+        else:
+            t.spaceAfter = lead * 0.12
+        t.setStyle(TableStyle(cmds))
+        return t
+
     out = []
-    for title, lines in CHEAT:
-        out.append(P(title, head))
-        for line in lines:
-            out.append(P(f"• {line}", body))
+    for ci, (title, lines) in enumerate(CHEAT):
+        if ci < len(keys):
+            out.append(row(title, f"p.&nbsp;{CHAPTER_PAGES.get(keys[ci], '?')}", head_tx, head_pg, band=True))
+        else:
+            out.append(P(title, head))
+        for li, line in enumerate(lines):
+            ref = CHEAT_REFS.get((ci, li))
+            if ref:
+                out.append(row(f"• {line}", str(CHAPTER_PAGES.get(ref, "?")), body, page_style))
+            else:
+                out.append(P(f"• {line}", body))
     return out
+
+
+CHEAT_REFS = {}
 
 
 def cheat_fits(size):
@@ -486,8 +618,9 @@ def build():
     ])
 
     global QA_LAST_PAGE
-    size = best_cheat_size()
+    CHEAT_REFS.update(cheat_refs())
     for _ in range(2):
+        size = best_cheat_size()
         FILL_REPORT.clear()
         story = cover_page(S)
         for page in RESULTS_PAGES:
