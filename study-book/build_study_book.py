@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Research Methods study book: full-page chapters, cheat sheet, practice exam Q&A."""
+"""Build the Research Methods study book: chapters, cheat sheet, practice exam Q&A."""
 
 import io
 from pathlib import Path
@@ -15,6 +15,8 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import (
     BaseDocTemplate,
+    CondPageBreak,
+    Flowable,
     Frame,
     KeepInFrame,
     KeepTogether,
@@ -81,14 +83,14 @@ def styles():
         alignment=TA_CENTER, textColor=BLUE, spaceAfter=4,
     )
     s["h1"] = ParagraphStyle(
-        "h1", fontName="Serif-Bold", fontSize=15, leading=18.5, textColor=NAVY, spaceAfter=2,
+        "h1", fontName="Serif-Bold", fontSize=15, leading=18.5, textColor=NAVY, spaceAfter=2, keepWithNext=1,
     )
     s["topics"] = ParagraphStyle(
-        "topics", fontName="Serif-Italic", fontSize=9.6, leading=12.4, textColor=GREY, spaceAfter=7,
+        "topics", fontName="Serif-Italic", fontSize=9.6, leading=12.4, textColor=GREY, spaceAfter=7, keepWithNext=1,
     )
     s["h2"] = ParagraphStyle(
         "h2", fontName="Serif-Bold", fontSize=11.4, leading=14.2, textColor=BLUE,
-        spaceBefore=4, spaceAfter=2.5,
+        spaceBefore=6, spaceAfter=2.5, keepWithNext=1,
     )
     s["body"] = ParagraphStyle(
         "body", fontName="Serif", fontSize=10.6, leading=14.2, alignment=TA_JUSTIFY,
@@ -101,7 +103,7 @@ def styles():
     )
     s["caption"] = ParagraphStyle(
         "caption", fontName="Serif-Bold", fontSize=10, leading=13, textColor=NAVY,
-        spaceBefore=2, spaceAfter=4,
+        spaceBefore=2, spaceAfter=4, keepWithNext=1,
     )
     s["note"] = ParagraphStyle(
         "note", fontName="Serif-Italic", fontSize=9.2, leading=12, textColor=GREY, spaceAfter=4,
@@ -129,7 +131,7 @@ def grid_table(rows, col_widths, S, header=True, center_from=None):
                 st = S["cell_c"] if centered else S["cell"]
             cells.append(P(txt, st))
         data.append(cells)
-    t = Table(data, colWidths=col_widths)
+    t = Table(data, colWidths=col_widths, repeatRows=1 if header else 0)
     cmds = [
         ("GRID", (0, 0), (-1, -1), 0.4, RULE),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
@@ -213,23 +215,33 @@ def fit_page(name, flowables):
     return [KeepInFrame(AVAIL_W, AVAIL_H, stretched, mode="shrink"), PageBreak()]
 
 
-def chapter_page(S, title, topics, blocks):
-    """A chapter takes one page, or two when its blocks contain a ("newpage", None) marker."""
-    parts = [[]]
-    for block in blocks:
-        if block[0] == "newpage":
-            parts.append([])
-        else:
-            parts[-1].append(block)
-    out = []
-    for i, part in enumerate(parts):
-        if i == 0:
-            head = [P(title, S["h1"]), P(topics, S["topics"])]
-        else:
-            head = [P(f"{title} <font color='#7a8796'>(continued)</font>", S["topics"])]
-        name = title if i == 0 else f"{title} (cont.)"
-        out += fit_page(name, head + render_blocks(part, S))
-    return out
+CHAPTER_PAGES = {}
+
+
+class ChapterMark(Flowable):
+    """Zero-size marker that records the page a chapter starts on and adds a PDF bookmark."""
+
+    def __init__(self, key, title):
+        super().__init__()
+        self.key, self.title = key, title
+        self.width = self.height = 0
+
+    def draw(self):
+        page = self.canv.getPageNumber()
+        CHAPTER_PAGES[self.key] = page
+        self.canv.bookmarkPage(self.key)
+        self.canv.addOutlineEntry(self.title, self.key, level=0)
+
+
+def chapter_flow(S, key, title, topics, blocks):
+    """A chapter flows over as many pages as it needs; it starts on a fresh page only when little room is left."""
+    return [
+        CondPageBreak(AVAIL_H * 0.3),
+        Spacer(1, 4 * mm),
+        ChapterMark(key, title),
+        P(title, S["h1"]),
+        P(topics, S["topics"]),
+    ] + render_blocks(blocks, S)
 
 
 def cover_page(S):
@@ -241,14 +253,12 @@ def cover_page(S):
             "Built from the weekly lecture slides (Sessions 1–13) and the course syllabus",
             S["cover_sub"],
         ),
-        Spacer(1, 1 * mm),
         P("How this book works", S["h2"]),
         P(
-            "Each chapter covers one lecture week. Most take one full page; the weeks with the most "
-            "material (surveys and mediation, SEM, panel data, DiD) take two. The chapters are written "
-            "as a short story: first the problem a researcher faces, then the method that answers it, "
-            "then how the method is used and judged in real papers. The language is kept plain on purpose. "
-            "Every chapter ends with a small table of key terms and a short <b>Remember</b> box.",
+            "Each chapter covers one lecture week and is written as learning material: every idea is defined, "
+            "explained step by step and shown with an example, so you can learn the topic from the text alone "
+            "and shorten it into an exam answer. Chapter 3 (mediation and moderation) is the longest, because "
+            "it is the most important topic. Each chapter ends with key terms and a <b>Remember</b> box.",
             S["body"],
         ),
         P(
@@ -291,14 +301,11 @@ CONTENTS_NAMES = [
 
 
 def contents_table(S):
-    lengths = [sum(1 + sum(b[0] == "newpage" for b in p["blocks"]) for p in RESULTS_PAGES)]
-    lengths += [1 + sum(b[0] == "newpage" for b in ch["blocks"]) for ch in CHAPTERS]
-    entries, page = [], 2
-    for name, n in zip(CONTENTS_NAMES, lengths):
-        entries.append((name, f"p. {page}" if n == 1 else f"pp. {page}–{page + n - 1}"))
-        page += n
-    entries.append(("Cheat sheet (all chapters)", f"p. {page}"))
-    entries.append(("Practice exam questions with model answers", f"pp. {page + 1}–{QA_LAST_PAGE}"))
+    keys = ["chR"] + [f"ch{i}" for i in range(1, len(CHAPTERS) + 1)] + ["cheat"]
+    names = CONTENTS_NAMES + ["Cheat sheet (all chapters)"]
+    entries = [(n, f"p. {CHAPTER_PAGES.get(k, '?')}") for n, k in zip(names, keys)]
+    entries.append(("Practice exam questions with model answers",
+                    f"pp. {CHAPTER_PAGES.get('qa', '?')}–{QA_LAST_PAGE}"))
     half = (len(entries) + 1) // 2
     left, right = entries[:half], entries[half:] + [("", "")] * (2 * half - len(entries))
     rows = [[a, b, c, d] for (a, b), (c, d) in zip(left, right)]
@@ -319,6 +326,7 @@ def qa_flowables(S):
         backColor=BLUE, borderPadding=(2.5, 4, 3, 4), spaceBefore=12, spaceAfter=6, keepWithNext=1,
     )
     out = [
+        ChapterMark("qa", "Practice exam questions with model answers"),
         P("Practice exam questions with model answers", S["h1"]),
         P("Essay questions in the style of past final exams, at least three per chapter", S["topics"]),
         P(QA_INTRO, S["body"]),
@@ -465,10 +473,10 @@ def build():
         FILL_REPORT.clear()
         story = cover_page(S)
         for page in RESULTS_PAGES:
-            story += chapter_page(S, page["title"], page["topics"], page["blocks"])
-        for ch in CHAPTERS:
-            story += chapter_page(S, ch["title"], ch["topics"], ch["blocks"])
-        story[-1:] = [NextPageTemplate("cheat"), PageBreak()]
+            story += chapter_flow(S, "chR", page["title"], page["topics"], page["blocks"])
+        for i, ch in enumerate(CHAPTERS, 1):
+            story += chapter_flow(S, f"ch{i}", ch["title"], ch["topics"], ch["blocks"])
+        story += [NextPageTemplate("cheat"), PageBreak(), ChapterMark("cheat", "Cheat sheet")]
         story += cheat_flowables(size)
         story += [NextPageTemplate("main"), PageBreak()] + qa_flowables(S)
         doc.build(story)

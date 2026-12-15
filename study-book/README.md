@@ -4,18 +4,21 @@ Printable summary of **Research Methods in Management** (Tongji SEM, Dr. Shoumin
 
 ## Deliverable
 
-- `Research-Methods-Study-Book.pdf` — 35 A4 pages
-  - Cover with course map and contents (with page numbers)
-  - Chapter **Reading results of the models** (2 pages: coefficients, SE, p-values, stars, synthetic practice table)
-  - Chapters for lecture weeks 1–13: one full page each, two or three for the densest weeks (3 surveys/measurement/mediation/moderation: 3 pages; 4 SEM, 6 panel data, 8 DiD: 2 pages)
-  - Dense full-A4 **Cheat Sheet** (p. 23)
-  - **Practice exam questions with model answers** (pp. 24–35): 3–4 essay questions per chapter in the style of past finals, answered with new examples rather than repeating the chapters; includes the three visible 2025–26 past-exam questions with exact wording and model answers (Baron & Kenny/Sobel/bootstrap; EFA vs CFA; write Results for the ESG geopolitics paper using the published estimates); Question 4 was not in the photo
+- `Research-Methods-Study-Book.pdf` — 70 A4 pages
+  - Cover with course map and contents (with page numbers; the PDF also has bookmarks for every chapter)
+  - Learning chapters (pp. 2–56, about 37,000 words): every concept is defined, explained step by step, read from real output and illustrated, so exam answers can be written by shortening the text
+    - Chapter **Reading results of the models** (coefficients, SE, t, p-values, stars, CIs, R², fixed effects, interactions, writing a Results section; synthetic practice table)
+    - Chapters for lecture weeks 1–13; Chapter 3 (surveys, measurement, mediation, moderation) is the longest (about 7 pages)
+    - Chapters flow continuously; a new chapter starts on a fresh page only when less than a third of the page is left
+  - Dense full-A4 **Cheat Sheet** (p. 57)
+  - **Practice exam questions with model answers** (pp. 58–70): 3–5 essay questions per chapter in the style of past finals, answered with new examples rather than repeating the chapters; includes the three visible 2025–26 past-exam questions with exact wording and model answers (Baron & Kenny/Sobel/bootstrap; EFA vs CFA; write Results for the ESG geopolitics paper using the published estimates); Question 4 was not in the photo
 
 ## Files
 
-- `content.py` — all text (chapters, synthetic table, cheat sheet); each `("newpage", None)` block starts a new page within a chapter
+- `chapters/` — chapter text, one module per group of chapters (each defines `CHAPTERS_OUT`)
+- `content.py` — course map, chapter order and the cheat sheet
 - `qa_content.py` — practice exam questions and model answers
-- `build_study_book.py` — layout; fills every chapter page to full height and prints a fill report
+- `build_study_book.py` — layout (chapters, cheat sheet sized to fill one page, Q&A)
 
 ## Rebuild
 
