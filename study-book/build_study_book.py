@@ -5,6 +5,7 @@ import io
 from pathlib import Path
 
 import pymupdf
+from PIL import Image as PILImage
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
 from reportlab.lib.pagesizes import A4
@@ -18,6 +19,7 @@ from reportlab.platypus import (
     CondPageBreak,
     Flowable,
     Frame,
+    Image,
     KeepInFrame,
     KeepTogether,
     NextPageTemplate,
@@ -34,6 +36,7 @@ from content import CHAPTERS, CHEAT, COURSE_MAP, RESULTS_PAGES
 from qa_content import QA, QA_INTRO
 
 OUT = Path(__file__).resolve().parent / "Research-Methods-Study-Book.pdf"
+FIG_DIR = Path(__file__).resolve().parent / "figures"
 PAGE_W, PAGE_H = A4
 MARGIN = 15 * mm
 FRAME_BOTTOM = 14 * mm
@@ -108,6 +111,10 @@ def styles():
     s["note"] = ParagraphStyle(
         "note", fontName="Serif-Italic", fontSize=9.2, leading=12, textColor=GREY, spaceAfter=4,
     )
+    s["figcap"] = ParagraphStyle(
+        "figcap", fontName="Serif-Italic", fontSize=9.2, leading=12, textColor=GREY, spaceBefore=2, spaceAfter=8,
+        leftIndent=8, rightIndent=8,
+    )
     s["cell"] = ParagraphStyle("cell", fontName="Serif", fontSize=9.4, leading=11.8, textColor=INK)
     s["cell_c"] = ParagraphStyle("cell_c", parent=s["cell"], alignment=TA_CENTER)
     s["cell_b"] = ParagraphStyle("cell_b", parent=s["cell"], fontName="Serif-Bold", textColor=NAVY)
@@ -153,6 +160,15 @@ def terms_table(terms, S):
     return grid_table(rows, [36 * mm, AVAIL_W - 36 * mm], S)
 
 
+def figure_block(name, width_mm, caption, S):
+    path = FIG_DIR / f"{name}.png"
+    w, h = PILImage.open(path).size
+    width = min(width_mm * mm, AVAIL_W)
+    img = Image(str(path), width=width, height=width * h / w)
+    img.spaceBefore = 4
+    return KeepTogether([img, P(caption, S["figcap"])])
+
+
 def render_blocks(blocks, S):
     out = []
     for kind, value in blocks:
@@ -169,6 +185,8 @@ def render_blocks(blocks, S):
             out.append(P(value, S["caption"]))
         elif kind == "note":
             out.append(P(value, S["note"]))
+        elif kind == "figure":
+            out.append(figure_block(*value, S))
         elif kind == "remember":
             out.append(P(f"<b>Remember.</b> {value}", S["remember"]))
         else:

@@ -151,6 +151,7 @@ CHAPTERS_OUT = [
              "valid measure must be reliable. So reliability is <b>necessary but not sufficient</b> for "
              "validity."),
             # ------------------------------------------------------------------ 3. MEDIATION
+            ("figure", ("c3_targets", 140, "Figure 3.1 · The target analogy. The centre is the true value of the construct and each dot is one measurement. A tight cluster means reliable; a cluster on the centre means valid. A tight cluster away from the centre (left) is reliable but not valid, which is why reliability is necessary but not sufficient.")),
             ("h2", "Beyond “Does X affect Y?”: mediators and moderators"),
             ("p",
              "Most research starts with the question “Does X predict or cause Y?” Suppose we find that training "
@@ -184,6 +185,7 @@ CHAPTERS_OUT = [
              "point (e.g., Spencer, Zanna &amp; Fong, 2005). An important assumption is that the outcome Y does "
              "not cause the mediator M. If performance could raise skills as easily as skills raise performance, "
              "the arrow could run the other way and the analysis would be misleading."),
+            ("figure", ("c3_mediation", 125, "Figure 3.2 · The paths of a mediation model, with the illustrative numbers of the hopefulness example below. Adding M splits the total effect c into a direct part c′ and an indirect part a × b.")),
             ("h2", "The Baron and Kenny (1986) causal steps"),
             ("p",
              "Baron and Kenny proposed testing mediation with a series of regressions, each of which checks one "
@@ -282,6 +284,7 @@ CHAPTERS_OUT = [
              "directly in SPSS. Bootstrapping is preferred today for three reasons: it does not assume a normal "
              "distribution of a × b, it has more power, and it works with moderate sample sizes. Because the "
              "resamples are random, results can differ slightly between runs, so report the number of resamples."),
+            ("figure", ("c3_bootstrap", 145, "Figure 3.3 · Bootstrapping the indirect effect (illustrative). Each bar counts resamples with a given value of a × b. The middle 95% of the values forms the confidence interval; it does not include zero, so the indirect effect is significant. The distribution is slightly skewed, which the Sobel test ignores.")),
             ("h2", "The modern view of Baron and Kenny"),
             ("p",
              "Methodologists now criticize Step 1. The total effect c does not have to be significant for "
@@ -404,6 +407,7 @@ CHAPTERS_OUT = [
              "diverge. Lines that are not parallel show an interaction. When the moderator is continuous, you "
              "compute and plot the slope of X at low (−1 SD), medium (mean) and high (+1 SD) values of the "
              "moderator, and you can test whether each simple slope differs from zero."),
+            ("figure", ("c3_interaction", 120, "Figure 3.4 · Interaction plot for the worked example. From −1 SD to +1 SD of unhelpful support, predicted depression rises by 0.50 for men and by 1.20 for women. The lines are not parallel: gender moderates the effect.")),
             ("h2", "A management example and writing up moderation"),
             ("p",
              "In management research, moderation hypotheses are very common. Li and Tang (2010) studied CEOs of "

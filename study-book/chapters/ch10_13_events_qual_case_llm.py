@@ -99,6 +99,7 @@ ch10 = {
         ("p", "For the estimation window, Armitage (1995) suggests about 100 to 300 days for daily data and 24 to 60 "
               "months for monthly data. A longer window gives more precise estimates of normal returns, but if it "
               "goes too far back, the firm's risk may have changed."),
+        ("figure", ("c10_timeline", 150, "Figure 10.1 · The event-study timeline in event time. Normal returns are estimated in a window before the event, so the news cannot contaminate them; abnormal returns are measured in the event window around day 0.")),
         ("h2", "Normal returns: four models"),
         ("p", "To find the effect of the event we must separate it from unrelated price movements. Suppose a firm is "
               "announced as a new member of a stock index and its price rises 4% that day. If the prices of all "

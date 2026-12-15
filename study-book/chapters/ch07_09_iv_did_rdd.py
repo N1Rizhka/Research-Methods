@@ -140,6 +140,7 @@ ch7 = {
          "perspective, more instruments are better. From a finite (real) sample perspective, more instruments "
          "are not necessarily better and can even make the bias inherent in 2SLS worse. A few strong, "
          "well-argued instruments are preferable to many weak ones."),
+        ("figure", ("c7_iv", 150, "Figure 7.1 · The logic of an instrument, using the family-firm example discussed later in this chapter. Z must move X (relevance) and may affect Y only through X (exclusion), so the part of X driven by Z is free of the unobserved U.")),
         ("h2", "Two-stage least squares (2SLS)"),
         ("p",
          "The standard IV estimator is <b>two-stage least squares</b>. In the <b>first stage</b>, regress the "
@@ -314,6 +315,7 @@ ch8 = {
          "actual outcome Y<sub>t2</sub> and the dashed line is the treatment effect. For example, if Y falls "
          "for the control group even without any intervention, DiD assumes the treated group would have "
          "fallen by the same amount."),
+        ("figure", ("c8_did", 125, "Figure 8.1 · The 2 × 2 DiD graph. The dashed line is the counterfactual: what would have happened to the treated group without the intervention, assumed parallel to the control group. The gap at t₂ between the actual and counterfactual outcome is the treatment effect β₃.")),
         ("h2", "The key assumption: parallel trends"),
         ("p",
          "The key assumption is that the control group identifies the time path of outcomes that would have "
@@ -438,6 +440,7 @@ ch8 = {
          "cannot be interpreted as a clean causal effect. Spotting this warning sign is exactly what a "
          "careful reader should do. Standard errors should be clustered at the level where treatment is "
          "assigned, here the country."),
+        ("figure", ("c8_eventplot", 140, "Figure 8.2 · What a convincing event-study plot looks like (illustrative). Leads close to zero support parallel trends; lags show when the effect starts and how it develops. In the GDP example of Table 8.2, the significant negative leads are exactly the warning sign this plot would reveal.")),
         ("h2", "Limitations and how to read a DiD paper"),
         ("p",
          "The main limitation of DiD is that everything rests on parallel trends, which cannot be proven. "
@@ -535,6 +538,7 @@ ch9 = {
          "<b>compliers</b> near the cutoff, that is, units that take the treatment <i>because</i> they crossed "
          "the cutoff. As in any IV, the first stage must be strong, and the first-stage F-statistic is "
          "reported automatically by the software."),
+        ("figure", ("c9_sharp_fuzzy", 145, "Figure 9.1 · Sharp versus fuzzy RDD. In a sharp design everyone above the cutoff is treated. In a fuzzy design the cutoff only raises the probability of treatment, so the jump in the outcome is divided by this jump in probability (a local IV estimate, LATE).")),
         ("h2", "Randomization tests: is the cutoff “as good as random”?"),
         ("p",
          "The identifying assumption is that, around the threshold, the outcome of the vote is as good as "
@@ -616,6 +620,7 @@ ch9 = {
          "evidence of an effect. To read it, ask whether the two lines would connect smoothly without the "
          "jump; if they would, apart from the gap at the cutoff, the design is credible. If the points are "
          "erratic away from the cutoff, worry about the specification."),
+        ("figure", ("c9_rdplot", 120, "Figure 9.2 · A typical RD plot (illustrative). Dots are averages of the outcome in small bins of the running variable; lines are fitted separately on each side. The vertical gap at the cutoff is the RD estimate.")),
         ("h2", "Robustness checks"),
         ("p",
          "Results should survive three checks. <b>Bandwidth sensitivity</b>: re-estimate with 0.5h, h, 1.5h "

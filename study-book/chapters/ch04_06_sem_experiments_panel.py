@@ -71,6 +71,7 @@ ch4 = {
          "questionnaires (BDI, CES-D, ZDRS) and a latent Negative Parental Influence factor by a depressed "
          "parent, insecure attachment and neglect; the structural part then says that negative parental "
          "influence (and gender) predicts depression."),
+        ("figure", ("c4_sem", 150, "Figure 4.1 · An SEM diagram (illustrative loadings). The measurement model links each latent construct to its items through loadings λ; the structural model is the path γ between the constructs.")),
         ("h2", "The four steps: specify, identify, estimate, evaluate"),
         ("p",
          "<b>Step 1: Specification.</b> You create a hypothesized model of the relationships and convert it into "
@@ -232,6 +233,7 @@ ch4 = {
             ["Validity evidence", "Clean loading pattern, variance explained", "CR, AVE, Fornell–Larcker, model comparison"],
             ["Typical use", "New scale, pilot study, weak theory", "Established scale, main study, before SEM"],
         ], [32, 70, 74], None)),
+        ("figure", ("c4_efa_cfa", 150, "Figure 4.2 · The key difference in one picture. In EFA every item may load on every factor (grey lines are cross-loadings the data may reveal). In CFA the researcher fixes in advance which items load on which factor and tests whether this structure fits.")),
         ("h2", "The structural model and nested comparisons"),
         ("p",
          "Once the measurement model fits, the <b>structural model</b> tests directional relations among the "
@@ -315,6 +317,7 @@ ch5 = {
          "variable. (5) Measure the dependent variables again (the posttest). The effect of the treatment is the "
          "change in the experimental group minus the change in the control group. True experiments can be run "
          "in the laboratory or in the field."),
+        ("figure", ("c5_classic", 150, "Figure 5.1 · The classical experiment. Random assignment makes the groups equivalent at the start, so the difference between the two groups’ changes is the effect of the treatment.")),
         ("h2", "Randomization and matching"),
         ("p",
          "<b>Randomization</b> is the use of chance to divide experimental units into groups. It matters because "
@@ -563,6 +566,7 @@ ch6 = {
          "(cultural factors, business practices) are controlled by <b>entity fixed effects</b>. Variables that "
          "change over time but are the same for all entities (national policies, federal regulations, "
          "international agreements) are controlled by <b>time fixed effects</b>."),
+        ("figure", ("c6_within", 140, "Figure 6.1 · Why fixed effects matter (illustrative data). Each country has its own level, and within each country the slope is 0.30. Pooled OLS mixes differences between countries with changes within countries and reports a steeper slope. Fixed effects compare each country only with itself.")),
         ("h2", "The fixed-effects model"),
         ("p",
          "The <b>fixed-effects (FE) model</b> is also called the covariance model, within estimator, individual "

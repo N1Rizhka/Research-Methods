@@ -170,6 +170,7 @@ R = {
               "autonomy (−1 SD) it is 0.31 − 0.22 = 0.09. So training helps much more in autonomous teams. Whether the "
               "slope of 0.09 is itself different from zero cannot be read from the table; it needs its own test."),
 
+        ("figure", ("r_slopes", 120, "Figure R.1 · Simple slopes from Model 3 of Table S1. Training raises performance by 0.53 when autonomy is high (+1 SD) but only by 0.09 when it is low (−1 SD). Lines that are not parallel show an interaction.")),
         ("h2", "Logit models and odds, briefly"),
         ("p", "When the DV is a 0/1 outcome, such as whether an employee quits, papers often use a <b>logit</b> model. Its "
               "coefficients are changes in the <b>log-odds</b> of the outcome; read only their sign and significance "
@@ -384,6 +385,7 @@ ch1 = {
               "country). Be able to justify your definition rather than choosing it arbitrarily. And keep the level of "
               "analysis consistent, unless moving between levels is part of your theory or question."),
 
+        ("figure", ("c1_constructs", 150, "Figure 1.1 · Two levels of research (illustrative example). A proposition links constructs; a hypothesis links the measured variables; operationalization connects each construct to its variable.")),
         ("h2", "Types of variables and their roles"),
         ("p", "Variables differ in the kind of values they take. <b>Categorical</b> variables put cases into groups. They "
               "can be binary (dichotomous), such as student versus non-student or uses the internet or not, or nominal "
