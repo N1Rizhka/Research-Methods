@@ -1,7 +1,7 @@
 """Text of the study book. Paragraph markup: <b>, <i>, <br/>; write '<' as '&lt;'."""
 
 COURSE_MAP = [
-    ["Session", "Chapter", "Topic", "Assigned paper"],
+    ["Session", "Ch.", "Topic", "Assigned paper"],
     ["1 · Sep 15", "1", "Introduction; scientific research process", "Wellman et al. (2023), multimethod research in AMJ"],
     ["2 · Sep 20", "2", "Theory development; research design", "Whetten (1989); Sutton and Staw (1995); Weick; DiMaggio; Davis (1971); Tihanyi (2020)"],
     ["3 · Sep 22", "3", "Survey research; mediation and moderation", "Li and Tang (2010), CEO hubris and risk taking"],

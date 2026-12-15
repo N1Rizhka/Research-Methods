@@ -674,3 +674,50 @@ from qa_more import MORE_QA  # noqa: E402
 
 for _i, (_title, _items) in enumerate(QA):
     _items.extend(MORE_QA.get(_i, []))
+
+# Shorter wording used only in the one-page list of questions; keys are "section.question" (section 0 = Chapter R).
+QA_LIST_SHORT = {
+    "0.2": "Why is a main effect in an interaction model not “the effect of X for everyone”? Show with numbers.",
+    "0.3": "Write the Results section for the ESG and geopolitical tension paper (H1–H3, synthetic practice table).",
+    "0.4": "Write the Results section for “ESG as a nonmarket strategy to cope with geopolitical tension” (H1–H3, "
+           "Refinitiv Eikon data).",
+    "0.6": "b = −0.18, SE = 0.11 (CSR → turnover): compute t and the 95% CI, judge the hypothesis, explain what p "
+           "does and does not tell us.",
+    "0.7": "Explain R², adjusted R², ΔR² and the F-test; interpret a block that adds ΔR² = 0.01 (n.s.).",
+    "1.5": "Overtime → fatigue → turnover intention, stronger with young children, controls age and pay: name each "
+           "variable’s role and measurement type.",
+    "3.1": "Baron &amp; Kenny (1986) mediation test, and the functions of Sobel’s test and bootstrapping.",
+    "3.2": "Baron and Kenny mediation test; functions of Sobel’s test and bootstrapping (reworded practice version).",
+    "3.3": "Mediator or moderator? Job stress (workload → burnout), gender (criticism → depression), industry growth "
+           "(R&amp;D → performance).",
+    "3.4": "Alpha = .92 but the scale correlates .85 with an intelligence test: what about reliability and validity?",
+    "3.5": "Is a 2,000-person online panel of internet users representative because it is large?",
+    "3.6": "Test and interpret moderation: supervisor support × workload on nurses’ burnout (output table).",
+    "3.9": "180 of 1,000 employees replied: is the survey necessarily biased? Response rate and nonresponse bias.",
+    "4.1": "What are the differences between exploratory factor analysis (EFA) and confirmatory factor analysis "
+           "(CFA)?",
+    "4.6": "Loadings .72, .68, .81: compute CR and AVE and judge convergent and discriminant validity.",
+    "4.7": "Full vs partial mediation SEM, χ²(52) = 148.6 vs χ²(51) = 139.1: which model? Nested comparison and "
+           "alternatives.",
+    "5.6": "Randomized flexible-working teams in one office: contamination and attrition threats, and their "
+           "direction.",
+    "6.3": "FE output: trade coefficient 0.36, within R² 0.63, rho 0.99. Interpret the three numbers.",
+    "6.5": "Entity vs time fixed effects; trade coefficient 0.36 → 0.24 with year dummies, testparm p &lt; .001.",
+    "6.6": "Panel diagnostics: modified Wald, Wooldridge and Pesaran CD results. What does each check and what to "
+           "do?",
+    "7.2": "What makes a good instrument? Judge two instruments for a CEO’s MBA and innovation.",
+    "7.4": "Advertising → sales growth with manager quality omitted: direction of the omitted-variable bias.",
+    "7.6": "IV diagnostics: first-stage F = 4.2, Durbin–Wu–Hausman p = .01, Hansen J p = .03. Trust the estimate?",
+    "8.1": "Plastic-bag bans: waste −30 tons (banned) vs −10 tons (others). Estimate the DiD effect step by step.",
+    "8.3": "DiD = 1,164, p = .059, CI −43 to 2,372: write the result and explain why “marginally significant” is "
+           "risky.",
+    "8.5": "Staggered open-banking rules: set up a dynamic DiD and interpret leads ≈ 0 and lags rising 0.5 → 2.1.",
+    "9.5": "Grant RDD at score 70: density test p = .02 and firm age jumps at the cutoff. What do you conclude?",
+    "10.1": "Data breach: stock −4%, market −1%, R = 0.0002 + 1.5 Rm. Compute the abnormal return.",
+    "10.5": "Product recalls: AAR on days −1, 0, +1 and CAAR(−1, +1) = −2.1%. Explain AR, AAR, CAR, CAAR and "
+            "interpret.",
+    "10.6": "Design an event study of sudden CEO resignations with the seven steps.",
+    "11.1": "30 managers, a coding framework from the literature, called grounded theory: what is wrong?",
+    "12.6": "One firm, three CEO interviews: evaluate the evidence; use the six sources and three principles of "
+            "data collection.",
+}

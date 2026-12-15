@@ -35,7 +35,7 @@ from reportlab.platypus import (
 from reportlab.platypus.flowables import _listWrapOn
 
 from content import CHAPTERS, CHEAT, COURSE_MAP, RESULTS_PAGES
-from qa_content import QA, QA_INTRO
+from qa_content import QA, QA_INTRO, QA_LIST_SHORT
 
 OUT = Path(__file__).resolve().parent / "Research-Methods-Study-Book.pdf"
 FIG_DIR = Path(__file__).resolve().parent / "figures"
@@ -377,14 +377,13 @@ def cover_page(S):
             S["body"],
         ),
         P(
-            "Chapter R comes first because it is a skill you need in almost every week: reading a table of "
-            "model results. It uses a made-up (synthetic) table to explain coefficients, standard errors, "
-            "p-values, stars, R² and fixed effects. After the chapters come a one-page cheat sheet and "
-            "practice exam questions with model answers.",
+            "Chapter R comes first because reading a table of model results is needed in almost every week. "
+            "After the chapters come a one-page cheat sheet (also an index with page numbers), a one-page list "
+            "of all practice questions, and the questions with model answers.",
             S["body"],
         ),
         P("Course map: sessions, chapters and assigned papers", S["h2"]),
-        grid_table(COURSE_MAP, [17 * mm, 15 * mm, 63 * mm, AVAIL_W - 95 * mm], S),
+        grid_table(COURSE_MAP, [19.5 * mm, 9 * mm, 66.5 * mm, AVAIL_W - 95 * mm], S),
         P(
             "Sessions 14–15 are research proposal presentations by groups of seven (10 minutes each plus "
             "10 minutes of questions). Session 16 is the final exam. Grade weights: attendance 10%, group "
@@ -419,8 +418,9 @@ def contents_table(S):
     keys = ["chR"] + [f"ch{i}" for i in range(1, len(CHAPTERS) + 1)] + ["cheat"]
     names = CONTENTS_NAMES + ["Cheat sheet (all chapters)"]
     entries = [(n, f"p. {CHAPTER_PAGES.get(k, '?')}") for n, k in zip(names, keys)]
-    entries.append(("Practice exam questions with model answers",
-                    f"pp. {CHAPTER_PAGES.get('qa', '?')}–{QA_LAST_PAGE}"))
+    qa = CHAPTER_PAGES.get("qa", "?")
+    entries.append(("List of practice questions (no answers)", f"p. {CHAPTER_PAGES.get('qalist', '?')}"))
+    entries.append(("Practice exam questions with model answers", f"pp. {qa}–{QA_LAST_PAGE}"))
     half = (len(entries) + 1) // 2
     left, right = entries[:half], entries[half:] + [("", "")] * (2 * half - len(entries))
     rows = [[a, b, c, d] for (a, b), (c, d) in zip(left, right)]
@@ -429,6 +429,51 @@ def contents_table(S):
 
 
 QA_LAST_PAGE = "end"
+
+
+class QuestionHeading(Paragraph):
+    """A practice question that records the page it is printed on, for the question list."""
+
+    def __init__(self, text, style, key):
+        super().__init__(text, style)
+        self.key = key
+
+    def draw(self):
+        CHAPTER_PAGES[self.key] = self.canv.getPageNumber()
+        super().draw()
+
+
+def qa_list_flowables(size):
+    lead = size * 1.2
+    head = ParagraphStyle(
+        "ql_h", fontName="Sans-Bold", fontSize=size + 0.8, leading=lead + 1.0, textColor=colors.white,
+        backColor=colors.HexColor("#0b3d5c"), borderPadding=(1.2, 2, 1.4, 2),
+        spaceBefore=lead * 0.7, spaceAfter=lead * 0.4,
+    )
+    num = ParagraphStyle("ql_n", fontName="Sans-Bold", fontSize=size, leading=lead, textColor=NAVY)
+    text = ParagraphStyle("ql_t", parent=num, fontName="Sans", textColor=INK)
+    page = ParagraphStyle("ql_p", parent=num, fontName="Sans", textColor=colors.HexColor("#3b6ea5"),
+                          alignment=TA_RIGHT)
+    _, col_w, _ = cheat_frames()
+    num_w, page_w = size * 3.6, size * 1.9
+    out = [ChapterMark("qalist", "List of practice questions")]
+    for c, (title, items) in enumerate(QA):
+        label = "R" if c == 0 else str(c)
+        out.append(P(title, head))
+        for q, (qtext, _, past) in enumerate(items, 1):
+            tag = " <font color='#b03a2e'>[past exam]</font>" if past else ""
+            qtext = QA_LIST_SHORT.get(f"{c}.{q}", qtext)
+            t = Table([[P(f"{label}.{q}", num), P(qtext + tag, text),
+                        P(str(CHAPTER_PAGES.get(f"q:{label}.{q}", "?")), page)]],
+                      colWidths=[num_w, col_w - num_w - page_w, page_w])
+            t.setStyle(TableStyle([
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+            ]))
+            t.spaceAfter = lead * 0.25
+            out.append(t)
+    return out
 
 
 def qa_flowables(S):
@@ -451,7 +496,7 @@ def qa_flowables(S):
         out.append(P(title, section))
         for q, (text, blocks, past) in enumerate(items, 1):
             tag = " <font color='#b03a2e'>[past exam]</font>" if past else ""
-            out.append(P(f"Q{label}.{q}. {text}{tag}", question))
+            out.append(QuestionHeading(f"Q{label}.{q}. {text}{tag}", question, f"q:{label}.{q}"))
             group = []
             for block, flow in zip(blocks, render_blocks(blocks, S)):
                 if block[0] in ("caption", "table", "note"):
@@ -468,6 +513,7 @@ def qa_flowables(S):
 
 def header_footer(canvas, doc):
     canvas.saveState()
+    canvas.translate(getattr(doc, "shift", 0), 0)
     canvas.setStrokeColor(RULE)
     canvas.setLineWidth(0.4)
     canvas.line(MARGIN, PAGE_H - 9.5 * mm, PAGE_W - MARGIN, PAGE_H - 9.5 * mm)
@@ -480,7 +526,7 @@ def header_footer(canvas, doc):
     canvas.restoreState()
 
 
-CHEAT_MARGIN = 8 * mm
+CHEAT_MARGIN = 10 * mm
 CHEAT_TOP = 11.5 * mm
 CHEAT_BOTTOM = 8 * mm
 CHEAT_GAP = 3 * mm
@@ -491,6 +537,7 @@ def cheat_banner(canvas, doc):
     canvas.saveState()
     canvas.setFillColor(colors.HexColor("#0b3d5c"))
     canvas.rect(0, PAGE_H - 10 * mm, PAGE_W, 10 * mm, fill=1, stroke=0)
+    canvas.translate(getattr(doc, "shift", 0), 0)
     canvas.setFillColor(colors.white)
     canvas.setFont("Sans-Bold", 9)
     canvas.drawCentredString(
@@ -501,6 +548,27 @@ def cheat_banner(canvas, doc):
     canvas.setFont("Sans", 6.5)
     canvas.drawCentredString(
         PAGE_W / 2, 4.2 * mm, f"Page {doc.page} · bold = topic · number on the right = page where it is explained · synthetic numbers are for practice only"
+    )
+    canvas.restoreState()
+
+
+def qlist_banner(canvas, doc):
+    canvas.saveState()
+    canvas.setFillColor(colors.HexColor("#0b3d5c"))
+    canvas.rect(0, PAGE_H - 10 * mm, PAGE_W, 10 * mm, fill=1, stroke=0)
+    canvas.translate(getattr(doc, "shift", 0), 0)
+    canvas.setFillColor(colors.white)
+    canvas.setFont("Sans-Bold", 9)
+    canvas.drawCentredString(
+        PAGE_W / 2, PAGE_H - 6.4 * mm,
+        "LIST OF PRACTICE QUESTIONS · all questions in this book, without answers",
+    )
+    canvas.setFillColor(GREY)
+    canvas.setFont("Sans", 6.5)
+    canvas.drawCentredString(
+        PAGE_W / 2, 4.2 * mm,
+        f"Page {doc.page} · number on the right = page of the model answer · a question that is not listed "
+        "has no ready-made answer: build it from the chapter",
     )
     canvas.restoreState()
 
@@ -573,9 +641,9 @@ def cheat_flowables(size):
 CHEAT_REFS = {}
 
 
-def cheat_fits(size):
+def cheat_fits(size, make=None):
     frames, col_w, col_h = cheat_frames()
-    remaining = cheat_flowables(size)
+    remaining = (make or cheat_flowables)(size)
     for _ in range(CHEAT_COLS):
         used = 0.0
         while remaining:
@@ -590,21 +658,38 @@ def cheat_fits(size):
     return not remaining
 
 
-def best_cheat_size():
+def best_cheat_size(make=None):
     lo, hi = 4.0, 9.0
     for _ in range(25):
         mid = (lo + hi) / 2
-        if cheat_fits(mid):
+        if cheat_fits(mid, make):
             lo = mid
         else:
             hi = mid
     return lo * 0.985
 
 
+MAIN_BIND_SHIFT = 5 * mm
+CHEAT_BIND_SHIFT = 3 * mm
+
+
+class BookDoc(BaseDocTemplate):
+    """Mirrored margins for double-sided, left-stapled printing: odd pages shift right, even pages shift left."""
+
+    def handle_pageBegin(self):
+        sign = 1 if (self.page + 1) % 2 else -1
+        self.shift = sign * getattr(self.pageTemplate, "bind_shift", 0)
+        for f in self.pageTemplate.frames:
+            if not hasattr(f, "base_x1"):
+                f.base_x1 = f.x1
+            f.x1 = f.base_x1 + self.shift
+        super().handle_pageBegin()
+
+
 def build():
     register_fonts()
     S = styles()
-    doc = BaseDocTemplate(
+    doc = BookDoc(
         str(OUT), pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN,
         topMargin=13 * mm, bottomMargin=FRAME_BOTTOM,
         title="Research Methods in Management · Study Book",
@@ -612,10 +697,14 @@ def build():
     )
     main_frame = Frame(MARGIN, FRAME_BOTTOM, PAGE_W - 2 * MARGIN, FRAME_H, id="main")
     frames, _, _ = cheat_frames()
-    doc.addPageTemplates([
+    templates = [
         PageTemplate(id="main", frames=[main_frame], onPage=header_footer),
         PageTemplate(id="cheat", frames=frames, onPage=cheat_banner),
-    ])
+        PageTemplate(id="qlist", frames=cheat_frames()[0], onPage=qlist_banner),
+    ]
+    for t in templates:
+        t.bind_shift = MAIN_BIND_SHIFT if t.id == "main" else CHEAT_BIND_SHIFT
+    doc.addPageTemplates(templates)
 
     global QA_LAST_PAGE
     CHEAT_REFS.update(cheat_refs())
@@ -629,6 +718,8 @@ def build():
             story += chapter_flow(S, f"ch{i}", ch["title"], ch["topics"], ch["blocks"])
         story += [NextPageTemplate("cheat"), PageBreak(), ChapterMark("cheat", "Cheat sheet")]
         story += cheat_flowables(size)
+        qsize = best_cheat_size(qa_list_flowables)
+        story += [NextPageTemplate("qlist"), PageBreak()] + qa_list_flowables(qsize)
         story += [NextPageTemplate("main"), PageBreak()] + qa_flowables(S)
         doc.build(story)
         QA_LAST_PAGE = pymupdf.open(OUT).page_count
@@ -637,7 +728,7 @@ def build():
     for name, ratio, gap in FILL_REPORT:
         flag = "  <-- overflow, shrunk" if ratio > 1 else ("  <-- thin, add text" if gap > 9 else "")
         print(f"{name[:40]:40s} {ratio:6.2f}       {gap:5.1f}{flag}")
-    print(f"cheat sheet font size: {size:.2f} pt")
+    print(f"cheat sheet font size: {size:.2f} pt; question list font size: {qsize:.2f} pt")
 
     pdf = pymupdf.open(OUT)
     n = pdf.page_count
